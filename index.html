@@ -2628,6 +2628,175 @@ html, body {
 }
 </style>
 
+
+<style id="estilos-modal-confirmacion-seleccion-importacion">
+.modal-confirmacion-importacion{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20000;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(15,23,42,.62);
+  backdrop-filter:blur(3px);
+}
+.modal-confirmacion-importacion.visible{display:flex;}
+.modal-confirmacion-importacion-card{
+  position:relative;
+  width:100%;
+  max-width:510px;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 24px 70px rgba(15,23,42,.32);
+  animation:entradaModalSeleccionImportacion .18s ease-out;
+}
+.modal-confirmacion-importacion-cabecera{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:23px 24px 17px;
+  background:linear-gradient(180deg,#f8fafc 0%,#fff 100%);
+}
+.modal-confirmacion-importacion-icono{
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#fff7ed;
+  color:#c2410c;
+  box-shadow:inset 0 0 0 1px #fed7aa;
+  font-size:25px;
+  font-weight:800;
+}
+.modal-confirmacion-importacion-cabecera h2{
+  margin:0;
+  color:#172033;
+  font-size:19px;
+  line-height:1.3;
+}
+.modal-confirmacion-importacion-cabecera p{
+  margin:5px 0 0;
+  color:#64748b;
+  font-size:12px;
+}
+.modal-confirmacion-importacion-cerrar{
+  position:absolute;
+  top:12px;
+  right:14px;
+  border:0;
+  background:transparent;
+  color:#64748b;
+  font-size:25px;
+  cursor:pointer;
+  line-height:1;
+}
+.modal-confirmacion-importacion-texto{
+  margin:0;
+  padding:0 24px 15px;
+  color:#334155;
+  font-size:14px;
+  line-height:1.55;
+}
+.modal-confirmacion-importacion-resumen{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:0 24px 15px;
+}
+.modal-confirmacion-importacion-stat{
+  padding:13px 14px;
+  border:1px solid #dbeafe;
+  border-radius:11px;
+  background:#eff6ff;
+}
+.modal-confirmacion-importacion-stat span{
+  display:block;
+  color:#475569;
+  font-size:12px;
+}
+.modal-confirmacion-importacion-stat strong{
+  display:block;
+  margin-top:4px;
+  color:#1e3a8a;
+  font-size:25px;
+  line-height:1.1;
+}
+.modal-confirmacion-importacion-stat-alerta{
+  border-color:#fed7aa;
+  background:#fff7ed;
+}
+.modal-confirmacion-importacion-stat-alerta strong{color:#c2410c;}
+.modal-confirmacion-importacion-advertencia{
+  margin:0 24px;
+  padding:12px 13px;
+  border:1px solid #fed7aa;
+  border-radius:10px;
+  background:#fffbeb;
+  color:#92400e;
+  font-size:12px;
+  line-height:1.55;
+}
+.modal-confirmacion-importacion-acciones{
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  flex-wrap:wrap;
+  padding:20px 24px 23px;
+}
+.modal-confirmacion-importacion-acciones .btn{
+  min-height:40px;
+  padding:9px 14px;
+  border-radius:9px;
+}
+@keyframes entradaModalSeleccionImportacion{
+  from{opacity:0;transform:translateY(8px) scale(.98);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+@media(max-width:540px){
+  .modal-confirmacion-importacion{padding:12px;}
+  .modal-confirmacion-importacion-card{max-width:100%;border-radius:15px;}
+  .modal-confirmacion-importacion-cabecera{padding:20px 18px 15px;gap:11px;}
+  .modal-confirmacion-importacion-cabecera h2{font-size:17px;padding-right:17px;}
+  .modal-confirmacion-importacion-texto{padding:0 18px 14px;}
+  .modal-confirmacion-importacion-resumen{margin:0 18px 13px;}
+  .modal-confirmacion-importacion-advertencia{margin:0 18px;}
+  .modal-confirmacion-importacion-acciones{flex-direction:column-reverse;padding:17px 18px 19px;}
+  .modal-confirmacion-importacion-acciones .btn{width:100%;}
+}
+</style>
+
+
+<style id="estilos-confirmacion-final-importacion">
+.modal-confirmacion-importacion-icono-guardar{
+  background:#dcfce7;
+  color:#15803d;
+  box-shadow:inset 0 0 0 1px #bbf7d0;
+}
+.modal-confirmacion-importacion-icono-guardar span{
+  font-size:25px;
+  line-height:1;
+}
+.modal-confirmacion-importacion-advertencia-final{
+  border-color:#bfdbfe;
+  background:#eff6ff;
+  color:#1e40af;
+}
+#btnConfirmarEjecucionImportacion{
+  background:#16a34a;
+  border-color:#16a34a;
+}
+#btnConfirmarEjecucionImportacion:hover{
+  background:#15803d;
+}
+</style>
+
 </head>
 
 <body>
@@ -7845,7 +8014,53 @@ function limpiarSeleccionImportacionRegularizaciones(){
   renderizarPrevisualizacionImportacionRegularizaciones();
 }
 
-function seleccionarTodosValidosIncluyendoDuplicadosImportacion(){
+let resolverSeleccionMasivaImportacionPendiente=null;
+
+function resolverConfirmacionSeleccionImportacion(confirmar){
+  const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
+  if(modal){
+    modal.classList.remove("visible");
+    modal.setAttribute("aria-hidden","true");
+  }
+  if(typeof resolverSeleccionMasivaImportacionPendiente==="function"){
+    const resolver=resolverSeleccionMasivaImportacionPendiente;
+    resolverSeleccionMasivaImportacionPendiente=null;
+    resolver(Boolean(confirmar));
+  }
+}
+
+function confirmarSeleccionMasivaImportacion(totalValidos,totalDuplicados){
+  return new Promise(function(resolve){
+    const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
+    const total=document.getElementById("confirmacionSeleccionTotalImportacion");
+    const duplicados=document.getElementById("confirmacionSeleccionDuplicadosImportacion");
+    const texto=document.getElementById("textoConfirmacionSeleccionImportacion");
+    if(!modal){
+      resolve(false);
+      return;
+    }
+    resolverSeleccionMasivaImportacionPendiente=resolve;
+    if(total) total.textContent=String(totalValidos);
+    if(duplicados) duplicados.textContent=String(totalDuplicados);
+    if(texto){
+      texto.textContent="Vas a seleccionar "+totalValidos+" registro(s), incluidos "+totalDuplicados+
+        " con alerta de duplicidad por placa o VIN.";
+    }
+    modal.classList.add("visible");
+    modal.setAttribute("aria-hidden","false");
+    const aceptar=document.getElementById("btnAceptarSeleccionDuplicadosImportacion");
+    if(aceptar) setTimeout(function(){aceptar.focus();},30);
+  });
+}
+
+document.addEventListener("keydown",function(event){
+  const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
+  if(event.key==="Escape" && modal && modal.classList.contains("visible")){
+    resolverConfirmacionSeleccionImportacion(false);
+  }
+});
+
+async function seleccionarTodosValidosIncluyendoDuplicadosImportacion(){
   const duplicadosValidos=filasImportacionRegularizaciones.filter(function(f){
     return !f._importado && esFilaDuplicadaImportacion(f) && !validarFilaImportacionRegularizacion(f).length;
   });
@@ -7859,11 +8074,7 @@ function seleccionarTodosValidosIncluyendoDuplicadosImportacion(){
   }
 
   if(duplicadosValidos.length){
-    const continuar=window.confirm(
-      "Vas a seleccionar "+totalValidos+" registro(s), incluidos "+duplicadosValidos.length+
-      " con alerta de duplicidad. Esto autoriza su importación aunque ya exista un registro con la misma placa o VIN. "+
-      "Podrías crear registros duplicados. ¿Ya los revisaste y deseas continuar?"
-    );
+    const continuar=await confirmarSeleccionMasivaImportacion(totalValidos,duplicadosValidos.length);
     if(!continuar) return;
   }
 
@@ -8036,6 +8247,53 @@ async function analizarExcelRegularizaciones(event){
     if(event&&event.target) event.target.value="";
   }
 }
+let resolverEjecucionImportacionPendiente=null;
+
+function resolverEjecucionImportacion(confirmar){
+  const modal=document.getElementById("modalConfirmarEjecucionImportacion");
+  if(modal){
+    modal.classList.remove("visible");
+    modal.setAttribute("aria-hidden","true");
+  }
+  if(typeof resolverEjecucionImportacionPendiente==="function"){
+    const resolver=resolverEjecucionImportacionPendiente;
+    resolverEjecucionImportacionPendiente=null;
+    resolver(Boolean(confirmar));
+  }
+}
+
+function confirmarEjecucionImportacion(total,duplicados){
+  return new Promise(function(resolve){
+    const modal=document.getElementById("modalConfirmarEjecucionImportacion");
+    const totalEl=document.getElementById("confirmarEjecucionTotal");
+    const duplicadosEl=document.getElementById("confirmarEjecucionDuplicados");
+    const mensaje=document.getElementById("confirmarEjecucionMensaje");
+    if(!modal){
+      resolve(false);
+      return;
+    }
+    resolverEjecucionImportacionPendiente=resolve;
+    if(totalEl) totalEl.textContent=String(total);
+    if(duplicadosEl) duplicadosEl.textContent=String(duplicados);
+    if(mensaje){
+      mensaje.textContent=duplicados
+        ? "Se guardarán "+total+" registros. La selección incluye "+duplicados+" registros que autorizaste a pesar de las alertas de duplicidad."
+        : "Se guardarán "+total+" registros que pasaron la revisión y no presentan alertas de duplicidad.";
+    }
+    modal.classList.add("visible");
+    modal.setAttribute("aria-hidden","false");
+    const aceptar=document.getElementById("btnConfirmarEjecucionImportacion");
+    if(aceptar) setTimeout(function(){aceptar.focus();},30);
+  });
+}
+
+document.addEventListener("keydown",function(event){
+  const modal=document.getElementById("modalConfirmarEjecucionImportacion");
+  if(event.key==="Escape" && modal && modal.classList.contains("visible")){
+    resolverEjecucionImportacion(false);
+  }
+});
+
 async function confirmarImportacionRegularizaciones(){
   if(importacionRegularizacionesEnProceso)return;
   const btn=document.getElementById("btnConfirmarImportacionRegularizaciones");
@@ -8049,7 +8307,9 @@ async function confirmarImportacionRegularizaciones(){
       return !f._importado&&f.incluir&&!errores.length&&(!dup||f.permitirDuplicado);
     });
     if(!listas.length){mostrarAlerta("No hay filas válidas seleccionadas. Corrige los datos o excluye los duplicados.","error");return;}
-    if(!window.confirm("Se importarán "+listas.length+" registro(s). ¿Deseas continuar?"))return;
+    const cantidadDuplicadosImportados=listas.filter(function(f){return esFilaDuplicadaImportacion(f);}).length;
+    const confirmarImportacion=await confirmarEjecucionImportacion(listas.length,cantidadDuplicadosImportados);
+    if(!confirmarImportacion)return;
 
     importacionRegularizacionesEnProceso=true;if(btn){btn.disabled=true;btn.textContent="Importando...";}
     const errores=[],creados=[];let lote=registrosExistentesImportacion.slice();
@@ -14028,6 +14288,107 @@ programarCierreAutomatico1930();
     <div class="confirmar-anulacion-acciones">
       <button type="button" class="btn btn-secondary" onclick="resolverConfirmacionAnulacionFactura(false)">Cancelar</button>
       <button type="button" class="btn btn-danger" onclick="resolverConfirmacionAnulacionFactura(true)">🚫 Sí, anular factura</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal personalizado: confirmar selección masiva con duplicados -->
+<div id="modalConfirmacionSeleccionDuplicadosImportacion"
+     class="modal-confirmacion-importacion"
+     aria-hidden="true"
+     onclick="if(event.target===this)resolverConfirmacionSeleccionImportacion(false)">
+  <div class="modal-confirmacion-importacion-card" role="dialog" aria-modal="true"
+       aria-labelledby="tituloConfirmacionSeleccionImportacion"
+       aria-describedby="textoConfirmacionSeleccionImportacion">
+    <div class="modal-confirmacion-importacion-cabecera">
+      <div class="modal-confirmacion-importacion-icono">!</div>
+      <div>
+        <h2 id="tituloConfirmacionSeleccionImportacion">¿Seleccionar también los duplicados?</h2>
+        <p>Revisa el resumen antes de continuar.</p>
+      </div>
+      <button type="button" class="modal-confirmacion-importacion-cerrar"
+              aria-label="Cerrar" onclick="resolverConfirmacionSeleccionImportacion(false)">×</button>
+    </div>
+
+    <p id="textoConfirmacionSeleccionImportacion" class="modal-confirmacion-importacion-texto">
+      Esta acción incluirá registros con coincidencias de placa o VIN.
+    </p>
+
+    <div class="modal-confirmacion-importacion-resumen">
+      <div class="modal-confirmacion-importacion-stat">
+        <span>Registros válidos</span>
+        <strong id="confirmacionSeleccionTotalImportacion">0</strong>
+      </div>
+      <div class="modal-confirmacion-importacion-stat modal-confirmacion-importacion-stat-alerta">
+        <span>Con duplicidad</span>
+        <strong id="confirmacionSeleccionDuplicadosImportacion">0</strong>
+      </div>
+    </div>
+
+    <div class="modal-confirmacion-importacion-advertencia">
+      <strong>Atención:</strong> se autorizará la importación de los duplicados seleccionados.
+      Esto puede crear registros repetidos si corresponden al mismo lavado. Los registros con errores
+      de información seguirán excluidos.
+    </div>
+
+    <div class="modal-confirmacion-importacion-acciones">
+      <button type="button" class="btn btn-secondary"
+              onclick="resolverConfirmacionSeleccionImportacion(false)">Volver a revisar</button>
+      <button type="button" class="btn btn-warning"
+              id="btnAceptarSeleccionDuplicadosImportacion"
+              onclick="resolverConfirmacionSeleccionImportacion(true)">Sí, seleccionar todos</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Confirmación final antes de guardar importaciones -->
+<div id="modalConfirmarEjecucionImportacion"
+     class="modal-confirmacion-importacion"
+     aria-hidden="true"
+     onclick="if(event.target===this)resolverEjecucionImportacion(false)">
+  <div class="modal-confirmacion-importacion-card" role="dialog" aria-modal="true"
+       aria-labelledby="tituloConfirmarEjecucionImportacion"
+       aria-describedby="confirmarEjecucionMensaje">
+    <div class="modal-confirmacion-importacion-cabecera">
+      <div class="modal-confirmacion-importacion-icono modal-confirmacion-importacion-icono-guardar">
+        <span>✓</span>
+      </div>
+      <div>
+        <h2 id="tituloConfirmarEjecucionImportacion">¿Confirmar importación?</h2>
+        <p>Última revisión antes de guardar en AUTOCAMIONES.</p>
+      </div>
+      <button type="button" class="modal-confirmacion-importacion-cerrar"
+              aria-label="Cerrar" onclick="resolverEjecucionImportacion(false)">×</button>
+    </div>
+
+    <p id="confirmarEjecucionMensaje" class="modal-confirmacion-importacion-texto">
+      Se guardarán los registros seleccionados.
+    </p>
+
+    <div class="modal-confirmacion-importacion-resumen">
+      <div class="modal-confirmacion-importacion-stat">
+        <span>Registros por importar</span>
+        <strong id="confirmarEjecucionTotal">0</strong>
+      </div>
+      <div class="modal-confirmacion-importacion-stat modal-confirmacion-importacion-stat-alerta">
+        <span>Incluyen duplicidad autorizada</span>
+        <strong id="confirmarEjecucionDuplicados">0</strong>
+      </div>
+    </div>
+
+    <div class="modal-confirmacion-importacion-advertencia modal-confirmacion-importacion-advertencia-final">
+      Al confirmar, los registros se guardarán en la base de datos. Se aplicarán las fechas, marcas,
+      servicios, precios y observaciones que aparecen en la previsualización.
+    </div>
+
+    <div class="modal-confirmacion-importacion-acciones">
+      <button type="button" class="btn btn-secondary"
+              onclick="resolverEjecucionImportacion(false)">Cancelar</button>
+      <button type="button" class="btn btn-success"
+              id="btnConfirmarEjecucionImportacion"
+              onclick="resolverEjecucionImportacion(true)">✓ Sí, importar registros</button>
     </div>
   </div>
 </div>
