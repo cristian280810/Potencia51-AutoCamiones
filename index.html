@@ -2601,6 +2601,33 @@ html, body {
 }
 </style>
 
+
+<style id="controles-seleccion-duplicados-importacion">
+.importacion-excel-controles{
+  display:flex;flex-direction:column;gap:9px;margin:12px 0;
+  padding:10px 11px;border:1px solid #dbe3ee;border-radius:9px;background:#f8fafc;
+}
+.importacion-excel-acciones-grupo{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+.importacion-excel-controles .btn{
+  padding:7px 10px;font-size:11px;line-height:1.3;
+}
+.importacion-excel-controles .btn.vista-activa{
+  outline:2px solid #93c5fd;
+  outline-offset:1px;
+}
+.importacion-excel-controles .importacion-control-titulo{
+  color:#475569;font-size:11px;font-weight:700;margin-right:3px;
+}
+.importacion-excel-controles .importacion-control-ayuda{
+  color:#64748b;font-size:11px;line-height:1.4;
+}
+.importacion-sin-filas{
+  padding:18px;text-align:center;color:#64748b;font-size:12px;background:#f8fafc;
+}
+</style>
+
 </head>
 
 <body>
@@ -7559,6 +7586,7 @@ let filasImportacionRegularizaciones=[];
 let registrosExistentesImportacion=[];
 let nombreArchivoImportacionRegularizaciones="";
 let importacionRegularizacionesEnProceso=false;
+let filtroVistaImportacionRegularizaciones="todos";
 
 const MARCAS_IMPORTACION_AUTOCAMIONES=["Camc","Dongfeng","Faw","Jetour","Kaiyi","Karry","KYC","Nissan","Soueast","UD Trucks"];
 
@@ -7748,14 +7776,57 @@ function permitirDuplicadoFilaImportacion(i,checked){
   renderizarPrevisualizacionImportacionRegularizaciones();
 }
 
+function esFilaDuplicadaImportacion(f){
+  return Boolean(f && ((f.duplicados&&f.duplicados.length) || f.duplicadoInterno));
+}
+
+function cambiarVistaImportacionRegularizaciones(vista){
+  filtroVistaImportacionRegularizaciones=vista||"todos";
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function seleccionarSoloNoDuplicadosImportacion(){
+  filasImportacionRegularizaciones.forEach(function(f){
+    const errores=validarFilaImportacionRegularizacion(f);
+    const duplicada=esFilaDuplicadaImportacion(f);
+    f.permitirDuplicado=false;
+    f.incluir=!f._importado && !errores.length && !duplicada;
+    f._exclusionManual=!f.incluir;
+  });
+  filtroVistaImportacionRegularizaciones="sin-duplicados";
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function limpiarSeleccionImportacionRegularizaciones(){
+  filasImportacionRegularizaciones.forEach(function(f){
+    f.incluir=false;
+    f._exclusionManual=true;
+  });
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
 function renderizarPrevisualizacionImportacionRegularizaciones(){
   const cont=document.getElementById("previsualizacionImportacionRegularizaciones");if(!cont)return;
   if(!filasImportacionRegularizaciones.length){cont.style.display="none";cont.innerHTML="";return;}
   cont.style.display="block";
   const validas=filasImportacionRegularizaciones.filter(function(f){return !validarFilaImportacionRegularizacion(f).length;});
   const duplicadas=filasImportacionRegularizaciones.filter(function(f){return f.duplicados.length||f.duplicadoInterno;});
+  const sinDuplicadosValidas=filasImportacionRegularizaciones.filter(function(f){
+    return !f._importado&&!esFilaDuplicadaImportacion(f)&&!validarFilaImportacionRegularizacion(f).length;
+  });
+  const conErrores=filasImportacionRegularizaciones.filter(function(f){return validarFilaImportacionRegularizacion(f).length>0;});
   const seleccionadas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&f.incluir&&!validarFilaImportacionRegularizacion(f).length&&(!(f.duplicados.length||f.duplicadoInterno)||f.permitirDuplicado);});
-  const filas=filasImportacionRegularizaciones.map(function(f,i){
+  const indicesVisibles=filasImportacionRegularizaciones.map(function(f,i){return i;}).filter(function(i){
+    const f=filasImportacionRegularizaciones[i];
+    const dup=esFilaDuplicadaImportacion(f);
+    const errores=validarFilaImportacionRegularizacion(f).length>0;
+    if(filtroVistaImportacionRegularizaciones==="sin-duplicados") return !dup&&!errores;
+    if(filtroVistaImportacionRegularizaciones==="duplicados") return dup;
+    if(filtroVistaImportacionRegularizaciones==="errores") return errores;
+    return true;
+  });
+  const filas=indicesVisibles.map(function(i){
+    const f=filasImportacionRegularizaciones[i];
     const errores=validarFilaImportacionRegularizacion(f),dup=Boolean(f.duplicados.length||f.duplicadoInterno);
     const opciones=serviciosAutoCamiones.map(function(s){
       const id=String(s.id);
@@ -7785,9 +7856,24 @@ function renderizarPrevisualizacionImportacionRegularizaciones(){
   cont.innerHTML=
     '<div class="importacion-excel-cabecera"><div><h3>Previsualización de importación</h3><div style="font-size:12px;color:#64748b;margin-top:4px;">Archivo: '+esc(nombreArchivoImportacionRegularizaciones)+'</div></div><button type="button" class="btn btn-secondary" onclick="cancelarImportacionRegularizaciones()">✕ Cerrar</button></div>'+
     '<div class="importacion-excel-resumen"><div class="importacion-excel-stat">Filas leídas<strong>'+filasImportacionRegularizaciones.length+'</strong></div><div class="importacion-excel-stat">Válidas<strong>'+validas.length+'</strong></div><div class="importacion-excel-stat">Duplicadas<strong>'+duplicadas.length+'</strong></div><div class="importacion-excel-stat">Listas para importar<strong>'+seleccionadas.length+'</strong></div></div>'+
-    '<div class="importacion-excel-nota">Revisa y corrige los datos antes de guardar. Los duplicados se excluyen por defecto; puedes autorizar uno marcando «Importar de todas formas». Cada fila generará un registro de lavado independiente.</div>'+
+    '<div class="importacion-excel-nota">Revisa y corrige los datos antes de guardar. Los duplicados se excluyen por defecto; puedes autorizarlos individualmente marcando «Importar de todas formas». Cada fila generará un registro de lavado independiente.</div>'+
+    '<div class="importacion-excel-controles">'+
+      '<div class="importacion-excel-acciones-grupo"><span class="importacion-control-titulo">Selección:</span>'+
+        '<button type="button" class="btn btn-success" onclick="seleccionarSoloNoDuplicadosImportacion()">☑ Seleccionar solo no duplicados</button>'+
+        '<button type="button" class="btn btn-secondary" onclick="limpiarSeleccionImportacionRegularizaciones()">Limpiar selección</button>'+
+      '</div>'+
+      '<div class="importacion-excel-acciones-grupo"><span class="importacion-control-titulo">Revisar filas:</span>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="todos"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'todos\')">Todos ('+filasImportacionRegularizaciones.length+')</button>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="sin-duplicados"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'sin-duplicados\')">Sin duplicados ('+sinDuplicadosValidas.length+')</button>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="duplicados"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'duplicados\')">Ver duplicados ('+duplicadas.length+')</button>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="errores"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'errores\')">Con errores ('+conErrores.length+')</button>'+
+      '</div>'+
+      '<div class="importacion-control-ayuda">«Seleccionar solo no duplicados» marca únicamente filas válidas sin coincidencias. «Ver duplicados» permite revisarlos por separado; no se importan hasta que autorices cada fila.</div>'+
+    '</div>'+
     '<datalist id="marcasImportacionAutocamiones">'+MARCAS_IMPORTACION_AUTOCAMIONES.map(function(m){return '<option value="'+esc(m)+'"></option>';}).join("")+'</datalist>'+
-    '<div class="importacion-excel-scroll"><table class="importacion-excel-tabla"><thead><tr><th>Importar / fila</th><th>Fecha lavado</th><th>Tipo</th><th>Marca</th><th>Placa</th><th>VIN</th><th>Servicios coincidentes (selección múltiple)</th><th>Alertas / correcciones</th></tr></thead><tbody>'+filas+'</tbody></table></div>'+
+    (indicesVisibles.length
+      ? '<div class="importacion-excel-scroll"><table class="importacion-excel-tabla"><thead><tr><th>Importar / fila</th><th>Fecha lavado</th><th>Tipo</th><th>Marca</th><th>Placa</th><th>VIN</th><th>Servicios coincidentes (selección múltiple)</th><th>Alertas / correcciones</th></tr></thead><tbody>'+filas+'</tbody></table></div>'
+      : '<div class="importacion-sin-filas">No hay filas en este grupo.</div>')+
     '<div class="importacion-excel-progreso" id="estadoImportacionRegularizaciones"></div>'+
     '<div class="importacion-excel-acciones"><button type="button" class="btn btn-secondary" onclick="cancelarImportacionRegularizaciones()">Cancelar</button><button type="button" class="btn btn-success" id="btnConfirmarImportacionRegularizaciones" onclick="confirmarImportacionRegularizaciones()" '+(!seleccionadas.length?"disabled":"")+'>✅ Importar '+seleccionadas.length+' registro(s)</button></div>';
 }
@@ -7795,6 +7881,7 @@ function renderizarPrevisualizacionImportacionRegularizaciones(){
 function cancelarImportacionRegularizaciones(){
   if(importacionRegularizacionesEnProceso)return;
   filasImportacionRegularizaciones=[];registrosExistentesImportacion=[];nombreArchivoImportacionRegularizaciones="";
+  filtroVistaImportacionRegularizaciones="todos";
   const input=document.getElementById("archivoImportarRegularizaciones");if(input)input.value="";
   renderizarPrevisualizacionImportacionRegularizaciones();
 }
