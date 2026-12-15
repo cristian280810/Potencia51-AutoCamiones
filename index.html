@@ -2797,6 +2797,26 @@ html, body {
 }
 </style>
 
+
+<style id="estilos-resultado-importacion-final">
+.importacion-resultado-final{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:10px 0 12px;
+  padding:12px 14px;
+  border:1px solid #86efac;
+  border-radius:9px;
+  background:#f0fdf4;
+  color:#166534;
+}
+.importacion-resultado-final strong{font-size:14px;}
+.importacion-resultado-final span{font-size:13px;font-weight:700;}
+.importacion-resultado-final small{font-size:11px;line-height:1.45;color:#166534;}
+.importacion-excel-tabla tr.importacion-fila-importada td{background:#f0fdf4 !important;}
+.importacion-excel-tabla tr.importacion-fila-guardado-error td{background:#fff7ed !important;}
+</style>
+
 </head>
 
 <body>
@@ -7756,6 +7776,7 @@ let registrosExistentesImportacion=[];
 let nombreArchivoImportacionRegularizaciones="";
 let importacionRegularizacionesEnProceso=false;
 let filtroVistaImportacionRegularizaciones="todos";
+let resumenUltimaImportacionRegularizaciones=null;
 
 const MARCAS_IMPORTACION_AUTOCAMIONES=["Camc","Dongfeng","Faw","Jetour","Kaiyi","Karry","KYC","Nissan","Soueast","UD Trucks"];
 
@@ -8097,12 +8118,13 @@ function renderizarPrevisualizacionImportacionRegularizaciones(){
   const cont=document.getElementById("previsualizacionImportacionRegularizaciones");if(!cont)return;
   if(!filasImportacionRegularizaciones.length){cont.style.display="none";cont.innerHTML="";return;}
   cont.style.display="block";
-  const validas=filasImportacionRegularizaciones.filter(function(f){return !validarFilaImportacionRegularizacion(f).length;});
-  const duplicadas=filasImportacionRegularizaciones.filter(function(f){return f.duplicados.length||f.duplicadoInterno;});
+  const importadas=filasImportacionRegularizaciones.filter(function(f){return f._importado;});
+  const validas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&!validarFilaImportacionRegularizacion(f).length;});
+  const duplicadas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&(f.duplicados.length||f.duplicadoInterno);});
   const sinDuplicadosValidas=filasImportacionRegularizaciones.filter(function(f){
     return !f._importado&&!esFilaDuplicadaImportacion(f)&&!validarFilaImportacionRegularizacion(f).length;
   });
-  const conErrores=filasImportacionRegularizaciones.filter(function(f){return validarFilaImportacionRegularizacion(f).length>0;});
+  const conErrores=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&validarFilaImportacionRegularizacion(f).length>0;});
   const seleccionadas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&f.incluir&&!validarFilaImportacionRegularizacion(f).length&&(!(f.duplicados.length||f.duplicadoInterno)||f.permitirDuplicado);});
   const indicesVisibles=filasImportacionRegularizaciones.map(function(f,i){return i;}).filter(function(i){
     const f=filasImportacionRegularizaciones[i];
@@ -8130,8 +8152,11 @@ function renderizarPrevisualizacionImportacionRegularizaciones(){
     if(errores.length)alerta+='<div class="importacion-alerta-error">⚠️ '+esc(errores.join(" "))+'</div>';
     if(f.duplicados.length)alerta+='<div class="importacion-alerta-duplicado">⛔ Duplicado existente: '+f.duplicados.slice(0,3).map(function(d){return esc((d.registro.placa||d.registro.vin||"—")+" · "+formatearFechaHoraRegularizacion(d.registro.hora_inicio_lavado));}).join("<br>")+'</div>';
     if(f.duplicadoInterno)alerta+='<div class="importacion-alerta-duplicado">⛔ '+esc(f.duplicadoInterno)+'</div>';
-    if(dup)alerta+='<label class="importacion-permitir-duplicado"><input type="checkbox" '+(f.permitirDuplicado?"checked":"")+' onchange="permitirDuplicadoFilaImportacion('+i+',this.checked)"> Importar de todas formas</label>';
-    return '<tr class="'+(errores.length?"importacion-fila-error":(dup?"importacion-fila-duplicada":""))+'">'+
+    if(f.errorGuardado)alerta+='<div class="importacion-alerta-error">⚠️ No se pudo guardar: '+esc(f.errorGuardado)+'</div>';
+    if(f._importado)alerta+='<div style="color:#15803d;font-weight:700;font-size:11px;">✓ Registro guardado correctamente</div>';
+    if(dup&&!f._importado)alerta+='<label class="importacion-permitir-duplicado"><input type="checkbox" '+(f.permitirDuplicado?"checked":"")+' onchange="permitirDuplicadoFilaImportacion('+i+',this.checked)"> Importar de todas formas</label>';
+    const claseFila=f._importado?"importacion-fila-importada":(errores.length?"importacion-fila-error":(f.errorGuardado?"importacion-fila-guardado-error":(dup?"importacion-fila-duplicada":"")));
+    return '<tr class="'+claseFila+'">'+
       '<td><label class="importacion-fila-check"><input type="checkbox" '+(f.incluir?"checked":"")+' '+(f._importado||errores.length||(dup&&!f.permitirDuplicado)?"disabled":"")+' onchange="cambiarInclusionFilaImportacion('+i+',this.checked)"><span>'+(f._importado?"Importado":f.numeroFila)+'</span></label></td>'+
       '<td><input type="date" value="'+esc(f.fecha)+'" onchange="actualizarFilaImportacionRegularizacion('+i+',\'fecha\',this.value)"></td>'+
       '<td><select onchange="actualizarFilaImportacionRegularizacion('+i+',\'tipo\',this.value)"><option value="Taller" '+(f.tipo==="Taller"?"selected":"")+'>Taller</option><option value="Nuevo" '+(f.tipo==="Nuevo"?"selected":"")+'>Nuevo</option></select></td>'+
@@ -8145,9 +8170,19 @@ function renderizarPrevisualizacionImportacionRegularizaciones(){
       (f.serviciosOriginales.length?'<div class="importacion-match-hint">Excel: '+esc(f.serviciosOriginales.join(" + "))+'</div>':'')+'</td>'+
       '<td>'+alerta+'</td></tr>';
   }).join("");
+  const resultadoImportacionHtml=resumenUltimaImportacionRegularizaciones
+    ? '<div class="importacion-resultado-final">'+
+        '<strong>✓ Importación procesada</strong>'+
+        '<span>Guardados: '+resumenUltimaImportacionRegularizaciones.creados+' · Errores: '+resumenUltimaImportacionRegularizaciones.errores+'</span>'+
+        (resumenUltimaImportacionRegularizaciones.errores
+          ? '<small>Las filas con error siguen disponibles para corregirlas y reintentar. Los registros guardados ya están bloqueados para evitar duplicarlos.</small>'
+          : '<small>Todos los registros seleccionados se guardaron. La previsualización permanece abierta como comprobante y los registros guardados no se volverán a seleccionar.</small>')+
+      '</div>'
+    : '';
   cont.innerHTML=
     '<div class="importacion-excel-cabecera"><div><h3>Previsualización de importación</h3><div style="font-size:12px;color:#64748b;margin-top:4px;">Archivo: '+esc(nombreArchivoImportacionRegularizaciones)+'</div></div><button type="button" class="btn btn-secondary" onclick="cancelarImportacionRegularizaciones()">✕ Cerrar</button></div>'+
-    '<div class="importacion-excel-resumen"><div class="importacion-excel-stat">Filas leídas<strong>'+filasImportacionRegularizaciones.length+'</strong></div><div class="importacion-excel-stat">Válidas<strong>'+validas.length+'</strong></div><div class="importacion-excel-stat">Duplicadas<strong>'+duplicadas.length+'</strong></div><div class="importacion-excel-stat">Listas para importar<strong>'+seleccionadas.length+'</strong></div></div>'+
+    resultadoImportacionHtml+
+    '<div class="importacion-excel-resumen"><div class="importacion-excel-stat">Filas leídas<strong>'+filasImportacionRegularizaciones.length+'</strong></div><div class="importacion-excel-stat">Pendientes válidas<strong>'+validas.length+'</strong></div><div class="importacion-excel-stat">Duplicadas pendientes<strong>'+duplicadas.length+'</strong></div><div class="importacion-excel-stat">Importados<strong>'+importadas.length+'</strong></div><div class="importacion-excel-stat">Listas para importar<strong>'+seleccionadas.length+'</strong></div></div>'+
     '<div class="importacion-excel-nota">Revisa y corrige los datos antes de guardar. Los duplicados se excluyen por defecto; puedes autorizarlos individualmente marcando «Importar de todas formas». Cada fila generará un registro de lavado independiente.</div>'+
     '<div class="importacion-excel-controles">'+
       '<div class="importacion-excel-acciones-grupo"><span class="importacion-control-titulo">Selección:</span>'+
@@ -8175,6 +8210,7 @@ function cancelarImportacionRegularizaciones(){
   if(importacionRegularizacionesEnProceso)return;
   filasImportacionRegularizaciones=[];registrosExistentesImportacion=[];nombreArchivoImportacionRegularizaciones="";
   filtroVistaImportacionRegularizaciones="todos";
+  resumenUltimaImportacionRegularizaciones=null;
   const input=document.getElementById("archivoImportarRegularizaciones");if(input)input.value="";
   renderizarPrevisualizacionImportacionRegularizaciones();
 }
@@ -8193,6 +8229,7 @@ async function analizarExcelRegularizaciones(event){
     }
 
     nombreArchivoImportacionRegularizaciones=archivo.name;
+    resumenUltimaImportacionRegularizaciones=null;
     const libro=XLSX.read(await archivo.arrayBuffer(),{type:"array",cellDates:true});
     const hojaNombre=libro.SheetNames[0];
     if(!hojaNombre) throw new Error("El archivo no contiene hojas.");
@@ -8351,10 +8388,51 @@ async function confirmarImportacionRegularizaciones(){
         f._importado=true;f.incluir=false;f._exclusionManual=true;
       }catch(err){errores.push({fila:f.numeroFila,mensaje:err.message||String(err)});}
     }
-    if(estado)estado.innerHTML="✅ Importados: <strong>"+creados.length+"</strong> · Errores/omitidos: <strong>"+errores.length+"</strong>"+(errores.length?"<br>"+errores.map(function(e){return "Fila "+e.fila+": "+esc(e.mensaje);}).join("<br>"):"");
-    if(creados.length){mostrarAlerta("Importación terminada. Se regularizaron "+creados.length+" registro(s)."+(errores.length?" "+errores.length+" fila(s) quedaron pendientes.":""),"success");await cargarDatos();}
-    else mostrarAlerta("No se importó ningún registro. Revisa las alertas de la previsualización.","error");
-    importacionRegularizacionesEnProceso=false;if(btn){btn.disabled=false;btn.textContent="✅ Importación finalizada";}
+    errores.forEach(function(e){
+      const fila=filasImportacionRegularizaciones.find(function(f){return Number(f.numeroFila)===Number(e.fila);});
+      if(fila){
+        fila.errorGuardado=e.mensaje;
+        fila.incluir=false;
+        fila._exclusionManual=true;
+      }
+    });
+
+    resumenUltimaImportacionRegularizaciones={
+      creados:creados.length,
+      errores:errores.length,
+      filasError:errores.map(function(e){return e.fila;})
+    };
+
+    importacionRegularizacionesEnProceso=false;
+
+    // Actualizar Seguimiento sin abandonar Regularizar registros.
+    if(creados.length) await cargarDatos();
+
+    // Volver a dibujar el preview con los registros guardados desmarcados y bloqueados.
+    renderizarPrevisualizacionImportacionRegularizaciones();
+
+    const estadoFinal=document.getElementById("estadoImportacionRegularizaciones");
+    if(estadoFinal){
+      estadoFinal.innerHTML=
+        '<div style="padding:9px 10px;border-radius:8px;background:'+(errores.length?'#fff7ed':'#f0fdf4')+';color:'+(errores.length?'#9a3412':'#166534')+';">'+
+        '✓ Guardados: <strong>'+creados.length+'</strong> · Errores/omitidos: <strong>'+errores.length+'</strong>'+
+        (errores.length?'<br>'+errores.map(function(e){return "Fila "+e.fila+": "+esc(e.mensaje);}).join("<br>"):"")+
+        '</div>';
+    }
+
+    if(creados.length){
+      mostrarAlerta("Importación terminada. Se guardaron "+creados.length+" registro(s)."+(errores.length?" "+errores.length+" fila(s) necesitan revisión.":""),"success");
+    }else{
+      mostrarAlerta("No se guardó ningún registro. Revisa las alertas de la previsualización.","error");
+    }
+    const btnFinal=document.getElementById("btnConfirmarImportacionRegularizaciones");
+    if(btnFinal){
+      const quedan=filasImportacionRegularizaciones.some(function(f){
+        return !f._importado&&f.incluir&&!validarFilaImportacionRegularizacion(f).length&&(!esFilaDuplicadaImportacion(f)||f.permitirDuplicado);
+      });
+      btnFinal.disabled=!quedan;
+      btnFinal.textContent=quedan?"✅ Reintentar filas seleccionadas":"✅ Importación procesada";
+    }
   }catch(error){
     console.error("Error importando regularizaciones:",error);importacionRegularizacionesEnProceso=false;if(btn)btn.disabled=false;
     mostrarAlerta(error.message||"No se pudo completar la importación.","error");
