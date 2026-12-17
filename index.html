@@ -3287,7 +3287,7 @@ onclick="limpiarFormulario()">
     <section class="factura-items-sunat" aria-label="Resumen de ítems para SUNAT">
       <div class="factura-items-sunat-heading">
         <strong>🧾 Resumen de servicios para SUNAT</strong>
-        <p>Los servicios se agrupan por descripción y precio unitario. Usa la cantidad, el precio unitario sin IGV y los importes para registrar cada ítem en SUNAT.</p>
+        <p>Los ítems conservan sus descripciones, cantidades y precios. Si el detalle no coincide con el importe aprobado de la cotización, el ajuste se distribuye proporcionalmente y se muestra en su propia columna para que la suma coincida con el total autorizado.</p>
       </div>
       <div class="factura-items-sunat-scroll">
         <table>
@@ -3296,21 +3296,22 @@ onclick="limpiarFormulario()">
               <th>Descripción del servicio</th>
               <th class="sunat-number">Cantidad</th>
               <th class="sunat-number">Precio unitario sin IGV</th>
+              <th class="sunat-number">Ajuste / descuento</th>
               <th class="sunat-number">Importe sin IGV</th>
               <th class="sunat-number">Importe total con IGV</th>
             </tr>
           </thead>
           <tbody id="nuevaFacturaResumenServiciosBody">
-            <tr><td colspan="5" class="factura-items-sunat-empty">Selecciona los servicios que deseas facturar.</td></tr>
+            <tr><td colspan="6" class="factura-items-sunat-empty">Selecciona los servicios que deseas facturar.</td></tr>
           </tbody>
           <tfoot>
             <tr>
-              <th colspan="3">Total sin IGV</th>
+              <th colspan="4">Total sin IGV</th>
               <th id="nuevaFacturaResumenServiciosTotal" class="sunat-number">S/ 0.00</th>
               <th></th>
             </tr>
             <tr>
-              <th colspan="4">Total con IGV</th>
+              <th colspan="5">Total con IGV</th>
               <th id="nuevaFacturaResumenServiciosTotalConIgv" class="sunat-number">S/ 0.00</th>
             </tr>
           </tfoot>
@@ -10468,80 +10469,66 @@ async function obtenerDetallesPypPorRegistroFacturacion(seleccionados){
   });
   if(!registrosPyp.length) return resultado;
 
-  const ids=registrosPyp.map(function(r){return String(r.id);}).filter(Boolean);
   const headers={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY};
-  const campos="id,correlativo,facturacion_id,estado,created_at,subtotal_bruto,descuento_total,subtotal_neto,igv,total";
-  const url=SUPABASE_URL+"/rest/v1/cotizaciones_pyp_autocamiones?select="+campos+"&facturacion_id=in.("+ids.map(encodeURIComponent).join(",")+")&order=created_at.desc";
-  const respuesta=await fetch(url,{method:"GET",headers:headers,cache:"no-store"});
-  if(!respuesta.ok) throw new Error("No se pudo recuperar el vínculo de las cotizaciones PYP: "+await respuesta.text());
 
-  const cotizaciones=await respuesta.json()||[];
-  const cotizacionesPorVehiculo=new Map();
-  cotizaciones.forEach(function(c){
-    const idVehiculo=String(c.facturacion_id||"");
-    if(!idVehiculo) return;
-    if(!cotizacionesPorVehiculo.has(idVehiculo)) cotizacionesPorVehiculo.set(idVehiculo,[]);
-    cotizacionesPorVehiculo.get(idVehiculo).push(c);
-  });
-
-  // Descargar los detalles de cada cotización candidata y escoger la que
-  // coincide con el importe realmente aprobado y guardado en el vehículo.
+  // Consultar cotizaciones por vehicle ID de forma individual, usando solo las
+  // columnas de relación que ya utiliza el módulo PYP.
   for(const registro of registrosPyp){
-    const candidatas=cotizacionesPorVehiculo.get(String(registro.id))||[];
-    if(!candidatas.length){
-      resultado[String(registro.id)]={cotizacionId:null,detalle:[],sinCotizacion:true};
+    const vehiculoId=String(registro.id||"");
+    const url=SUPABASE_URL+"/rest/v1/cotizaciones_pyp_autocamiones?select=id,correlativo,facturacion_id&facturacion_id=eq."+encodeURIComponent(vehiculoId);
+    const respuesta=await fetch(url,{method:"GET",headers:headers,cache:"no-store"});
+    if(!respuesta.ok){
+      throw new Error("Supabase no pudo buscar la cotización vinculada al vehículo "+(registro.placa||registro.vin||vehiculoId)+": "+await respuesta.text());
+    }
+
+    const cotizaciones=await respuesta.json()||[];
+    if(!cotizaciones.length){
+      resultado[vehiculoId]={
+        cotizacionId:null,correlativo:"",detalle:[],sinCotizacion:true,
+        error:"No se encontró una cotización PYP vinculada mediante facturacion_id."
+      };
       continue;
     }
 
-    const candidatasConDetalle=await Promise.all(candidatas.map(async function(c){
-      const detalle=await obtenerDetalleCotizacionPyp(c.id);
-      const suma=Number(detalle.reduce(function(total,d){
-        return total+obtenerSubtotalGuardadoDetallePyp(d);
-      },0).toFixed(2));
-      const netoVehiculo=Number(registro.precio_sin_igv||0);
-      const netoCotizacion=Number(c.subtotal_neto||0);
-      const totalVehiculo=Number(registro.precio_con_igv||0);
-      const totalCotizacion=Number(c.total||0);
-      const diferenciaDetalle=Math.abs(suma-netoVehiculo);
-      const diferenciaCabecera=Math.abs(netoCotizacion-netoVehiculo);
-      const diferenciaTotal=Math.abs(totalCotizacion-(totalVehiculo||totalCotizacion));
-      return {
-        cotizacion:c,detalle:detalle,suma:suma,
-        coincideDetalle:diferenciaDetalle<=0.02,
-        coincideCabecera:diferenciaCabecera<=0.02,
-        coincideTotal:diferenciaTotal<=0.03,
-        created:String(c.created_at||"")
-      };
-    }));
+    const candidatas=[];
+    for(const c of cotizaciones){
+      try{
+        const detalle=await obtenerDetalleCotizacionPyp(c.id);
+        const suma=Number((detalle||[]).reduce(function(total,d){
+          return total+obtenerSubtotalGuardadoDetallePyp(d);
+        },0).toFixed(2));
+        const importeAprobado=Number(registro.precio_sin_igv||0);
+        candidatas.push({
+          cotizacion:c,
+          detalle:Array.isArray(detalle)?detalle:[],
+          suma:suma,
+          diferencia:Math.abs(suma-importeAprobado)
+        });
+      }catch(errorDetalle){
+        candidatas.push({
+          cotizacion:c,detalle:[],suma:0,diferencia:Number.POSITIVE_INFINITY,
+          error:errorDetalle.message||String(errorDetalle)
+        });
+      }
+    }
 
-    candidatasConDetalle.sort(function(a,b){
-      const score=function(x){
-        return (x.coincideDetalle?1000:0)+
-          (x.coincideCabecera?500:0)+
-          (x.coincideTotal?250:0)+
-          (x.detalle.length?10:0);
-      };
-      const diferencia=score(b)-score(a);
-      return diferencia || b.created.localeCompare(a.created);
+    candidatas.sort(function(a,b){
+      if(a.diferencia!==b.diferencia) return a.diferencia-b.diferencia;
+      return String(b.cotizacion.created_at||"").localeCompare(String(a.cotizacion.created_at||""));
     });
 
-    const elegida=candidatasConDetalle[0];
-    resultado[String(registro.id)]={
+    const elegida=candidatas[0];
+    resultado[vehiculoId]={
       cotizacionId:String(elegida.cotizacion.id),
       correlativo:elegida.cotizacion.correlativo||"",
-      estado:elegida.cotizacion.estado||"",
-      subtotalNeto:Number(elegida.cotizacion.subtotal_neto||0),
-      igv:Number(elegida.cotizacion.igv||0),
-      total:Number(elegida.cotizacion.total||0),
-      sumaDetalle:elegida.suma,
-      coincideDetalle:elegida.coincideDetalle,
-      coincideCabecera:elegida.coincideCabecera,
-      detalle:elegida.detalle
+      detalle:elegida.detalle,
+      sumaDetalle:Number(elegida.suma||0),
+      diferencia:Number.isFinite(elegida.diferencia)?elegida.diferencia:null,
+      error:elegida.error||""
     };
   }
   return resultado;
 }
-
 async function renderizarResumenServiciosParaSunat(seleccionados){
   const cuerpo=document.getElementById("nuevaFacturaResumenServiciosBody");
   const totalElemento=document.getElementById("nuevaFacturaResumenServiciosTotal");
@@ -10552,14 +10539,14 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
   const grupos=new Map();
   const totalesPorRegistro={};
 
-  function agregarItem(registro,descripcion,cantidad,precioUnitario,importeNeto,esPyp,igvAsignado){
+  function agregarItem(registro,descripcion,cantidad,precioUnitario,importeBase,importeNeto,igvAsignado,esPyp){
     const nombre=String(descripcion||"Servicio sin descripción").trim()||"Servicio sin descripción";
     const q=Number(cantidad||1);
     const precio=Number(precioUnitario||0);
+    const base=Number(Math.max(0,Number(importeBase||0)).toFixed(2));
     const neto=Number(Math.max(0,Number(importeNeto||0)).toFixed(2));
-    const igvLinea=igvAsignado==null
-      ? Number((neto*IGV_AUTOCAMIONES).toFixed(2))
-      : Number(Number(igvAsignado).toFixed(2));
+    const ajuste=Number((base-neto).toFixed(2)); // positivo = descuento/ajuste aplicado
+    const igvLinea=Number(Number(igvAsignado||0).toFixed(2));
     const totalLinea=Number((neto+igvLinea).toFixed(2));
     const registroId=String(registro.id);
 
@@ -10568,25 +10555,28 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
       totalesPorRegistro[registroId]={
         cotizacionId:relacion.cotizacionId||null,
         esPyp:Boolean(esPyp),sinIgv:0,igv:0,total:0,
-        subtotalBruto:0,descuento:0
+        subtotalBruto:0,descuento:0,ajusteCotizacion:0
       };
     }
     const porRegistro=totalesPorRegistro[registroId];
     porRegistro.sinIgv+=neto;
     porRegistro.igv+=igvLinea;
     porRegistro.total+=totalLinea;
-
-    if(esPyp){
-      porRegistro.subtotalBruto+=Math.max(0,Number((precio*q).toFixed(2)));
-      porRegistro.descuento+=Math.max(0,Number((precio*q-neto).toFixed(2)));
-    }
+    porRegistro.subtotalBruto+=base;
+    porRegistro.descuento+=ajuste;
+    porRegistro.ajusteCotizacion+=ajuste;
 
     const clave=nombre.toLocaleLowerCase("es")+"|"+precio.toFixed(2);
     if(!grupos.has(clave)){
-      grupos.set(clave,{nombre:nombre,precio:precio,cantidad:0,importeSinIgv:0,importeIgv:0,importeConIgv:0});
+      grupos.set(clave,{
+        nombre:nombre,precio:precio,cantidad:0,
+        importeBase:0,ajuste:0,importeSinIgv:0,importeIgv:0,importeConIgv:0
+      });
     }
     const grupo=grupos.get(clave);
     grupo.cantidad+=Number.isFinite(q)?q:1;
+    grupo.importeBase+=base;
+    grupo.ajuste+=ajuste;
     grupo.importeSinIgv+=neto;
     grupo.importeIgv+=igvLinea;
     grupo.importeConIgv+=totalLinea;
@@ -10596,57 +10586,86 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
     if(typeof esRegistroPypFacturacion==="function" && esRegistroPypFacturacion(registro)){
       const relacion=detallesPyp[String(registro.id)];
       if(!relacion || !relacion.detalle || !relacion.detalle.length){
-        throw new Error("No se encontró el detalle de la cotización PYP vinculada a "+(registro.placa||registro.vin||registro.id)+". No se puede emitir una factura sin el detalle correcto.");
+        const detalleError=relacion&&relacion.error ? " "+relacion.error : "";
+        throw new Error(
+          "No se encontró el detalle de la cotización PYP vinculada a "+
+          (registro.placa||registro.vin||registro.id)+"."+detalleError+
+          " Verifica el vínculo facturacion_id y la tabla cotizacion_detalle_pyp_autocamiones."
+        );
       }
 
       const lineas=relacion.detalle.map(function(d){
         const cantidad=Number(d.cantidad||1);
         const precio=Number(d.precio_unitario||0);
-        const neto=obtenerSubtotalGuardadoDetallePyp(d);
+        const netoBase=obtenerSubtotalGuardadoDetallePyp(d);
         const tipoTrabajo=String(d.tipo_trabajo||d.servicio||"Servicio PYP").trim();
         const pieza=String(d.pieza||"").trim();
         return {
           descripcion:pieza?tipoTrabajo+" - "+pieza:tipoTrabajo,
-          cantidad:cantidad,precio:precio,neto:neto
+          cantidad:cantidad,
+          precio:precio,
+          base:netoBase
         };
       });
 
-      const sumaDetalle=Number(lineas.reduce(function(t,l){return t+l.neto;},0).toFixed(2));
-      const importeAprobado=Number(registro.precio_sin_igv||relacion.subtotalNeto||0);
-      const diferencia=Math.abs(sumaDetalle-importeAprobado);
+      const sumaBase=Number(lineas.reduce(function(t,l){return t+l.base;},0).toFixed(2));
+      const importeAprobado=Number(registro.precio_sin_igv||0);
+      if(!(importeAprobado>0)) throw new Error("El registro PYP no tiene un subtotal aprobado mayor que cero.");
 
-      // Nunca emitir una factura cuyo detalle no represente el total aprobado.
-      // Si la cotización tiene varias versiones, la búsqueda anterior intenta
-      // elegir la que coincide con el importe del vehículo.
-      if(diferencia>0.02){
-        throw new Error(
-          "La cotización "+(relacion.correlativo||"PYP")+" tiene un detalle que suma S/ "+
-          sumaDetalle.toFixed(2)+", pero el importe aprobado es S/ "+
-          importeAprobado.toFixed(2)+". No se generó la factura. Abre la cotización, verifica sus partidas y guarda nuevamente los cambios."
-        );
+      // La cotización aprobada es la autoridad del precio final. Si las partidas
+      // antiguas suman otra cantidad, distribuir la diferencia proporcionalmente
+      // entre ellas. La columna Ajuste deja el descuento/regularización visible.
+      let netosAsignados=[];
+      if(sumaBase>0){
+        let acumulado=0;
+        lineas.forEach(function(linea,i){
+          let neto;
+          if(i===lineas.length-1){
+            neto=Number((importeAprobado-acumulado).toFixed(2));
+          }else{
+            neto=Number((linea.base*importeAprobado/sumaBase).toFixed(2));
+            acumulado+=neto;
+          }
+          netosAsignados.push(Math.max(0,neto));
+        });
+      }else{
+        throw new Error("Las partidas de la cotización "+(relacion.correlativo||"PYP")+" tienen subtotales en cero. Corrige el detalle antes de emitir.");
       }
 
-      const igvAprobado=Number(registro.igv!=null?registro.igv:(relacion.igv||0));
+      // Distribuir el IGV guardado en el registro aprobado; el último ítem absorbe
+      // cualquier centavo de redondeo, de modo que el total sea exacto.
+      const igvAprobado=Number(registro.igv!=null?registro.igv:Number((importeAprobado*IGV_AUTOCAMIONES).toFixed(2)));
       let igvRestante=igvAprobado;
+      let netoRestante=importeAprobado;
+
       lineas.forEach(function(linea,i){
+        const neto=netosAsignados[i];
         let igvLinea;
         if(i===lineas.length-1){
           igvLinea=Number(igvRestante.toFixed(2));
         }else{
-          igvLinea=Number((linea.neto*IGV_AUTOCAMIONES).toFixed(2));
+          igvLinea=Number((importeAprobado>0 ? igvAprobado*neto/importeAprobado : 0).toFixed(2));
           igvRestante-=igvLinea;
         }
         agregarItem(
-          registro,linea.descripcion,linea.cantidad,linea.precio,linea.neto,true,igvLinea
+          registro,linea.descripcion,linea.cantidad,linea.precio,
+          linea.base,neto,igvLinea,true
         );
+        netoRestante-=neto;
       });
+
+      // Validación de control: el importe distribuido debe ser exactamente el aprobado.
+      const subtotalAsignado=Number(netosAsignados.reduce(function(t,n){return t+n;},0).toFixed(2));
+      if(Math.abs(subtotalAsignado-importeAprobado)>0.01){
+        throw new Error("No se pudo distribuir exactamente el importe aprobado de la cotización "+(relacion.correlativo||"PYP")+".");
+      }
     }else{
       const nombre=typeof servicioMostrarFacturacion==="function"
         ? servicioMostrarFacturacion(registro)
         : (registro.servicio||"Servicio sin nombre");
       const importe=Number(registro.precio_sin_igv||0);
-      const igv=Number(registro.igv!=null?registro.igv:(importe*IGV_AUTOCAMIONES));
-      agregarItem(registro,nombre,1,importe,importe,false,igv);
+      const igv=Number(registro.igv!=null?registro.igv:Number((importe*IGV_AUTOCAMIONES).toFixed(2)));
+      agregarItem(registro,nombre,1,importe,importe,importe,igv,false);
     }
   }
 
@@ -10657,6 +10676,7 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
     t.total=Number(t.total.toFixed(2));
     t.subtotalBruto=Number(t.subtotalBruto.toFixed(2));
     t.descuento=Number(t.descuento.toFixed(2));
+    t.ajusteCotizacion=Number(t.ajusteCotizacion.toFixed(2));
   });
 
   const items=Array.from(grupos.values()).sort(function(a,b){
@@ -10665,7 +10685,7 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
   });
 
   if(!items.length){
-    cuerpo.innerHTML='<tr><td colspan="5" class="factura-items-sunat-empty">No hay servicios seleccionados.</td></tr>';
+    cuerpo.innerHTML='<tr><td colspan="6" class="factura-items-sunat-empty">No hay servicios seleccionados.</td></tr>';
     totalElemento.textContent="S/ 0.00";
     totalConIgvElemento.textContent="S/ 0.00";
     return {sinIgv:0,igv:0,total:0,porRegistro:totalesPorRegistro};
@@ -10675,14 +10695,17 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
   let subtotalConIgv=0;
   cuerpo.innerHTML=items.map(function(item){
     const importeSinIgv=Number(item.importeSinIgv.toFixed(2));
+    const ajuste=Number(item.ajuste.toFixed(2));
     const importeConIgv=Number(item.importeConIgv.toFixed(2));
     subtotalSinIgv+=importeSinIgv;
     subtotalConIgv+=importeConIgv;
     const cantidadTexto=Number.isInteger(item.cantidad)?String(item.cantidad):formatoCantidadPyp(item.cantidad);
+    const ajusteTexto=(ajuste>0.004?"− S/ ":ajuste< -0.004?"+ S/ ":"S/ ")+Math.abs(ajuste).toFixed(2);
     return '<tr>'+
       '<td>'+esc(item.nombre)+'</td>'+
       '<td class="sunat-number">'+cantidadTexto+'</td>'+
       '<td class="sunat-number">S/ '+item.precio.toFixed(2)+'</td>'+
+      '<td class="sunat-number">'+ajusteTexto+'</td>'+
       '<td class="sunat-number">S/ '+importeSinIgv.toFixed(2)+'</td>'+
       '<td class="sunat-number">S/ '+importeConIgv.toFixed(2)+'</td>'+
       '</tr>';
@@ -10723,7 +10746,7 @@ async function abrirModalNuevaFactura(){
     if(!resumen) throw new Error("No se pudo calcular el resumen de los servicios.");
   }catch(error){
     console.error("No se pudo cargar el detalle PYP para el resumen SUNAT:",error);
-    mostrarAlerta("No se pudo recuperar y cuadrar el detalle de una cotización PYP. Revisa la conexión con Supabase antes de emitir la factura.","error");
+    mostrarAlerta("No se pudo preparar el detalle para facturación: "+(error.message||"Error desconocido")+". No se generó la factura.","error");
     return;
   }
   const detraccion=calcularDetraccionFactura(resumen.total);
