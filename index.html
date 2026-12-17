@@ -2277,544 +2277,61 @@ html, body {
 </style>
 
 
-<style id="estado-cotizacion-pyp-pagado">
-.estado-cot-pyp.pagado{
-  background:#dcfce7;
-  color:#166534;
-  border:1px solid #bbf7d0;
-}
-</style>
-
-
-<style id="estilo-confirmacion-personalizada-anulacion">
-.modal-confirmar-anulacion{
-  z-index:1200 !important;
-  background:rgba(15,23,42,.58) !important;
-  backdrop-filter:blur(2px);
-}
-.confirmar-anulacion-card{
-  max-width:480px !important;
-  padding:0 !important;
-  overflow:hidden !important;
-  border-radius:18px !important;
-  box-shadow:0 22px 60px rgba(15,23,42,.28) !important;
-  animation:confirmarAnulacionEntrada .18s ease-out;
-}
-.confirmar-anulacion-cabecera{
-  padding:25px 28px 17px;
-  text-align:center;
-  background:linear-gradient(180deg,#fff7f7 0%,#fff 100%);
-}
-.confirmar-anulacion-icono{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:58px;
-  height:58px;
-  margin:0 auto 13px;
-  border-radius:50%;
-  background:#fee2e2;
-  color:#b91c1c;
-  font-size:30px;
-  font-weight:800;
-  box-shadow:inset 0 0 0 1px #fecaca;
-}
-.confirmar-anulacion-cabecera h2{
-  margin:0;
-  color:#172033;
-  font-size:21px;
-}
-.confirmar-anulacion-cabecera p{
-  margin:7px 0 0;
-  color:#64748b;
-  font-size:14px;
-}
-.confirmar-anulacion-detalle{
-  margin:0 24px;
-  padding:15px 16px;
-  border:1px solid #e2e8f0;
-  border-radius:11px;
-  background:#f8fafc;
-}
-.confirmar-anulacion-dato{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  padding:7px 0;
-  border-bottom:1px solid #e2e8f0;
-}
-.confirmar-anulacion-dato:last-of-type{border-bottom:0;}
-.confirmar-anulacion-dato span{
-  color:#64748b;
-  font-size:13px;
-}
-.confirmar-anulacion-dato strong{
-  color:#172033;
-  font-size:14px;
-  text-align:right;
-  overflow-wrap:anywhere;
-}
-.confirmar-anulacion-detalle p{
-  margin:12px 0 0;
-  color:#64748b;
-  font-size:12px;
-  line-height:1.5;
-}
-.confirmar-anulacion-acciones{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  padding:20px 24px 24px;
-}
-.confirmar-anulacion-acciones .btn{
-  min-width:140px;
-}
-@keyframes confirmarAnulacionEntrada{
-  from{opacity:0;transform:translateY(8px) scale(.98);}
-  to{opacity:1;transform:translateY(0) scale(1);}
-}
-@media(max-width:520px){
-  .confirmar-anulacion-card{max-width:calc(100vw - 24px) !important;}
-  .confirmar-anulacion-acciones{flex-direction:column-reverse;}
-  .confirmar-anulacion-acciones .btn{width:100%;}
-}
-</style>
-
-
-<style id="regularizacion-multiples-servicios-ui">
-#formularioPasado #btnAgregarServicioPasado{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  margin-top:8px;padding:8px 12px;min-height:35px;
-  border:1px solid #2563eb;border-radius:7px;background:#eff6ff;color:#1d4ed8;
-  font-size:13px;font-weight:700;cursor:pointer;box-sizing:border-box;
-}
-#formularioPasado #btnAgregarServicioPasado:hover{background:#dbeafe;}
-#formularioPasado .servicios-pasados-adicionales{
-  display:flex;flex-direction:column;gap:8px;margin-top:8px;
-}
-#formularioPasado .servicios-pasados-adicionales:empty{display:none;}
-#formularioPasado .servicio-pasado-adicional-row{
-  display:flex;align-items:center;gap:8px;width:100%;min-width:0;
-}
-#formularioPasado .servicio-pasado-adicional-row select{
-  flex:1;min-width:0;width:100%;
-}
-#formularioPasado .servicio-pasado-adicional-quitar{
-  flex:0 0 36px;height:38px;border:1px solid #fecaca;border-radius:7px;
-  background:#fff1f2;color:#b91c1c;font-size:22px;line-height:1;cursor:pointer;
-}
-#formularioPasado .servicio-pasado-adicional-quitar:hover{background:#ffe4e6;}
-#formularioPasado .pasado-servicios-ayuda{
-  display:block;margin-top:5px;color:#64748b;font-size:12px;
-}
+<style id="estilos-edicion-protegida-cotizaciones-pyp">
+.modal-editar-cot-pyp{z-index:15000!important;background:rgba(15,23,42,.62)!important;backdrop-filter:blur(3px);}
+.modal-editar-cot-pyp-password{max-width:480px!important;width:calc(100% - 28px)!important;border-radius:16px!important;}
+.modal-editar-cot-pyp-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;position:relative;}
+.modal-editar-cot-pyp-icono{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#eff6ff;font-size:22px;}
+.modal-editar-cot-pyp-head h3{margin:0;color:#172033;font-size:18px;}
+.modal-editar-cot-pyp-head p{margin:5px 25px 0 0;color:#64748b;font-size:12px;line-height:1.45;}
+.modal-editar-cot-pyp-cerrar{border:0;background:transparent;color:#64748b;font-size:25px;line-height:1;cursor:pointer;}
+.modal-editar-cot-pyp-password .modal-editar-cot-pyp-cerrar{position:absolute;right:0;top:0;}
+.modal-editar-cot-pyp-error{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fee2e2;color:#991b1b;font-size:12px;line-height:1.45;}
+.modal-editar-cot-pyp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap;}
+.modal-editor-cot-pyp-card{width:min(1120px,calc(100vw - 28px))!important;max-width:1120px!important;max-height:calc(100vh - 28px)!important;overflow:auto!important;padding:0!important;border-radius:16px!important;}
+.modal-editor-cot-pyp-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:10;padding:18px 22px;background:#fff;border-bottom:1px solid #e2e8f0;}
+.modal-editor-cot-pyp-header h2{margin:0;color:#172033;font-size:19px;}
+.modal-editor-cot-pyp-header p{margin:6px 0 0;color:#64748b;font-size:12px;line-height:1.45;}
+.modal-editor-cot-pyp-header .modal-editar-cot-pyp-cerrar{font-size:28px;flex:0 0 auto;}
+.editor-cot-pyp-aviso{margin:14px 22px 0;padding:10px 12px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:12px;line-height:1.5;}
+.editor-cot-pyp-seccion{padding:16px 22px;border-bottom:1px solid #e2e8f0;}
+.editor-cot-pyp-seccion h3{margin:0 0 12px;color:#1e293b;font-size:15px;}
+.editor-cot-pyp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;}
+.editor-cot-pyp-grid .form-group{margin:0;min-width:0;}
+.editor-cot-pyp-grid input,.editor-cot-pyp-grid select,.editor-cot-pyp-grid textarea{width:100%;box-sizing:border-box;min-width:0;}
+.editor-cot-pyp-observaciones{grid-column:1/-1;}
+.editor-cot-pyp-servicios-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.editor-cot-pyp-servicios-head h3{margin-bottom:4px;}
+.editor-cot-pyp-servicios-head p{margin:0;color:#64748b;font-size:12px;}
+.editor-cot-pyp-items-wrap{overflow:auto;border:1px solid #dbe3ee;border-radius:9px;max-width:100%;-webkit-overflow-scrolling:touch;}
+.editor-cot-pyp-items{width:100%;min-width:940px;border-collapse:collapse;font-size:12px;}
+.editor-cot-pyp-items th{padding:9px 8px;text-align:left;background:#203a59;color:#fff;white-space:nowrap;}
+.editor-cot-pyp-items td{padding:7px;border-top:1px solid #e5e7eb;vertical-align:middle;background:#fff;}
+.editor-cot-pyp-items input,.editor-cot-pyp-items select{width:100%;min-width:70px;box-sizing:border-box;padding:7px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;}
+.editor-cot-pyp-items .editor-servicio-nombre{min-width:205px;}
+.editor-cot-pyp-items .editor-servicio-pieza{min-width:150px;}
+.editor-cot-pyp-items .editor-cantidad{width:85px;min-width:75px;}
+.editor-cot-pyp-items .editor-precio{width:112px;min-width:95px;}
+.editor-cot-pyp-items .editor-descuento{width:112px;min-width:95px;}
+.editor-cot-pyp-items .editor-subtotal{font-weight:700;white-space:nowrap;text-align:right;}
+.editor-cot-pyp-items .editor-quitar{width:32px;height:32px;border:1px solid #fecaca;border-radius:7px;background:#fff1f2;color:#b91c1c;font-size:19px;cursor:pointer;}
+.editor-cot-pyp-totales{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;}
+.editor-cot-pyp-total{padding:10px 12px;border:1px solid #dbe3ee;border-radius:8px;background:#f8fafc;}
+.editor-cot-pyp-total span{display:block;color:#64748b;font-size:11px;}
+.editor-cot-pyp-total strong{display:block;margin-top:3px;color:#172033;font-size:15px;}
+.modal-editor-cot-pyp-actions{display:flex;justify-content:flex-end;gap:9px;padding:15px 22px 20px;position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;}
 @media(max-width:700px){
-  #formularioPasado .servicio-pasado-adicional-row{align-items:stretch;}
+ .modal-editor-cot-pyp-card{width:calc(100vw - 14px)!important;max-height:calc(100vh - 14px)!important;}
+ .modal-editor-cot-pyp-header{padding:14px;}
+ .modal-editor-cot-pyp-header h2{font-size:16px;}
+ .editor-cot-pyp-seccion{padding:13px 14px;}
+ .editor-cot-pyp-grid{grid-template-columns:1fr;}
+ .editor-cot-pyp-observaciones{grid-column:auto;}
+ .editor-cot-pyp-totales{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .modal-editor-cot-pyp-actions,.modal-editar-cot-pyp-actions{flex-direction:column-reverse;}
+ .modal-editor-cot-pyp-actions{padding:12px 14px;}
+ .modal-editor-cot-pyp-actions .btn,.modal-editar-cot-pyp-actions .btn{width:100%;}
 }
-</style>
-
-
-<style id="estilos-importar-regularizaciones-excel">
-.regularizacion-importar-box{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:14px 15px;border:1px dashed #93c5fd;border-radius:10px;background:#eff6ff;flex-wrap:wrap;}
-.regularizacion-importar-info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px;}
-.regularizacion-importar-info strong{color:#1e3a8a;font-size:14px;}
-.regularizacion-importar-info span{color:#475569;font-size:12px;line-height:1.45;}
-.previsualizacion-importacion-regularizaciones{margin:14px 0 18px;padding:14px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;}
-.importacion-excel-cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
-.importacion-excel-cabecera h3{margin:0;color:#172033;font-size:17px;}
-.importacion-excel-resumen{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 13px;}
-.importacion-excel-stat{padding:7px 10px;border:1px solid #dbe3ee;border-radius:8px;background:#f8fafc;font-size:12px;color:#334155;}
-.importacion-excel-stat strong{display:block;font-size:16px;color:#111827;margin-top:2px;}
-.importacion-excel-nota{margin:8px 0 12px;padding:10px 12px;border-radius:8px;background:#fffbeb;color:#92400e;font-size:12px;line-height:1.5;}
-.importacion-excel-scroll{overflow:auto;max-height:560px;border:1px solid #dbe3ee;border-radius:8px;-webkit-overflow-scrolling:touch;}
-.importacion-excel-tabla{border-collapse:separate;border-spacing:0;width:100%;min-width:1190px;font-size:12px;}
-.importacion-excel-tabla th{position:sticky;top:0;z-index:2;background:#203a59;color:#fff;text-align:left;padding:9px 8px;white-space:nowrap;}
-.importacion-excel-tabla td{padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;background:#fff;}
-.importacion-excel-tabla tr.importacion-fila-error td{background:#fff7ed;}
-.importacion-excel-tabla tr.importacion-fila-duplicada td{background:#fff1f2;}
-.importacion-excel-tabla input[type="text"],.importacion-excel-tabla input[type="date"],.importacion-excel-tabla select:not([multiple]){width:100%;min-width:95px;box-sizing:border-box;padding:7px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;}
-.importacion-excel-tabla select[multiple]{width:220px;min-width:220px;max-width:260px;min-height:105px;padding:5px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;}
-.importacion-alerta-duplicado{color:#991b1b;font-size:11px;line-height:1.4;min-width:190px;}
-.importacion-alerta-error{color:#b45309;font-size:11px;line-height:1.4;min-width:160px;}
-.importacion-permitir-duplicado{display:block;margin-top:6px;color:#7f1d1d;font-size:11px;}
-.importacion-fila-check{display:block;text-align:center;}
-.importacion-excel-acciones{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:13px;}
-.importacion-excel-progreso{margin-top:10px;font-size:12px;color:#334155;}
-.importacion-match-hint{margin-top:4px;color:#64748b;font-size:10px;max-width:240px;}
-@media(max-width:700px){.regularizacion-importar-box{align-items:stretch;}.regularizacion-importar-box .btn{width:100%;}.previsualizacion-importacion-regularizaciones{padding:10px;}.importacion-excel-tabla{min-width:1150px;}}
-</style>
-
-
-<style id="selector-servicios-importacion-checkboxes">
-.importacion-servicios-picker{position:relative;min-width:255px;}
-.importacion-servicios-picker summary{
-  cursor:pointer;padding:8px 9px;border:1px solid #cbd5e1;border-radius:7px;
-  background:#f8fafc;color:#1e293b;font-size:12px;list-style:none;
-}
-.importacion-servicios-picker summary::-webkit-details-marker{display:none;}
-.importacion-servicios-picker summary:after{content:"▾";float:right;color:#64748b;}
-.importacion-servicios-opciones{
-  margin-top:5px;padding:7px;border:1px solid #cbd5e1;border-radius:7px;
-  background:#fff;max-height:210px;overflow:auto;min-width:255px;
-  box-shadow:0 6px 16px rgba(15,23,42,.10);
-}
-.importacion-servicios-opciones label{
-  display:flex;align-items:flex-start;gap:6px;padding:5px 3px;border-bottom:1px solid #f1f5f9;
-  color:#334155;font-size:11px;line-height:1.35;
-}
-.importacion-servicios-opciones label:last-child{border-bottom:0;}
-.importacion-servicios-opciones input{margin-top:1px;flex:0 0 auto;}
-</style>
-
-
-<style id="correccion-layout-preview-importacion-excel">
-/* La tabla conserva el ancho real de sus columnas y se desplaza horizontalmente
-   dentro del contenedor cuando la pantalla es más estrecha. */
-#previsualizacionImportacionRegularizaciones .importacion-excel-scroll{
-  width:100%;
-  max-width:100%;
-  overflow:auto;
-  position:relative;
-  isolation:isolate;
-}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla{
-  width:1540px !important;
-  min-width:1540px !important;
-  table-layout:fixed !important;
-  border-collapse:separate;
-  border-spacing:0;
-}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th,
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td{
-  box-sizing:border-box;
-  overflow:visible;
-}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(1),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(1){width:90px;min-width:90px;}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(2),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(2){width:135px;min-width:135px;}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(3),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(3){width:105px;min-width:105px;}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(4),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(4){width:135px;min-width:135px;}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(5),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(5){width:135px;min-width:135px;}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(6),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(6){width:210px;min-width:210px;}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(7),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(7){width:370px;min-width:370px;}
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(8),
-#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(8){width:360px;min-width:360px;}
-
-#previsualizacionImportacionRegularizaciones .importacion-servicios-picker{
-  position:relative !important;
-  display:block !important;
-  width:100% !important;
-  min-width:0 !important;
-}
-#previsualizacionImportacionRegularizaciones .importacion-servicios-picker summary{
-  display:block !important;
-  width:100% !important;
-  min-width:0 !important;
-  box-sizing:border-box !important;
-  white-space:normal !important;
-  overflow-wrap:anywhere !important;
-  line-height:1.35 !important;
-  padding-right:25px !important;
-}
-#previsualizacionImportacionRegularizaciones .importacion-servicios-picker summary:after{
-  position:absolute;
-  right:9px;
-  top:10px;
-}
-#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones{
-  width:350px !important;
-  min-width:0 !important;
-  max-width:min(350px,78vw) !important;
-  max-height:250px !important;
-  box-sizing:border-box !important;
-  overflow-x:hidden !important;
-  overflow-y:auto !important;
-  position:absolute !important;
-  top:calc(100% + 4px);
-  left:0;
-  z-index:30 !important;
-  margin:0 !important;
-  background:#fff !important;
-}
-#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones label{
-  display:flex !important;
-  flex-direction:row !important;
-  align-items:flex-start !important;
-  justify-content:flex-start !important;
-  width:100% !important;
-  min-width:0 !important;
-  box-sizing:border-box !important;
-  gap:9px !important;
-  padding:8px 7px !important;
-  white-space:normal !important;
-  overflow:visible !important;
-  line-height:1.4 !important;
-}
-#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones label span{
-  display:block !important;
-  flex:1 1 auto !important;
-  width:auto !important;
-  min-width:0 !important;
-  max-width:none !important;
-  white-space:normal !important;
-  overflow-wrap:anywhere !important;
-  word-break:normal !important;
-  text-align:left !important;
-}
-#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones input[type="checkbox"]{
-  display:inline-block !important;
-  flex:0 0 15px !important;
-  width:15px !important;
-  min-width:15px !important;
-  max-width:15px !important;
-  height:15px !important;
-  margin:2px 0 0 !important;
-}
-#previsualizacionImportacionRegularizaciones .importacion-match-hint{
-  max-width:100% !important;
-  white-space:normal !important;
-  overflow-wrap:anywhere !important;
-}
-#previsualizacionImportacionRegularizaciones .importacion-alerta-error,
-#previsualizacionImportacionRegularizaciones .importacion-alerta-duplicado{
-  min-width:0 !important;
-  width:100% !important;
-  box-sizing:border-box !important;
-  white-space:normal !important;
-  overflow-wrap:anywhere !important;
-}
-@media(max-width:700px){
-  #previsualizacionImportacionRegularizaciones .importacion-excel-tabla{
-    width:1540px !important;
-    min-width:1540px !important;
-  }
-  #previsualizacionImportacionRegularizaciones .importacion-servicios-opciones{
-    width:320px !important;
-    max-width:78vw !important;
-  }
-}
-</style>
-
-
-<style id="controles-seleccion-duplicados-importacion">
-.importacion-excel-controles{
-  display:flex;flex-direction:column;gap:9px;margin:12px 0;
-  padding:10px 11px;border:1px solid #dbe3ee;border-radius:9px;background:#f8fafc;
-}
-.importacion-excel-acciones-grupo{
-  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
-}
-.importacion-excel-controles .btn{
-  padding:7px 10px;font-size:11px;line-height:1.3;
-}
-.importacion-excel-controles .btn.vista-activa{
-  outline:2px solid #93c5fd;
-  outline-offset:1px;
-}
-.importacion-excel-controles .importacion-control-titulo{
-  color:#475569;font-size:11px;font-weight:700;margin-right:3px;
-}
-.importacion-excel-controles .importacion-control-ayuda{
-  color:#64748b;font-size:11px;line-height:1.4;
-}
-.importacion-sin-filas{
-  padding:18px;text-align:center;color:#64748b;font-size:12px;background:#f8fafc;
-}
-</style>
-
-
-<style id="estilos-modal-confirmacion-seleccion-importacion">
-.modal-confirmacion-importacion{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:20000;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  background:rgba(15,23,42,.62);
-  backdrop-filter:blur(3px);
-}
-.modal-confirmacion-importacion.visible{display:flex;}
-.modal-confirmacion-importacion-card{
-  position:relative;
-  width:100%;
-  max-width:510px;
-  box-sizing:border-box;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.7);
-  border-radius:18px;
-  background:#fff;
-  box-shadow:0 24px 70px rgba(15,23,42,.32);
-  animation:entradaModalSeleccionImportacion .18s ease-out;
-}
-.modal-confirmacion-importacion-cabecera{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:23px 24px 17px;
-  background:linear-gradient(180deg,#f8fafc 0%,#fff 100%);
-}
-.modal-confirmacion-importacion-icono{
-  flex:0 0 48px;
-  width:48px;
-  height:48px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:#fff7ed;
-  color:#c2410c;
-  box-shadow:inset 0 0 0 1px #fed7aa;
-  font-size:25px;
-  font-weight:800;
-}
-.modal-confirmacion-importacion-cabecera h2{
-  margin:0;
-  color:#172033;
-  font-size:19px;
-  line-height:1.3;
-}
-.modal-confirmacion-importacion-cabecera p{
-  margin:5px 0 0;
-  color:#64748b;
-  font-size:12px;
-}
-.modal-confirmacion-importacion-cerrar{
-  position:absolute;
-  top:12px;
-  right:14px;
-  border:0;
-  background:transparent;
-  color:#64748b;
-  font-size:25px;
-  cursor:pointer;
-  line-height:1;
-}
-.modal-confirmacion-importacion-texto{
-  margin:0;
-  padding:0 24px 15px;
-  color:#334155;
-  font-size:14px;
-  line-height:1.55;
-}
-.modal-confirmacion-importacion-resumen{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin:0 24px 15px;
-}
-.modal-confirmacion-importacion-stat{
-  padding:13px 14px;
-  border:1px solid #dbeafe;
-  border-radius:11px;
-  background:#eff6ff;
-}
-.modal-confirmacion-importacion-stat span{
-  display:block;
-  color:#475569;
-  font-size:12px;
-}
-.modal-confirmacion-importacion-stat strong{
-  display:block;
-  margin-top:4px;
-  color:#1e3a8a;
-  font-size:25px;
-  line-height:1.1;
-}
-.modal-confirmacion-importacion-stat-alerta{
-  border-color:#fed7aa;
-  background:#fff7ed;
-}
-.modal-confirmacion-importacion-stat-alerta strong{color:#c2410c;}
-.modal-confirmacion-importacion-advertencia{
-  margin:0 24px;
-  padding:12px 13px;
-  border:1px solid #fed7aa;
-  border-radius:10px;
-  background:#fffbeb;
-  color:#92400e;
-  font-size:12px;
-  line-height:1.55;
-}
-.modal-confirmacion-importacion-acciones{
-  display:flex;
-  justify-content:flex-end;
-  gap:9px;
-  flex-wrap:wrap;
-  padding:20px 24px 23px;
-}
-.modal-confirmacion-importacion-acciones .btn{
-  min-height:40px;
-  padding:9px 14px;
-  border-radius:9px;
-}
-@keyframes entradaModalSeleccionImportacion{
-  from{opacity:0;transform:translateY(8px) scale(.98);}
-  to{opacity:1;transform:translateY(0) scale(1);}
-}
-@media(max-width:540px){
-  .modal-confirmacion-importacion{padding:12px;}
-  .modal-confirmacion-importacion-card{max-width:100%;border-radius:15px;}
-  .modal-confirmacion-importacion-cabecera{padding:20px 18px 15px;gap:11px;}
-  .modal-confirmacion-importacion-cabecera h2{font-size:17px;padding-right:17px;}
-  .modal-confirmacion-importacion-texto{padding:0 18px 14px;}
-  .modal-confirmacion-importacion-resumen{margin:0 18px 13px;}
-  .modal-confirmacion-importacion-advertencia{margin:0 18px;}
-  .modal-confirmacion-importacion-acciones{flex-direction:column-reverse;padding:17px 18px 19px;}
-  .modal-confirmacion-importacion-acciones .btn{width:100%;}
-}
-</style>
-
-
-<style id="estilos-confirmacion-final-importacion">
-.modal-confirmacion-importacion-icono-guardar{
-  background:#dcfce7;
-  color:#15803d;
-  box-shadow:inset 0 0 0 1px #bbf7d0;
-}
-.modal-confirmacion-importacion-icono-guardar span{
-  font-size:25px;
-  line-height:1;
-}
-.modal-confirmacion-importacion-advertencia-final{
-  border-color:#bfdbfe;
-  background:#eff6ff;
-  color:#1e40af;
-}
-#btnConfirmarEjecucionImportacion{
-  background:#16a34a;
-  border-color:#16a34a;
-}
-#btnConfirmarEjecucionImportacion:hover{
-  background:#15803d;
-}
-</style>
-
-
-<style id="estilos-resultado-importacion-final">
-.importacion-resultado-final{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  margin:10px 0 12px;
-  padding:12px 14px;
-  border:1px solid #86efac;
-  border-radius:9px;
-  background:#f0fdf4;
-  color:#166534;
-}
-.importacion-resultado-final strong{font-size:14px;}
-.importacion-resultado-final span{font-size:13px;font-weight:700;}
-.importacion-resultado-final small{font-size:11px;line-height:1.45;color:#166534;}
-.importacion-excel-tabla tr.importacion-fila-importada td{background:#f0fdf4 !important;}
-.importacion-excel-tabla tr.importacion-fila-guardado-error td{background:#fff7ed !important;}
 </style>
 
 </head>
@@ -3039,7 +2556,6 @@ Marca *
 <option value="Faw">Faw</option>
 <option value="Jetour">Jetour</option>
 <option value="Kaiyi">Kaiyi</option>
-<option value="Karry">Karry</option>
 <option value="KYC">KYC</option>
 <option value="Nissan">Nissan</option>
 <option value="Soueast">Soueast</option>
@@ -3953,11 +3469,9 @@ class="section">
 <input
 id="buscarPasado"
 type="text"
-placeholder="Buscar por placa o VIN"
-onkeydown="if(event.key==='Enter'){event.preventDefault();if(!event.repeat)buscarRegistroPasado();}">
+placeholder="Buscar por placa o VIN">
 
 <button
-type="button"
 class="btn btn-primary"
 onclick="buscarRegistroPasado()">
 
@@ -3966,19 +3480,6 @@ onclick="buscarRegistroPasado()">
 </button>
 
 </div>
-
-<div class="regularizacion-importar-box">
-  <div class="regularizacion-importar-info">
-    <strong>📥 Importar regularizaciones desde Excel</strong>
-    <span>Sube un Excel con fecha de lavado, tipo, marca, placa o VIN y los servicios realizados. Podrás revisar y corregir todo antes de guardar.</span>
-  </div>
-  <input id="archivoImportarRegularizaciones" type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="analizarExcelRegularizaciones(event)">
-  <button type="button" class="btn btn-success" onclick="document.getElementById('archivoImportarRegularizaciones').click()">
-    📥 Importar Excel
-  </button>
-</div>
-
-<div id="previsualizacionImportacionRegularizaciones" class="previsualizacion-importacion-regularizaciones" style="display:none"></div>
 
 <div class="filtros-pasados-toggle">
   <button
@@ -4117,7 +3618,6 @@ onclick="buscarRegistroPasado()">
 <option value="Faw">Faw</option>
 <option value="Jetour">Jetour</option>
 <option value="Kaiyi">Kaiyi</option>
-<option value="Karry">Karry</option>
 <option value="KYC">KYC</option>
 <option value="Nissan">Nissan</option>
 <option value="Soueast">Soueast</option>
@@ -4126,8 +3626,10 @@ onclick="buscarRegistroPasado()">
 </div>
 
 <div class="form-group">
-<label>Foto de ingreso</label>
-<input id="pasadoFotoIngreso" type="file" accept="image/*" capture="environment">
+<label>Servicio *</label>
+<select id="pasadoServicio">
+  <option value="">⏳ Cargando servicios...</option>
+</select>
 </div>
 
 <div class="form-group">
@@ -4136,15 +3638,8 @@ onclick="buscarRegistroPasado()">
 </div>
 
 <div class="form-group">
-<label>Servicios realizados *</label>
-<select id="pasadoServicio">
-  <option value="">⏳ Cargando servicios...</option>
-</select>
-<div id="serviciosPasadosAdicionales" class="servicios-pasados-adicionales" aria-live="polite"></div>
-<button type="button" id="btnAgregarServicioPasado" class="pasado-agregar-servicio-btn" onclick="agregarServicioPasadoAdicional()">
-  ＋ Agregar servicio
-</button>
-<small class="pasado-servicios-ayuda">Puedes registrar varios servicios realizados al mismo vehículo.</small>
+<label>Foto de ingreso</label>
+<input id="pasadoFotoIngreso" type="file" accept="image/*" capture="environment">
 </div>
 
 
@@ -4593,7 +4088,6 @@ id="tablaHistorial">
 <option value="Faw">Faw</option>
 <option value="Jetour">Jetour</option>
 <option value="Kaiyi">Kaiyi</option>
-<option value="Karry">Karry</option>
 <option value="KYC">KYC</option>
 <option value="Nissan">Nissan</option>
 <option value="Soueast">Soueast</option>
@@ -5400,40 +4894,64 @@ function servicioActualPorNombre(nombre){
 let cotizacionesPyp = [];
 let cotizacionesPypSeleccionadas = new Set();
 let facturasRelacionadasPyp = {};
+let facturasActivasRelacionadasPyp = {};
+let facturasAnuladasRelacionadasPyp = {};
 let facturasRelacionadasPypCargaOk = false;
+
+function esFacturaAnuladaAutocamiones(factura){
+  if(!factura) return false;
+  return [factura.estado_factura,factura.estado,factura.estado_pago].some(function(valor){
+    const estado=String(valor||"").trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+    return ["anulada","anulado","cancelada","cancelado","void"].includes(estado);
+  });
+}
 
 async function cargarFacturasRelacionadasPyp(){
   facturasRelacionadasPyp = {};
+  facturasActivasRelacionadasPyp = {};
+  facturasAnuladasRelacionadasPyp = {};
   facturasRelacionadasPypCargaOk = false;
   try{
     const headers={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY};
     const respuestas=await Promise.all([
-      fetch(SUPABASE_URL+"/rest/v1/facturas_autocamiones?select=*",{method:"GET",headers:headers,cache:"no-store"}),
+      fetch(SUPABASE_URL+"/rest/v1/facturas_autocamiones?select=id,numero_factura,estado_factura,estado_pago,fecha_emision,created_at",{method:"GET",headers:headers,cache:"no-store"}),
       fetch(SUPABASE_URL+"/rest/v1/factura_detalle_autocamiones?select=factura_id,vehiculo_id",{method:"GET",headers:headers,cache:"no-store"})
     ]);
     if(!respuestas[0].ok) throw new Error(await respuestas[0].text());
     if(!respuestas[1].ok) throw new Error(await respuestas[1].text());
     const facturas=await respuestas[0].json()||[];
     const detalles=await respuestas[1].json()||[];
-    const facturaPorId={};
-    facturas.forEach(function(f){facturaPorId[String(f.id)]=f;});
+
+    const porId={};
+    facturas.forEach(function(f){porId[String(f.id)]=f;});
+
+    // Guardar primero las anuladas solo como referencia histórica.
     detalles.forEach(function(d){
       const vehiculoId=String(d.vehiculo_id||"");
-      const factura=facturaPorId[String(d.factura_id||"")];
-      if(!vehiculoId || !factura) return;
-
-      const anterior=facturasRelacionadasPyp[vehiculoId];
-      const nuevaAnulada=facturaEstaAnuladaAutocamiones(factura);
-      const anteriorAnulada=facturaEstaAnuladaAutocamiones(anterior);
-
-      // Priorizar cualquier factura vigente sobre las anuladas.
-      // Si hay varias vigentes, elegir la creada más recientemente.
-      if(!anterior ||
-         (anteriorAnulada && !nuevaAnulada) ||
-         (anteriorAnulada===nuevaAnulada && compararFacturasPorRecencia(factura,anterior)<0)){
-        facturasRelacionadasPyp[vehiculoId]=factura;
+      const factura=porId[String(d.factura_id||"")];
+      if(vehiculoId && factura && esFacturaAnuladaAutocamiones(factura)){
+        if(!facturasAnuladasRelacionadasPyp[vehiculoId]){
+          facturasAnuladasRelacionadasPyp[vehiculoId]=factura.numero_factura||true;
+        }
       }
     });
+
+    // Las facturas activas se ordenan de más reciente a más antigua.
+    const activas=facturas.filter(function(f){return !esFacturaAnuladaAutocamiones(f);});
+    activas.sort(function(a,b){
+      return String(b.fecha_emision||b.created_at||"").localeCompare(String(a.fecha_emision||a.created_at||""));
+    });
+    const activosPorId={};
+    activas.forEach(function(f){activosPorId[String(f.id)]=f;});
+    detalles.forEach(function(d){
+      const vehiculoId=String(d.vehiculo_id||"");
+      const factura=activosPorId[String(d.factura_id||"")];
+      if(vehiculoId && factura && !facturasActivasRelacionadasPyp[vehiculoId]){
+        facturasActivasRelacionadasPyp[vehiculoId]=true;
+        facturasRelacionadasPyp[vehiculoId]=factura.numero_factura||"";
+      }
+    });
+
     facturasRelacionadasPypCargaOk = true;
     return true;
   }catch(error){
@@ -5445,10 +4963,16 @@ async function cargarFacturasRelacionadasPyp(){
 async function restaurarCotizacionesPypPendientesDeEmision(){
   if(!facturasRelacionadasPypCargaOk) return;
 
+  // Si el vehículo tiene una factura activa, jamás se libera.
+  // Si solo tiene facturas anuladas, se repara también el estado que pudiera
+  // haber quedado mal por una anulación anterior a esta corrección.
   const candidatas=(cotizacionesPyp||[]).filter(function(c){
-    return String(c.estado||"")==="Facturada" &&
-      c.facturacion_id &&
-      !facturasRelacionadasPyp[String(c.facturacion_id)];
+    const estado=String(c.estado||"").trim().toLowerCase();
+    const idVehiculo=String(c.facturacion_id||"");
+    const sinFacturaVigente=Boolean(idVehiculo) && !facturasActivasRelacionadasPyp[idVehiculo];
+    const facturaFueAnulada=Boolean(facturasAnuladasRelacionadasPyp[idVehiculo]);
+    return sinFacturaVigente && facturaFueAnulada &&
+      ["facturada","anulada","aprobada"].includes(estado);
   });
   if(!candidatas.length) return;
 
@@ -5458,27 +4982,32 @@ async function restaurarCotizacionesPypPendientesDeEmision(){
   try{
     const idsQuery=vehiculoIds.map(encodeURIComponent).join(",");
     const respuesta=await fetch(
-      SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?select=id,facturado&id=in.("+idsQuery+")",
+      SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?select=id,facturado,fecha_facturacion,estado&id=in.("+idsQuery+")",
       {method:"GET",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},cache:"no-store"}
     );
     if(!respuesta.ok) throw new Error(await respuesta.text());
 
     const vehiculos=await respuesta.json()||[];
-    const porId={};
-    vehiculos.forEach(function(v){porId[String(v.id)]=v;});
+    const idsExistentes=new Set(vehiculos.map(function(v){return String(v.id);}));
+    const idsLiberar=vehiculoIds.filter(function(id){return idsExistentes.has(String(id));});
+    if(!idsLiberar.length) return;
 
-    // Recuperar solo cotizaciones cuyo registro vinculado aún NO fue facturado.
-    // Si la factura ya se emitió, se respeta el estado aunque falte la relación del detalle.
-    const recuperar=candidatas.filter(function(c){
-      const vehiculo=porId[String(c.facturacion_id)];
-      return vehiculo && !(vehiculo.facturado===true || String(vehiculo.facturado).toLowerCase()==="true");
-    });
-    if(!recuperar.length) return;
+    // Reparar vehículos antiguos que seguían marcados como facturados, siempre
+    // que el mapa completo de facturas confirme que no tienen otra factura vigente.
+    const liberar=await fetch(
+      SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?id=in.("+idsLiberar.map(encodeURIComponent).join(",")+")",
+      {
+        method:"PATCH",
+        headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+        body:JSON.stringify({facturado:false,fecha_facturacion:null,estado:"Finalizado"})
+      }
+    );
+    if(!liberar.ok) throw new Error("No se pudieron liberar los registros asociados a facturas anuladas: "+await liberar.text());
 
+    const recuperar=candidatas.filter(function(c){return idsExistentes.has(String(c.facturacion_id));});
     const cotizacionIds=recuperar.map(function(c){return String(c.id);});
-    const filtroIds=cotizacionIds.map(encodeURIComponent).join(",");
     const patch=await fetch(
-      SUPABASE_URL+"/rest/v1/cotizaciones_pyp_autocamiones?id=in.("+filtroIds+")",
+      SUPABASE_URL+"/rest/v1/cotizaciones_pyp_autocamiones?id=in.("+cotizacionIds.map(encodeURIComponent).join(",")+")",
       {
         method:"PATCH",
         headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
@@ -5490,11 +5019,10 @@ async function restaurarCotizacionesPypPendientesDeEmision(){
     recuperar.forEach(function(c){
       c.estado="Aprobada";
       c.fecha_facturacion=null;
-      c._pendiente_emision=true;
+      c._pendiente_emision=false;
     });
   }catch(error){
-    console.warn("No se pudieron recuperar las cotizaciones PYP sin factura emitida.",error);
-    // Si no se pudo comprobar el registro asociado, no cambiar su estado a ciegas.
+    console.warn("No se pudieron recuperar las cotizaciones PYP relacionadas con facturas anuladas.",error);
   }
 }
 
@@ -5617,27 +5145,27 @@ function renderizarCotizacionesPyp(){
     const seleccionado=cotizacionesPypSeleccionadas.has(String(c.id));
     const tipoCot=normalizarTipoAtencion(c.tipo_registro||c.tipo||"Taller");
     const identificador=tipoCot==="Nuevo"?(c.vin||"—"):(c.placa||"—");
-    const facturaRelacionadaPyp=facturasRelacionadasPyp[String(c.facturacion_id||"")] || null;
-    const numeroFacturaPyp=facturaRelacionadaPyp ? String(facturaRelacionadaPyp.numero_factura||"").trim() : "";
-    const estadoPagoPyp=facturaRelacionadaPyp && typeof obtenerEstadoPagoFactura==="function"
-      ? obtenerEstadoPagoFactura(facturaRelacionadaPyp)
-      : "";
-    const estadoFacturaCotizacion=estadoPagoPyp==="Pagada" ? "Pagado"
-      : (estadoPagoPyp==="Anulada" ? "Anulada" : (facturaRelacionadaPyp ? "Facturada" : ""));
-    const enProcesoFacturacion=Boolean(c.facturacion_id) && !facturaRelacionadaPyp &&
+    const idVehiculoPyp=String(c.facturacion_id||"");
+    const numeroFacturaPyp=facturasRelacionadasPyp[idVehiculoPyp] || "";
+    const tieneFacturaActivaPyp=Boolean(facturasActivasRelacionadasPyp[idVehiculoPyp]);
+    const tieneFacturaAnuladaPyp=Boolean(facturasAnuladasRelacionadasPyp[idVehiculoPyp]);
+    const enProcesoFacturacion=Boolean(c.facturacion_id) && !tieneFacturaActivaPyp && !tieneFacturaAnuladaPyp &&
       (estadoGuardado==="Aprobada" || c._pendiente_emision===true);
-    const estado=estadoFacturaCotizacion || (enProcesoFacturacion ? "En Facturación" : estadoGuardado);
+    const estado=tieneFacturaActivaPyp ? "Facturada" : (enProcesoFacturacion ? "En Facturación" : estadoGuardado);
     const esPendiente=estadoGuardado==="Pendiente";
     const casilla=esPendiente ? '<input type="checkbox" class="check-cotizacion-pyp" aria-label="Seleccionar '+esc(c.correlativo||"cotización")+'" '+(seleccionado?'checked ':'')+'onchange="cambiarSeleccionCotizacionPyp(\''+id+'\',this.checked)">' : '';
-    const facturaHtml=numeroFacturaPyp
-      ? '<span class="pyp-factura-badge">'+esc(numeroFacturaPyp)+'</span>'
+    const facturaHtml=tieneFacturaActivaPyp
+      ? (numeroFacturaPyp
+        ? '<span class="pyp-factura-badge">'+esc(numeroFacturaPyp)+'</span>'
+        : '<span class="pyp-factura-pendiente">Pendiente de número</span>')
       : (enProcesoFacturacion
         ? '<span class="pyp-factura-pendiente">Pendiente de emisión</span>'
-        : (estadoGuardado==="Facturada" ? '<span class="pyp-factura-pendiente">Pendiente de número</span>' : '—'));
+        : '—');
     const acciones=
       '<div class="pyp-acciones-cot">'+
       '<button type="button" class="btn btn-ver-cot-pyp" style="padding:6px 9px;font-size:12px" onclick="verCotizacionPyp(\''+id+'\')">👁 Ver</button>'+
       '<button type="button" class="btn btn-desc-cot-pyp" style="padding:6px 9px;font-size:12px" onclick="descargarCotizacionPyp(\''+id+'\')">⬇ Descargar</button>'+
+      '<button type="button" class="btn btn-editar-cot-pyp" style="padding:6px 9px;font-size:12px" onclick="solicitarEdicionCotizacionPyp(\''+id+'\')">✏️ Editar</button>'+
       (estadoGuardado==="Pendiente" ? '<button type="button" class="btn btn-aprobar-cot-pyp" style="padding:6px 9px;font-size:12px" onclick="aprobarCotizacionPyp(\''+id+'\')">✓ Aprobar</button>' :
        estadoGuardado==="Aprobada" ? (c.facturacion_id ? '<button type="button" class="btn btn-secondary" style="padding:6px 9px;font-size:12px" onclick="continuarFacturacionCotizacionExistente(\''+id+'\')">🧾 Continuar facturación</button>' : '<button type="button" class="btn btn-secondary" style="padding:6px 9px;font-size:12px" onclick="pasarCotizacionAFacturacion(\''+id+'\')">🧾 Pasar a facturación</button>') : '')+
       '</div>';
@@ -5984,6 +5512,436 @@ async function verCotizacionPyp(id){
 async function descargarCotizacionPyp(id){
   try{const c=cotizacionesPyp.find(function(x){return String(x.id)===String(id);});if(!c) return;const d=await obtenerDetalleCotizacionPyp(id);const doc=construirPdfCotizacionPyp(c,d);doc.save((c.correlativo||"cotizacion-pyp")+".pdf");}catch(e){console.error(e);mostrarAlerta("No se pudo descargar la cotización.","error");}
 }
+
+
+/* =====================================================
+   EDICIÓN PROTEGIDA DE COTIZACIONES PYP
+===================================================== */
+let cotizacionPypPendienteEdicion=null;
+let detalleCotizacionPypEdicion=[];
+let cotizacionPypEditando=null;
+let editorCotPypGuardando=false;
+
+function solicitarEdicionCotizacionPyp(id){
+  const cotizacion=(cotizacionesPyp||[]).find(function(c){return String(c.id)===String(id);});
+  if(!cotizacion)return;
+  cotizacionPypPendienteEdicion=cotizacion;
+  const modal=document.getElementById("modalPasswordEditarCotizacionPyp");
+  const input=document.getElementById("passwordEditarCotizacionPyp");
+  const error=document.getElementById("errorPasswordEditarCotizacionPyp");
+  if(input)input.value="";
+  if(error){error.style.display="none";error.textContent="";}
+  if(modal)modal.classList.add("active");
+  setTimeout(function(){if(input)input.focus();},80);
+}
+
+function cerrarPasswordEditarCotizacionPyp(){
+  const modal=document.getElementById("modalPasswordEditarCotizacionPyp");
+  const input=document.getElementById("passwordEditarCotizacionPyp");
+  const error=document.getElementById("errorPasswordEditarCotizacionPyp");
+  if(modal)modal.classList.remove("active");
+  if(input)input.value="";
+  if(error){error.style.display="none";error.textContent="";}
+  cotizacionPypPendienteEdicion=null;
+}
+
+function validarPasswordEditarCotizacionPyp(){
+  const input=document.getElementById("passwordEditarCotizacionPyp");
+  const error=document.getElementById("errorPasswordEditarCotizacionPyp");
+  if(!input)return;
+  if(input.value===PASSWORD_ADMINISTRACION){
+    const cotizacion=cotizacionPypPendienteEdicion;
+    const modal=document.getElementById("modalPasswordEditarCotizacionPyp");
+    if(modal)modal.classList.remove("active");
+    input.value="";
+    if(error){error.style.display="none";error.textContent="";}
+    cotizacionPypPendienteEdicion=null;
+    abrirEditorCotizacionPyp(cotizacion).catch(function(e){
+      console.error("No se pudo abrir la edición PYP:",e);
+      mostrarAlerta(e.message||"No se pudo abrir el editor de la cotización.","error");
+    });
+    return;
+  }
+  if(error){error.textContent="La contraseña es incorrecta. Verifique e inténtelo nuevamente.";error.style.display="block";}
+  input.select();
+}
+
+function actualizarCamposIdentificadorEditorCotPyp(){
+  const tipo=document.getElementById("editorCotPypTipo")?.value||"Taller";
+  const placa=document.getElementById("editorCotPypGrupoPlaca");
+  const vin=document.getElementById("editorCotPypGrupoVin");
+  if(placa)placa.style.display=tipo==="Nuevo"?"none":"block";
+  if(vin)vin.style.display=tipo==="Nuevo"?"block":"none";
+}
+
+function obtenerCatalogoEdicionCotPyp(){
+  const pyp=(Array.isArray(serviciosPlanchadoPintura)?serviciosPlanchadoPintura:[]).map(function(s){
+    return {clave:"PYP|"+String(s.id),nombre:String(s.nombre_servicio||""),precio:Number(s.precio_sin_igv||0),origen:"PYP"};
+  });
+  const lavado=(Array.isArray(serviciosAutoCamiones)?serviciosAutoCamiones:[]).map(function(s){
+    return {clave:"LAVADO|"+String(s.id),nombre:String(s.nombre_servicio||""),precio:Number(s.precio_sin_igv||0),origen:"LAVADO"};
+  });
+  return pyp.concat(lavado).filter(function(s){return s.nombre;});
+}
+
+function buscarClaveCatalogoEdicionCotPyp(nombre){
+  const q=String(nombre||"").trim().toLocaleLowerCase("es");
+  const catalogo=obtenerCatalogoEdicionCotPyp();
+  let item=catalogo.find(function(s){return s.nombre.trim().toLocaleLowerCase("es")===q&&s.origen==="PYP";});
+  if(!item)item=catalogo.find(function(s){return s.nombre.trim().toLocaleLowerCase("es")===q;});
+  return item?item.clave:"CUSTOM";
+}
+
+function totalesEditorCotizacionPyp(){
+  const bruto=detalleCotizacionPypEdicion.reduce(function(t,s){
+    return t+Math.max(0,Number(s.precio_unitario||0))*Math.max(0,Number(s.cantidad||0));
+  },0);
+  const descuento=detalleCotizacionPypEdicion.reduce(function(t,s){return t+Math.max(0,Number(s.descuento||0));},0);
+  const neto=Math.max(0,Number((bruto-descuento).toFixed(2)));
+  const igv=Number((neto*IGV_AUTOCAMIONES).toFixed(2));
+  return {bruto:Number(bruto.toFixed(2)),descuento:Number(descuento.toFixed(2)),neto:neto,igv:igv,total:Number((neto+igv).toFixed(2))};
+}
+
+function recalcularVistaTotalesEditorCotPyp(){
+  const cont=document.getElementById("editorCotPypTotales");
+  if(!cont)return;
+  const t=totalesEditorCotizacionPyp();
+  cont.innerHTML=
+    '<div class="editor-cot-pyp-total"><span>Subtotal bruto</span><strong>'+formatoSolesCotPyp(t.bruto)+'</strong></div>'+
+    '<div class="editor-cot-pyp-total"><span>Descuento</span><strong>'+formatoSolesCotPyp(t.descuento)+'</strong></div>'+
+    '<div class="editor-cot-pyp-total"><span>Subtotal sin IGV</span><strong>'+formatoSolesCotPyp(t.neto)+'</strong></div>'+
+    '<div class="editor-cot-pyp-total"><span>Total con IGV</span><strong>'+formatoSolesCotPyp(t.total)+'</strong></div>';
+}
+
+function actualizarItemEditorCotPyp(indice,campo,valor){
+  const item=detalleCotizacionPypEdicion[indice];if(!item)return;
+  if(campo==="cantidad"){
+    let n=Number(String(valor||"").replace(",","."));
+    if(!Number.isFinite(n)||n<=0)n=1;
+    item.cantidad=Math.round(n*2)/2;
+  }else if(campo==="precio_unitario"||campo==="descuento"){
+    let n=Number(String(valor||"").replace(",","."));
+    if(!Number.isFinite(n)||n<0)n=0;
+    item[campo]=Number(n.toFixed(2));
+    if(campo==="descuento")item.descuento=Math.min(item.descuento,Number(item.precio_unitario||0)*Number(item.cantidad||1));
+  }else{
+    item[campo]=String(valor||"");
+    if(campo==="servicio")item.tipo_trabajo=item.servicio;
+  }
+  renderizarItemsEditorCotizacionPyp();
+}
+
+function seleccionarCatalogoItemEditorCotPyp(indice,clave){
+  const item=detalleCotizacionPypEdicion[indice];if(!item)return;
+  if(clave==="CUSTOM"){
+    item.es_manual=true;item.clave_catalogo="CUSTOM";
+    if(!item.servicio)item.servicio="";
+    item.tipo_trabajo=item.servicio;
+  }else{
+    const encontrado=obtenerCatalogoEdicionCotPyp().find(function(s){return s.clave===clave;});
+    if(!encontrado)return;
+    item.es_manual=false;item.clave_catalogo=clave;
+    item.servicio=encontrado.nombre;item.tipo_trabajo=encontrado.nombre;
+    item.precio_unitario=encontrado.precio;
+  }
+  renderizarItemsEditorCotizacionPyp();
+}
+
+function agregarItemEditorCotizacionPyp(){
+  detalleCotizacionPypEdicion.push({
+    item:detalleCotizacionPypEdicion.length+1,servicio:"",tipo_trabajo:"",pieza:"",
+    cantidad:1,precio_unitario:0,descuento:0,subtotal:0,es_manual:true,clave_catalogo:"CUSTOM"
+  });
+  renderizarItemsEditorCotizacionPyp();
+}
+
+function quitarItemEditorCotizacionPyp(indice){
+  detalleCotizacionPypEdicion.splice(indice,1);
+  renderizarItemsEditorCotizacionPyp();
+}
+
+function renderizarItemsEditorCotizacionPyp(){
+  const tbody=document.getElementById("editorCotPypItemsBody");if(!tbody)return;
+  const catalogo=obtenerCatalogoEdicionCotPyp().slice().sort(function(a,b){
+    return a.nombre.localeCompare(b.nombre,"es",{sensitivity:"base",numeric:true});
+  });
+  tbody.innerHTML=detalleCotizacionPypEdicion.map(function(item,i){
+    const clave=item.clave_catalogo||buscarClaveCatalogoEdicionCotPyp(item.servicio);
+    item.clave_catalogo=clave;item.es_manual=clave==="CUSTOM";
+    const opciones='<option value="CUSTOM" '+(clave==="CUSTOM"?"selected":"")+'>Otros / Manual</option>'+
+      catalogo.map(function(s){return '<option value="'+esc(s.clave)+'" '+(clave===s.clave?"selected":"")+'>'+esc(s.nombre)+' — S/ '+s.precio.toFixed(2)+'</option>';}).join("");
+    const nombre=item.es_manual
+      ? '<input type="text" value="'+esc(item.servicio||"")+'" placeholder="Escriba el servicio" onchange="actualizarItemEditorCotPyp('+i+',\'servicio\',this.value)" onblur="actualizarItemEditorCotPyp('+i+',\'servicio\',this.value)">'
+      : '<strong>'+esc(item.servicio||"")+'</strong>';
+    const cantidad=Number(item.cantidad||1),precio=Number(item.precio_unitario||0),descuento=Number(item.descuento||0);
+    const subtotal=Math.max(0,precio*cantidad-descuento);item.subtotal=Number(subtotal.toFixed(2));
+    return '<tr>'+
+      '<td class="editor-servicio-nombre"><select onchange="seleccionarCatalogoItemEditorCotPyp('+i+',this.value)">'+opciones+'</select>'+nombre+'</td>'+
+      '<td class="editor-servicio-pieza"><input type="text" value="'+esc(item.pieza||"")+'" placeholder="Pieza / paño" onchange="actualizarItemEditorCotPyp('+i+',\'pieza\',this.value)"></td>'+
+      '<td><input class="editor-cantidad" type="number" min="0.5" step="0.5" value="'+cantidad+'" onchange="actualizarItemEditorCotPyp('+i+',\'cantidad\',this.value)"></td>'+
+      '<td><input class="editor-precio" type="number" min="0" step="0.01" value="'+precio.toFixed(2)+'" onchange="actualizarItemEditorCotPyp('+i+',\'precio_unitario\',this.value)"></td>'+
+      '<td><input class="editor-descuento" type="number" min="0" step="0.01" value="'+descuento.toFixed(2)+'" onchange="actualizarItemEditorCotPyp('+i+',\'descuento\',this.value)"></td>'+
+      '<td class="editor-subtotal">'+formatoSolesCotPyp(subtotal)+'</td>'+
+      '<td><button type="button" class="editor-quitar" title="Quitar servicio" onclick="quitarItemEditorCotizacionPyp('+i+')">×</button></td>'+
+    '</tr>';
+  }).join("");
+  recalcularVistaTotalesEditorCotPyp();
+}
+
+async function verificarFacturaActivaCotizacionPyp(cotizacion){
+  if(!cotizacion||!cotizacion.facturacion_id)return {editable:true,vehiculo:null,facturas:[]};
+  const vehiculoId=String(cotizacion.facturacion_id);
+  const headers={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY};
+  const respuestas=await Promise.all([
+    fetch(SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?select=*&id=eq."+encodeURIComponent(vehiculoId),{method:"GET",headers:headers,cache:"no-store"}),
+    fetch(SUPABASE_URL+"/rest/v1/factura_detalle_autocamiones?select=factura_id&vehiculo_id=eq."+encodeURIComponent(vehiculoId),{method:"GET",headers:headers,cache:"no-store"})
+  ]);
+  if(!respuestas[0].ok)throw new Error("No se pudo comprobar el registro vinculado: "+await respuestas[0].text());
+  if(!respuestas[1].ok)throw new Error("No se pudo comprobar las facturas asociadas: "+await respuestas[1].text());
+  const vehiculos=await respuestas[0].json()||[];
+  const detalles=await respuestas[1].json()||[];
+  const vehiculo=vehiculos[0]||null;
+  if(!vehiculo)throw new Error("La cotización tiene un registro vinculado que ya no existe. No se puede editar de forma segura.");
+  const ids=Array.from(new Set(detalles.map(function(d){return String(d.factura_id||"");}).filter(Boolean)));
+  if(!ids.length)return {editable:true,vehiculo:vehiculo,facturas:[]};
+
+  const facturasResp=await fetch(SUPABASE_URL+"/rest/v1/facturas_autocamiones?select=*&id=in.("+ids.map(encodeURIComponent).join(",")+")",{method:"GET",headers:headers,cache:"no-store"});
+  if(!facturasResp.ok)throw new Error("No se pudo verificar el estado de las facturas asociadas: "+await facturasResp.text());
+  const facturas=await facturasResp.json()||[];
+  function esAnulada(f){
+    return [f.estado_factura,f.estado,f.estado_pago].some(function(x){
+      const e=String(x||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+      return ["anulada","anulado","void","cancelada","cancelado"].includes(e);
+    });
+  }
+  const vigentes=facturas.filter(function(f){return !esAnulada(f);});
+  if(vigentes.length){
+    return {editable:false,vehiculo:vehiculo,facturas:facturas,motivo:"Esta cotización tiene una factura vigente ("+(vigentes[0].numero_factura||"registrada")+"). Para conservar la integridad del comprobante, no se puede modificar."};
+  }
+  return {editable:true,vehiculo:vehiculo,facturas:facturas,soloAnuladas:facturas.length>0};
+}
+
+async function abrirEditorCotizacionPyp(cotizacion){
+  if(!cotizacion)return;
+  const integridad=await verificarFacturaActivaCotizacionPyp(cotizacion);
+  if(!integridad.editable){mostrarAlerta(integridad.motivo||"No se puede editar una cotización con factura vigente.","error");return;}
+  const detalle=await obtenerDetalleCotizacionPyp(cotizacion.id);
+  if(!detalle.length)throw new Error("La cotización no tiene detalle para editar.");
+  cotizacionPypEditando=cotizacion;
+  detalleCotizacionPypEdicion=detalle.map(function(d){
+    const nombre=String(d.tipo_trabajo||d.servicio||"").trim();
+    return {
+      item:Number(d.item||1),servicio:nombre,tipo_trabajo:nombre,pieza:String(d.pieza||""),
+      cantidad:Number(d.cantidad||1),precio_unitario:Number(d.precio_unitario||0),
+      descuento:Number(d.descuento||0),subtotal:Number(d.subtotal||0),
+      clave_catalogo:buscarClaveCatalogoEdicionCotPyp(nombre),es_manual:false
+    };
+  });
+
+  function asignar(id,valor){const el=document.getElementById(id);if(el)el.value=valor==null?"":String(valor);}
+  asignar("editorCotPypCorrelativo",cotizacion.correlativo||"—");
+  asignar("editorCotPypTipo",normalizarTipoAtencion(cotizacion.tipo_registro||"Taller"));
+  asignar("editorCotPypMarca",cotizacion.marca||"");
+  asignar("editorCotPypPlaca",cotizacion.placa||"");
+  asignar("editorCotPypVin",cotizacion.vin||"");
+  asignar("editorCotPypCliente",cotizacion.cliente||"");
+  asignar("editorCotPypTelefono",cotizacion.telefono||"");
+  asignar("editorCotPypEmail",cotizacion.email||"");
+  asignar("editorCotPypObservaciones",cotizacion.observaciones||"");
+  actualizarCamposIdentificadorEditorCotPyp();
+
+  const aviso=document.getElementById("editorCotPypAviso");
+  if(aviso){
+    aviso.style.display=integridad.soloAnuladas?"block":"none";
+    aviso.textContent=integridad.soloAnuladas
+      ?"La factura anterior está anulada. Al guardar, el registro vinculado se actualizará y liberará para una nueva facturación; la cotización volverá a Pendiente."
+      :"Los cambios requerirán una nueva aprobación antes de volver a facturar.";
+  }
+  renderizarItemsEditorCotizacionPyp();
+  const error=document.getElementById("errorGuardarEditorCotPyp");
+  if(error){error.style.display="none";error.textContent="";}
+  const modal=document.getElementById("modalEditorCotizacionPyp");
+  if(modal)modal.classList.add("active");
+}
+
+function cerrarEditorCotizacionPyp(){
+  if(editorCotPypGuardando)return;
+  const modal=document.getElementById("modalEditorCotizacionPyp");
+  if(modal)modal.classList.remove("active");
+  cotizacionPypEditando=null;
+  detalleCotizacionPypEdicion=[];
+}
+
+function construirPayloadDetalleEdicionCotPyp(id){
+  return detalleCotizacionPypEdicion.map(function(s,i){
+    const cantidad=Number(s.cantidad||1),precio=Number(s.precio_unitario||0),descuento=Number(s.descuento||0);
+    const nombre=String(s.servicio||"").trim();
+    return {cotizacion_id:id,item:i+1,servicio:nombre,pieza:String(s.pieza||"").trim(),tipo_trabajo:nombre,cantidad:cantidad,precio_unitario:precio,descuento:descuento,subtotal:Math.max(0,Number((precio*cantidad-descuento).toFixed(2)))};
+  });
+}
+
+async function restaurarDetalleCotizacionPyp(id,detalleOriginal){
+  if(!detalleOriginal.length)return;
+  const respaldo=detalleOriginal.map(function(d,i){
+    return {cotizacion_id:id,item:i+1,servicio:String(d.servicio||""),pieza:String(d.pieza||""),tipo_trabajo:String(d.tipo_trabajo||d.servicio||""),cantidad:Number(d.cantidad||1),precio_unitario:Number(d.precio_unitario||0),descuento:Number(d.descuento||0),subtotal:Number(d.subtotal||0)};
+  });
+  const resp=await fetch(SUPABASE_URL+"/rest/v1/cotizacion_detalle_pyp_autocamiones",{
+    method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+    body:JSON.stringify(respaldo)
+  });
+  if(!resp.ok)throw new Error("No se pudo restaurar el detalle original: "+await resp.text());
+}
+
+async function guardarEdicionCotizacionPyp(){
+  if(editorCotPypGuardando||!cotizacionPypEditando)return;
+  const error=document.getElementById("errorGuardarEditorCotPyp");
+  const boton=document.getElementById("btnGuardarEditorCotPyp");
+  const mostrarError=function(m){if(error){error.textContent=m;error.style.display="block";}else mostrarAlerta(m,"error");};
+  const marca=document.getElementById("editorCotPypMarca")?.value||"";
+  const tipo=document.getElementById("editorCotPypTipo")?.value||"Taller";
+  const placa=String(document.getElementById("editorCotPypPlaca")?.value||"").trim().toUpperCase();
+  const vin=String(document.getElementById("editorCotPypVin")?.value||"").trim().toUpperCase();
+  const cliente=String(document.getElementById("editorCotPypCliente")?.value||"").trim();
+  const telefono=String(document.getElementById("editorCotPypTelefono")?.value||"").trim();
+  const email=String(document.getElementById("editorCotPypEmail")?.value||"").trim();
+  const observaciones=String(document.getElementById("editorCotPypObservaciones")?.value||"").trim();
+
+  if(!marca){mostrarError("Seleccione la marca.");return;}
+  if(tipo==="Taller"&&!placa){mostrarError("Ingrese la placa del vehículo.");return;}
+  if(tipo==="Nuevo"&&!vin){mostrarError("Ingrese el VIN del vehículo.");return;}
+  if(!detalleCotizacionPypEdicion.length){mostrarError("Agregue al menos un servicio.");return;}
+
+  for(let i=0;i<detalleCotizacionPypEdicion.length;i++){
+    const s=detalleCotizacionPypEdicion[i];
+    const nombre=String(s.servicio||"").trim(),q=Number(s.cantidad),precio=Number(s.precio_unitario),descuento=Number(s.descuento||0);
+    if(!nombre){mostrarError("La partida "+(i+1)+" no tiene nombre de servicio.");return;}
+    if(!Number.isFinite(q)||q<=0){mostrarError("La cantidad de la partida "+(i+1)+" no es válida.");return;}
+    if(!Number.isFinite(precio)||precio<0){mostrarError("El precio de la partida "+(i+1)+" no es válido.");return;}
+    if(!Number.isFinite(descuento)||descuento<0||descuento>precio*q){mostrarError("El descuento de la partida "+(i+1)+" no es válido.");return;}
+  }
+
+  editorCotPypGuardando=true;
+  if(boton){boton.disabled=true;boton.textContent="Guardando cambios...";}
+  try{
+    const cotizacion=cotizacionPypEditando;
+    const integridad=await verificarFacturaActivaCotizacionPyp(cotizacion);
+    if(!integridad.editable)throw new Error(integridad.motivo||"No se puede editar una cotización con factura vigente.");
+    const t=totalesEditorCotizacionPyp();
+    const detalleNuevo=construirPayloadDetalleEdicionCotPyp(cotizacion.id);
+    const detalleOriginal=await obtenerDetalleCotizacionPyp(cotizacion.id);
+
+    // Reemplazar detalle con respaldo para recuperar las partidas originales si falla.
+    const borrar=await fetch(SUPABASE_URL+"/rest/v1/cotizacion_detalle_pyp_autocamiones?cotizacion_id=eq."+encodeURIComponent(cotizacion.id),{
+      method:"DELETE",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}
+    });
+    if(!borrar.ok)throw new Error("No se pudo reemplazar el detalle: "+await borrar.text());
+
+    const insertar=await fetch(SUPABASE_URL+"/rest/v1/cotizacion_detalle_pyp_autocamiones",{
+      method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify(detalleNuevo)
+    });
+    if(!insertar.ok){
+      const msg=await insertar.text();
+      await restaurarDetalleCotizacionPyp(cotizacion.id,detalleOriginal);
+      throw new Error("No se pudo guardar el nuevo detalle. Se restauró el anterior. "+msg);
+    }
+
+    // Si todas las facturas anteriores están anuladas, reflejar los cambios en el
+    // vehículo vinculado y liberarlo para una nueva facturación.
+    if(cotizacion.facturacion_id && integridad.vehiculo){
+      const serviciosTexto=detalleNuevo.map(function(d){
+        const q=Number(d.cantidad||1);return d.servicio+(q!==1?" x "+formatoCantidadPyp(q):"");
+      }).join(" + ");
+      const v=integridad.vehiculo;
+      const patchVehiculo=await fetch(SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?id=eq."+encodeURIComponent(cotizacion.facturacion_id),{
+        method:"PATCH",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+        body:JSON.stringify({
+          tipo:tipo,placa:tipo==="Taller"?placa:"",vin:tipo==="Nuevo"?vin:"",marca:marca,
+          categoria_servicio:"pintura",servicio:serviciosTexto,
+          precio_sin_igv:t.neto,igv:t.igv,precio_con_igv:t.total,
+          observaciones:observaciones,facturado:false,fecha_facturacion:null
+        })
+      });
+      if(!patchVehiculo.ok){
+        const msg=await patchVehiculo.text();
+        await fetch(SUPABASE_URL+"/rest/v1/cotizacion_detalle_pyp_autocamiones?cotizacion_id=eq."+encodeURIComponent(cotizacion.id),{method:"DELETE",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
+        await restaurarDetalleCotizacionPyp(cotizacion.id,detalleOriginal);
+        throw new Error("No se pudo actualizar el registro facturable. Se restauró el detalle anterior. "+msg);
+      }
+    }
+
+    const patchCotizacion=await fetch(SUPABASE_URL+"/rest/v1/cotizaciones_pyp_autocamiones?id=eq."+encodeURIComponent(cotizacion.id),{
+      method:"PATCH",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify({
+        tipo_registro:tipo,placa:tipo==="Taller"?placa:null,vin:tipo==="Nuevo"?vin:null,marca:marca,
+        cliente:cliente||null,telefono:telefono||null,email:email||null,observaciones:observaciones||null,
+        subtotal_bruto:t.bruto,descuento_total:t.descuento,subtotal_neto:t.neto,igv:t.igv,total:t.total,
+        estado:"Pendiente",fecha_aprobacion:null,fecha_facturacion:null
+      })
+    });
+    if(!patchCotizacion.ok){
+      const msg=await patchCotizacion.text();
+
+      // Restaurar también el vehículo vinculado si el PATCH anterior se realizó.
+      // Evita que la cotización y su registro facturable queden con importes distintos.
+      if(cotizacion.facturacion_id && integridad.vehiculo){
+        const v=integridad.vehiculo;
+        const restaurarVehiculo=await fetch(
+          SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?id=eq."+encodeURIComponent(cotizacion.facturacion_id),
+          {
+            method:"PATCH",
+            headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+            body:JSON.stringify({
+              tipo:v.tipo,
+              placa:v.placa,
+              vin:v.vin,
+              marca:v.marca,
+              categoria_servicio:v.categoria_servicio,
+              servicio:v.servicio,
+              precio_sin_igv:v.precio_sin_igv,
+              igv:v.igv,
+              precio_con_igv:v.precio_con_igv,
+              observaciones:v.observaciones,
+              facturado:v.facturado,
+              fecha_facturacion:v.fecha_facturacion
+            })
+          }
+        );
+        if(!restaurarVehiculo.ok){
+          console.error("No se pudo restaurar el vehículo vinculado después del fallo al guardar la cotización:",await restaurarVehiculo.text());
+        }
+      }
+
+      await fetch(SUPABASE_URL+"/rest/v1/cotizacion_detalle_pyp_autocamiones?cotizacion_id=eq."+encodeURIComponent(cotizacion.id),{method:"DELETE",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
+      await restaurarDetalleCotizacionPyp(cotizacion.id,detalleOriginal);
+      throw new Error("No se pudo actualizar la cabecera. Se restauró el detalle original y se intentó restaurar el registro vinculado. "+msg);
+    }
+
+    Object.assign(cotizacion,{
+      tipo_registro:tipo,placa:tipo==="Taller"?placa:null,vin:tipo==="Nuevo"?vin:null,marca:marca,
+      cliente:cliente||null,telefono:telefono||null,email:email||null,observaciones:observaciones||null,
+      subtotal_bruto:t.bruto,descuento_total:t.descuento,subtotal_neto:t.neto,igv:t.igv,total:t.total,
+      estado:"Pendiente",fecha_aprobacion:null,fecha_facturacion:null
+    });
+    cotizacionesPypSeleccionadas.delete(String(cotizacion.id));
+
+    editorCotPypGuardando=false;
+    const editorModal=document.getElementById("modalEditorCotizacionPyp");
+    if(editorModal)editorModal.classList.remove("active");
+    cotizacionPypEditando=null;detalleCotizacionPypEdicion=[];
+    renderizarCotizacionesPyp();
+    mostrarAlerta("La cotización "+(cotizacion.correlativo||"")+" fue actualizada. Volvió a Pendiente y requiere nueva aprobación.","success");
+    await cargarCotizacionesPyp();
+    actualizarDashboardAutomaticamente();
+  }catch(errorGuardar){
+    console.error("Error guardando edición PYP:",errorGuardar);
+    mostrarError(errorGuardar.message||"No se pudo guardar la edición.");
+  }finally{
+    editorCotPypGuardando=false;
+    if(boton){boton.disabled=false;boton.textContent="💾 Guardar cambios";}
+  }
+}
+
 
 let cotizacionPypPendienteFacturacion=null;
 
@@ -7767,679 +7725,6 @@ function formatearFechaRegularizacion(fecha){
   return valores.day + "-" + valores.month + "-" + valores.year;
 }
 
-
-/* ============================================================
-   IMPORTAR REGULARIZACIONES DESDE EXCEL
-============================================================ */
-let filasImportacionRegularizaciones=[];
-let registrosExistentesImportacion=[];
-let nombreArchivoImportacionRegularizaciones="";
-let importacionRegularizacionesEnProceso=false;
-let filtroVistaImportacionRegularizaciones="todos";
-let resumenUltimaImportacionRegularizaciones=null;
-
-const MARCAS_IMPORTACION_AUTOCAMIONES=["Camc","Dongfeng","Faw","Jetour","Kaiyi","Karry","KYC","Nissan","Soueast","UD Trucks"];
-
-function obtenerMarcaCanonicaImportacion(valor){
-  const texto=String(valor||"").trim();
-  if(!texto) return "";
-  return MARCAS_IMPORTACION_AUTOCAMIONES.find(function(marca){
-    return normalizarTexto(marca)===normalizarTexto(texto);
-  }) || "";
-}
-
-function normalizarEncabezadoImportacion(valor){
-  return String(valor||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-}
-
-function obtenerFechaExcelRegularizacion(valor){
-  if(valor instanceof Date && !isNaN(valor.getTime())){
-    return valor.getFullYear()+"-"+String(valor.getMonth()+1).padStart(2,"0")+"-"+String(valor.getDate()).padStart(2,"0");
-  }
-  if(typeof valor==="number" && window.XLSX && XLSX.SSF){
-    const p=XLSX.SSF.parse_date_code(valor);
-    if(p&&p.y&&p.m&&p.d) return p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0");
-  }
-  const t=String(valor||"").trim();
-  if(!t) return "";
-  let m=t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
-  if(m) return m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0");
-  m=t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
-  if(m) return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
-  return "";
-}
-
-function buscarServicioCatalogoImportacion(texto){
-  const q=normalizarTexto(texto);
-  if(!q) return null;
-  const catalogo=Array.isArray(serviciosAutoCamiones)?serviciosAutoCamiones:[];
-  const exacto=catalogo.find(function(s){return normalizarTexto(s.nombre_servicio)===q;});
-  if(exacto) return exacto;
-
-  const contenidos=catalogo.filter(function(s){
-    const n=normalizarTexto(s.nombre_servicio);
-    return n && (n.includes(q)||q.includes(n));
-  }).sort(function(a,b){
-    return Math.abs(normalizarTexto(a.nombre_servicio).length-q.length)-Math.abs(normalizarTexto(b.nombre_servicio).length-q.length);
-  });
-  if(contenidos.length) return contenidos[0];
-
-  let mejor=null, puntajeMejor=0;
-  catalogo.forEach(function(s){
-    const n=normalizarTexto(s.nombre_servicio);
-    const tq=q.match(/[A-Z0-9]+/g)||[];
-    const tn=n.match(/[A-Z0-9]+/g)||[];
-    const compartidos=tq.filter(function(t){return tn.includes(t);});
-    const score=Math.max(tq.length?compartidos.length/tq.length:0,tn.length?compartidos.length/tn.length:0);
-    if(score>puntajeMejor){mejor=s;puntajeMejor=score;}
-  });
-  return puntajeMejor>=0.66?mejor:null;
-}
-
-function resolverServicioCamionImportacion(marca,servicio){
-  if(!servicio) return null;
-  const marcaCanonica=obtenerMarcaCanonicaImportacion(marca);
-  const camion=marcaCanonica==="UD Trucks" || marcaCanonica==="Dongfeng";
-  if(camion && normalizarTexto(servicio.nombre_servicio)==="LAVADOBASICO"){
-    // Igual que el formulario normal: un camión no debe usar el precio del lavado común.
-    return serviciosAutoCamiones.find(function(s){
-      return normalizarTexto(s.nombre_servicio)==="LAVADOBASICOCAMIONES";
-    }) || null;
-  }
-  return servicio;
-}
-
-function extraerServiciosDeFilaImportacion(objeto,encabezados){
-  const valores=[];
-  encabezados.forEach(function(header){
-    const h=normalizarEncabezadoImportacion(header);
-    const esFecha=h==="date"||h.includes("fecha");
-    const esServicio=!esFecha&&(h==="servicio"||h==="servicios"||h==="lavado"||h==="lavados"||h==="adicional"||h==="adicionales"||h==="trabajo"||h==="trabajos"||h.includes("servicio")||h.includes("lavado")||h.includes("adicional")||h.includes("trabajo")||Boolean(buscarServicioCatalogoImportacion(header)));
-    if(!esServicio) return;
-    const contenido=String(objeto[header]??"").trim();
-    if(contenido){
-      const marcador=/^(1|x|si|sí|yes|true|ok|✓|✔)$/i.test(contenido);
-      const servicioPorEncabezado=buscarServicioCatalogoImportacion(header);
-      if(marcador && servicioPorEncabezado) valores.push(servicioPorEncabezado.nombre_servicio);
-      else contenido.split(/\s*(?:\+|;|,|\||\n)\s*/).forEach(function(x){if(x.trim())valores.push(x.trim());});
-    }
-  });
-  return Array.from(new Set(valores));
-}
-
-function construirFilaImportacionRegularizacion(objeto,encabezados,numeroFila){
-  const mapa={};
-  encabezados.forEach(function(h){mapa[normalizarEncabezadoImportacion(h)]=objeto[h];});
-  function leer(nombres){
-    for(const n of nombres){const k=normalizarEncabezadoImportacion(n);if(mapa[k]!==undefined&&String(mapa[k]??"").trim()!=="")return mapa[k];}
-    return "";
-  }
-  const fecha=obtenerFechaExcelRegularizacion(leer(["Fecha","Fecha lavado","Fecha de lavado","Fecha del lavado","Fecha ingreso","Fecha de ingreso / lavado","Fecha de atención","Date"]));
-  let placa=String(leer(["Placa","Nro de placa","Numero de placa","N° Placa","N Placa","Patente"])||"").trim().toUpperCase();
-  let vin=String(leer(["VIN","Nro VIN","Nro de VIN","Numero VIN","N° VIN","N VIN","Chasis","Numero de chasis"])||"").trim().toUpperCase();
-  const combinado=String(leer(["Placa o VIN","Placa/VIN","VIN/Placa","Identificador","Nro de placa o VIN","Unidad"])||"").trim().toUpperCase();
-  const marcaOriginalExcel=String(leer(["Marca","Brand"])||"").trim();
-  const marca=obtenerMarcaCanonicaImportacion(marcaOriginalExcel);
-  const t=String(leer(["Tipo","Tipo de registro","Tipo de atención","Atencion"])||"").trim().toLowerCase();
-  let tipo=/nuevo|new|0 ?km/.test(t)?"Nuevo":/taller|usado|placa/.test(t)?"Taller":(placa?"Taller":(vin?"Nuevo":(combinado.length>=17?"Nuevo":"Taller")));
-  if(combinado && !placa && !vin){
-    if(tipo==="Nuevo") vin=combinado;
-    else placa=combinado;
-  }
-  const originales=extraerServiciosDeFilaImportacion(objeto,encabezados);
-  const encontrados=[],noEncontrados=[];
-  originales.forEach(function(nombre){
-    const s=resolverServicioCamionImportacion(marca,buscarServicioCatalogoImportacion(nombre));
-    if(s){if(!encontrados.some(function(x){return String(x.id)===String(s.id);}))encontrados.push(s);}
-    else noEncontrados.push(nombre);
-  });
-  return {
-    numeroFila:numeroFila,fecha:fecha,tipo:tipo,
-    marca:marca,marcaOriginalExcel:marcaOriginalExcel,marcaNoReconocida:!marca,
-    placa:placa,vin:vin,
-    servicios:encontrados.map(function(s){return String(s.id);}),
-    serviciosOriginales:originales,serviciosNoEncontrados:noEncontrados,
-    incluir:true,permitirDuplicado:false,duplicados:[],duplicadoInterno:"",_exclusionManual:false
-  };
-}
-
-function validarFilaImportacionRegularizacion(f){
-  const e=[];
-  if(!f.fecha)e.push("Falta o no se reconoce la fecha de lavado.");
-  if(!f.marca)e.push(f.marcaOriginalExcel ? "La marca «"+f.marcaOriginalExcel+"» no coincide con el listado oficial. Selecciona la marca correcta." : "Falta la marca.");
-  else if(!obtenerMarcaCanonicaImportacion(f.marca))e.push("Selecciona una marca del listado oficial.");
-  if(f.tipo==="Taller"&&!normalizarValorInterno(f.placa))e.push("Falta la placa para tipo Taller.");
-  if(f.tipo==="Nuevo"&&!normalizarValorInterno(f.vin))e.push("Falta el VIN para tipo Nuevo.");
-  if(!f.servicios.length)e.push("Selecciona al menos un servicio del catálogo.");
-  if(f.serviciosNoEncontrados.length)e.push("No se encontró coincidencia para: "+f.serviciosNoEncontrados.join(", ")+".");
-  const marcaCanonica=obtenerMarcaCanonicaImportacion(f.marca);
-  const esCamion=marcaCanonica==="UD Trucks"||marcaCanonica==="Dongfeng";
-  if(esCamion){
-    const existeLavadoCamiones=serviciosAutoCamiones.some(function(s){return normalizarTexto(s.nombre_servicio)==="LAVADOBASICOCAMIONES";});
-    const tieneLavadoBasicoComun=f.servicios.some(function(id){
-      const s=serviciosAutoCamiones.find(function(x){return String(x.id)===String(id);});
-      return s&&normalizarTexto(s.nombre_servicio)==="LAVADOBASICO";
-    });
-    if(tieneLavadoBasicoComun)e.push('Para '+marcaCanonica+' debes usar "Lavado básico Camiones".');
-    if(f.serviciosOriginales.some(function(n){return normalizarTexto(n)==="LAVADOBASICO";})&&!existeLavadoCamiones)e.push('No existe "Lavado básico Camiones" activo en el catálogo. Verifica Supabase antes de importar.');
-  }
-  return e;
-}
-
-function recalcularDuplicadosImportacionRegularizaciones(){
-  const vistos=new Map();
-  filasImportacionRegularizaciones.forEach(function(f,i){
-    f.duplicados=analizarDuplicados(registrosExistentesImportacion,{tipo:f.tipo,placa:f.placa,vin:f.vin});
-    f.duplicadoInterno="";
-    const ident=f.tipo==="Nuevo"?normalizarTexto(f.vin):normalizarTexto(f.placa);
-    if(ident){
-      const clave=f.tipo+"|"+ident;
-      if(vistos.has(clave)) f.duplicadoInterno="También aparece en la fila Excel "+filasImportacionRegularizaciones[vistos.get(clave)].numeroFila+".";
-      else vistos.set(clave,i);
-    }
-    const errores=validarFilaImportacionRegularizacion(f);
-    if((f.duplicados.length||f.duplicadoInterno)&&!f.permitirDuplicado) f.incluir=false;
-    else if(!errores.length&&!f._exclusionManual) f.incluir=true;
-  });
-}
-
-function ajustarServiciosPorMarcaImportacion(f){
-  const marcaCanonica=obtenerMarcaCanonicaImportacion(f.marca);
-  const esCamion=marcaCanonica==="UD Trucks"||marcaCanonica==="Dongfeng";
-  const basico=serviciosAutoCamiones.find(function(s){return normalizarTexto(s.nombre_servicio)==="LAVADOBASICO";});
-  const basicoCamion=serviciosAutoCamiones.find(function(s){return normalizarTexto(s.nombre_servicio)==="LAVADOBASICOCAMIONES";});
-  f.servicios=(f.servicios||[]).map(function(id){
-    const s=serviciosAutoCamiones.find(function(x){return String(x.id)===String(id);});
-    if(!s)return String(id);
-    const nombre=normalizarTexto(s.nombre_servicio);
-    if(esCamion&&nombre==="LAVADOBASICO"&&basicoCamion)return String(basicoCamion.id);
-    if(!esCamion&&nombre==="LAVADOBASICOCAMIONES"&&basico)return String(basico.id);
-    return String(id);
-  });
-  f.servicios=Array.from(new Set(f.servicios));
-}
-
-function actualizarFilaImportacionRegularizacion(i,campo,valor){
-  const f=filasImportacionRegularizaciones[i];if(!f)return;
-  if(campo==="servicios"){
-    f.servicios=Array.from(valor||[]).map(String);
-    f.serviciosNoEncontrados=[];
-    f.serviciosOriginales=[];
-  }else if(campo==="marca"){
-    f.marcaOriginalExcel=String(valor||"");
-    f.marca=obtenerMarcaCanonicaImportacion(valor);
-    f.marcaNoReconocida=!f.marca;
-    ajustarServiciosPorMarcaImportacion(f);
-  }else{
-    f[campo]=valor;
-    if(campo==="placa"||campo==="vin")f[campo]=String(valor||"").toUpperCase().trim();
-  }
-  f._exclusionManual=false;
-  recalcularDuplicadosImportacionRegularizaciones();
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-function cambiarServicioImportacionFila(i,id,marcado){
-  const f=filasImportacionRegularizaciones[i];if(!f)return;
-  const actual=new Set((f.servicios||[]).map(String));
-  if(marcado)actual.add(String(id));else actual.delete(String(id));
-  f.servicios=Array.from(actual);
-  f.serviciosNoEncontrados=[];
-  f.serviciosOriginales=[];
-  ajustarServiciosPorMarcaImportacion(f);
-  f._exclusionManual=false;
-  recalcularDuplicadosImportacionRegularizaciones();
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-function cambiarInclusionFilaImportacion(i,checked){
-  const f=filasImportacionRegularizaciones[i];if(!f)return;
-  f.incluir=Boolean(checked);f._exclusionManual=!checked;
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-function permitirDuplicadoFilaImportacion(i,checked){
-  const f=filasImportacionRegularizaciones[i];if(!f)return;
-  f.permitirDuplicado=Boolean(checked);
-  if(checked&&!validarFilaImportacionRegularizacion(f).length){f.incluir=true;f._exclusionManual=false;}
-  if(!checked&&(f.duplicados.length||f.duplicadoInterno))f.incluir=false;
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-function esFilaDuplicadaImportacion(f){
-  return Boolean(f && ((f.duplicados&&f.duplicados.length) || f.duplicadoInterno));
-}
-
-function cambiarVistaImportacionRegularizaciones(vista){
-  filtroVistaImportacionRegularizaciones=vista||"todos";
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-function seleccionarSoloNoDuplicadosImportacion(){
-  filasImportacionRegularizaciones.forEach(function(f){
-    const errores=validarFilaImportacionRegularizacion(f);
-    const duplicada=esFilaDuplicadaImportacion(f);
-    f.permitirDuplicado=false;
-    f.incluir=!f._importado && !errores.length && !duplicada;
-    f._exclusionManual=!f.incluir;
-  });
-  filtroVistaImportacionRegularizaciones="sin-duplicados";
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-function limpiarSeleccionImportacionRegularizaciones(){
-  filasImportacionRegularizaciones.forEach(function(f){
-    f.incluir=false;
-    f._exclusionManual=true;
-  });
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-let resolverSeleccionMasivaImportacionPendiente=null;
-
-function resolverConfirmacionSeleccionImportacion(confirmar){
-  const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
-  if(modal){
-    modal.classList.remove("visible");
-    modal.setAttribute("aria-hidden","true");
-  }
-  if(typeof resolverSeleccionMasivaImportacionPendiente==="function"){
-    const resolver=resolverSeleccionMasivaImportacionPendiente;
-    resolverSeleccionMasivaImportacionPendiente=null;
-    resolver(Boolean(confirmar));
-  }
-}
-
-function confirmarSeleccionMasivaImportacion(totalValidos,totalDuplicados){
-  return new Promise(function(resolve){
-    const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
-    const total=document.getElementById("confirmacionSeleccionTotalImportacion");
-    const duplicados=document.getElementById("confirmacionSeleccionDuplicadosImportacion");
-    const texto=document.getElementById("textoConfirmacionSeleccionImportacion");
-    if(!modal){
-      resolve(false);
-      return;
-    }
-    resolverSeleccionMasivaImportacionPendiente=resolve;
-    if(total) total.textContent=String(totalValidos);
-    if(duplicados) duplicados.textContent=String(totalDuplicados);
-    if(texto){
-      texto.textContent="Vas a seleccionar "+totalValidos+" registro(s), incluidos "+totalDuplicados+
-        " con alerta de duplicidad por placa o VIN.";
-    }
-    modal.classList.add("visible");
-    modal.setAttribute("aria-hidden","false");
-    const aceptar=document.getElementById("btnAceptarSeleccionDuplicadosImportacion");
-    if(aceptar) setTimeout(function(){aceptar.focus();},30);
-  });
-}
-
-document.addEventListener("keydown",function(event){
-  const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
-  if(event.key==="Escape" && modal && modal.classList.contains("visible")){
-    resolverConfirmacionSeleccionImportacion(false);
-  }
-});
-
-async function seleccionarTodosValidosIncluyendoDuplicadosImportacion(){
-  const duplicadosValidos=filasImportacionRegularizaciones.filter(function(f){
-    return !f._importado && esFilaDuplicadaImportacion(f) && !validarFilaImportacionRegularizacion(f).length;
-  });
-  const totalValidos=filasImportacionRegularizaciones.filter(function(f){
-    return !f._importado && !validarFilaImportacionRegularizacion(f).length;
-  }).length;
-
-  if(!totalValidos){
-    mostrarAlerta("No hay filas válidas para seleccionar. Corrige primero los errores de la previsualización.","error");
-    return;
-  }
-
-  if(duplicadosValidos.length){
-    const continuar=await confirmarSeleccionMasivaImportacion(totalValidos,duplicadosValidos.length);
-    if(!continuar) return;
-  }
-
-  filasImportacionRegularizaciones.forEach(function(f){
-    const errores=validarFilaImportacionRegularizacion(f);
-    if(f._importado || errores.length){
-      f.incluir=false;
-      return;
-    }
-    if(esFilaDuplicadaImportacion(f)) f.permitirDuplicado=true;
-    f.incluir=true;
-    f._exclusionManual=false;
-  });
-
-  filtroVistaImportacionRegularizaciones="todos";
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-function renderizarPrevisualizacionImportacionRegularizaciones(){
-  const cont=document.getElementById("previsualizacionImportacionRegularizaciones");if(!cont)return;
-  if(!filasImportacionRegularizaciones.length){cont.style.display="none";cont.innerHTML="";return;}
-  cont.style.display="block";
-  const importadas=filasImportacionRegularizaciones.filter(function(f){return f._importado;});
-  const validas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&!validarFilaImportacionRegularizacion(f).length;});
-  const duplicadas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&(f.duplicados.length||f.duplicadoInterno);});
-  const sinDuplicadosValidas=filasImportacionRegularizaciones.filter(function(f){
-    return !f._importado&&!esFilaDuplicadaImportacion(f)&&!validarFilaImportacionRegularizacion(f).length;
-  });
-  const conErrores=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&validarFilaImportacionRegularizacion(f).length>0;});
-  const seleccionadas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&f.incluir&&!validarFilaImportacionRegularizacion(f).length&&(!(f.duplicados.length||f.duplicadoInterno)||f.permitirDuplicado);});
-  const indicesVisibles=filasImportacionRegularizaciones.map(function(f,i){return i;}).filter(function(i){
-    const f=filasImportacionRegularizaciones[i];
-    const dup=esFilaDuplicadaImportacion(f);
-    const errores=validarFilaImportacionRegularizacion(f).length>0;
-    if(filtroVistaImportacionRegularizaciones==="sin-duplicados") return !dup&&!errores;
-    if(filtroVistaImportacionRegularizaciones==="duplicados") return dup;
-    if(filtroVistaImportacionRegularizaciones==="errores") return errores;
-    return true;
-  });
-  const filas=indicesVisibles.map(function(i){
-    const f=filasImportacionRegularizaciones[i];
-    const errores=validarFilaImportacionRegularizacion(f),dup=Boolean(f.duplicados.length||f.duplicadoInterno);
-    const opciones=serviciosAutoCamiones.map(function(s){
-      const id=String(s.id);
-      return '<label><input type="checkbox" value="'+esc(id)+'" '+(f.servicios.includes(id)?"checked":"")+' onchange="cambiarServicioImportacionFila('+i+',\''+esc(id)+'\',this.checked)"> <span>'+esc(s.nombre_servicio)+' — S/ '+Number(s.precio_sin_igv||0).toFixed(2)+'</span></label>';
-    }).join("");
-    const resumenServicios=f.servicios.map(function(id){
-      const s=serviciosAutoCamiones.find(function(x){return String(x.id)===String(id);});
-      return s?s.nombre_servicio:"";
-    }).filter(Boolean);
-    const placa=f.tipo==="Taller"?'<input type="text" value="'+esc(f.placa)+'" placeholder="Placa" oninput="actualizarFilaImportacionRegularizacion('+i+',\'placa\',this.value)">':'<span style="color:#94a3b8">No aplica</span>';
-    const vin=f.tipo==="Nuevo"?'<input type="text" value="'+esc(f.vin)+'" placeholder="VIN" oninput="actualizarFilaImportacionRegularizacion('+i+',\'vin\',this.value)">':'<span style="color:#94a3b8">No aplica</span>';
-    let alerta="";
-    if(errores.length)alerta+='<div class="importacion-alerta-error">⚠️ '+esc(errores.join(" "))+'</div>';
-    if(f.duplicados.length)alerta+='<div class="importacion-alerta-duplicado">⛔ Duplicado existente: '+f.duplicados.slice(0,3).map(function(d){return esc((d.registro.placa||d.registro.vin||"—")+" · "+formatearFechaHoraRegularizacion(d.registro.hora_inicio_lavado));}).join("<br>")+'</div>';
-    if(f.duplicadoInterno)alerta+='<div class="importacion-alerta-duplicado">⛔ '+esc(f.duplicadoInterno)+'</div>';
-    if(f.errorGuardado)alerta+='<div class="importacion-alerta-error">⚠️ No se pudo guardar: '+esc(f.errorGuardado)+'</div>';
-    if(f._importado)alerta+='<div style="color:#15803d;font-weight:700;font-size:11px;">✓ Registro guardado correctamente</div>';
-    if(dup&&!f._importado)alerta+='<label class="importacion-permitir-duplicado"><input type="checkbox" '+(f.permitirDuplicado?"checked":"")+' onchange="permitirDuplicadoFilaImportacion('+i+',this.checked)"> Importar de todas formas</label>';
-    const claseFila=f._importado?"importacion-fila-importada":(errores.length?"importacion-fila-error":(f.errorGuardado?"importacion-fila-guardado-error":(dup?"importacion-fila-duplicada":"")));
-    return '<tr class="'+claseFila+'">'+
-      '<td><label class="importacion-fila-check"><input type="checkbox" '+(f.incluir?"checked":"")+' '+(f._importado||errores.length||(dup&&!f.permitirDuplicado)?"disabled":"")+' onchange="cambiarInclusionFilaImportacion('+i+',this.checked)"><span>'+(f._importado?"Importado":f.numeroFila)+'</span></label></td>'+
-      '<td><input type="date" value="'+esc(f.fecha)+'" onchange="actualizarFilaImportacionRegularizacion('+i+',\'fecha\',this.value)"></td>'+
-      '<td><select onchange="actualizarFilaImportacionRegularizacion('+i+',\'tipo\',this.value)"><option value="Taller" '+(f.tipo==="Taller"?"selected":"")+'>Taller</option><option value="Nuevo" '+(f.tipo==="Nuevo"?"selected":"")+'>Nuevo</option></select></td>'+
-      '<td><select aria-label="Marca oficial" onchange="actualizarFilaImportacionRegularizacion('+i+',\'marca\',this.value)"><option value="">Seleccione marca</option>'+
-        MARCAS_IMPORTACION_AUTOCAMIONES.map(function(m){
-          return '<option value="'+esc(m)+'" '+(f.marca===m?"selected":"")+'>'+esc(m)+'</option>';
-        }).join("")+
-      '</select>'+(f.marcaNoReconocida?'<div class="importacion-alerta-error">Excel: '+esc(f.marcaOriginalExcel)+' · Corrige la marca</div>':'')+'</td>'+
-      '<td>'+placa+'</td><td>'+vin+'</td>'+
-      '<td><details class="importacion-servicios-picker"><summary>'+(resumenServicios.length?esc(resumenServicios.length+" servicio(s): "+resumenServicios.join(", ")):"Seleccionar servicios del catálogo")+'</summary><div class="importacion-servicios-opciones">'+opciones+'</div></details>'+
-      (f.serviciosOriginales.length?'<div class="importacion-match-hint">Excel: '+esc(f.serviciosOriginales.join(" + "))+'</div>':'')+'</td>'+
-      '<td>'+alerta+'</td></tr>';
-  }).join("");
-  const resultadoImportacionHtml=resumenUltimaImportacionRegularizaciones
-    ? '<div class="importacion-resultado-final">'+
-        '<strong>✓ Importación procesada</strong>'+
-        '<span>Guardados: '+resumenUltimaImportacionRegularizaciones.creados+' · Errores: '+resumenUltimaImportacionRegularizaciones.errores+'</span>'+
-        (resumenUltimaImportacionRegularizaciones.errores
-          ? '<small>Las filas con error siguen disponibles para corregirlas y reintentar. Los registros guardados ya están bloqueados para evitar duplicarlos.</small>'
-          : '<small>Todos los registros seleccionados se guardaron. La previsualización permanece abierta como comprobante y los registros guardados no se volverán a seleccionar.</small>')+
-      '</div>'
-    : '';
-  cont.innerHTML=
-    '<div class="importacion-excel-cabecera"><div><h3>Previsualización de importación</h3><div style="font-size:12px;color:#64748b;margin-top:4px;">Archivo: '+esc(nombreArchivoImportacionRegularizaciones)+'</div></div><button type="button" class="btn btn-secondary" onclick="cancelarImportacionRegularizaciones()">✕ Cerrar</button></div>'+
-    resultadoImportacionHtml+
-    '<div class="importacion-excel-resumen"><div class="importacion-excel-stat">Filas leídas<strong>'+filasImportacionRegularizaciones.length+'</strong></div><div class="importacion-excel-stat">Pendientes válidas<strong>'+validas.length+'</strong></div><div class="importacion-excel-stat">Duplicadas pendientes<strong>'+duplicadas.length+'</strong></div><div class="importacion-excel-stat">Importados<strong>'+importadas.length+'</strong></div><div class="importacion-excel-stat">Listas para importar<strong>'+seleccionadas.length+'</strong></div></div>'+
-    '<div class="importacion-excel-nota">Revisa y corrige los datos antes de guardar. Los duplicados se excluyen por defecto; puedes autorizarlos individualmente marcando «Importar de todas formas». Cada fila generará un registro de lavado independiente.</div>'+
-    '<div class="importacion-excel-controles">'+
-      '<div class="importacion-excel-acciones-grupo"><span class="importacion-control-titulo">Selección:</span>'+
-        '<button type="button" class="btn btn-success" onclick="seleccionarSoloNoDuplicadosImportacion()">☑ Seleccionar solo no duplicados</button>'+
-        '<button type="button" class="btn btn-warning" onclick="seleccionarTodosValidosIncluyendoDuplicadosImportacion()">⚠ Seleccionar todos (incluye duplicados)</button>'+
-        '<button type="button" class="btn btn-secondary" onclick="limpiarSeleccionImportacionRegularizaciones()">Limpiar selección</button>'+
-      '</div>'+
-      '<div class="importacion-excel-acciones-grupo"><span class="importacion-control-titulo">Revisar filas:</span>'+
-        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="todos"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'todos\')">Todos ('+filasImportacionRegularizaciones.length+')</button>'+
-        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="sin-duplicados"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'sin-duplicados\')">Sin duplicados ('+sinDuplicadosValidas.length+')</button>'+
-        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="duplicados"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'duplicados\')">Ver duplicados ('+duplicadas.length+')</button>'+
-        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="errores"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'errores\')">Con errores ('+conErrores.length+')</button>'+
-      '</div>'+
-      '<div class="importacion-control-ayuda">«Seleccionar solo no duplicados» marca únicamente filas válidas sin coincidencias. «Seleccionar todos» solicita una confirmación y autoriza en bloque las filas con alerta de duplicidad. También puedes revisarlas por separado en «Ver duplicados».</div>'+
-    '</div>'+
-
-    (indicesVisibles.length
-      ? '<div class="importacion-excel-scroll"><table class="importacion-excel-tabla"><thead><tr><th>Importar / fila</th><th>Fecha lavado</th><th>Tipo</th><th>Marca</th><th>Placa</th><th>VIN</th><th>Servicios coincidentes (selección múltiple)</th><th>Alertas / correcciones</th></tr></thead><tbody>'+filas+'</tbody></table></div>'
-      : '<div class="importacion-sin-filas">No hay filas en este grupo.</div>')+
-    '<div class="importacion-excel-progreso" id="estadoImportacionRegularizaciones"></div>'+
-    '<div class="importacion-excel-acciones"><button type="button" class="btn btn-secondary" onclick="cancelarImportacionRegularizaciones()">Cancelar</button><button type="button" class="btn btn-success" id="btnConfirmarImportacionRegularizaciones" onclick="confirmarImportacionRegularizaciones()" '+(!seleccionadas.length?"disabled":"")+'>✅ Importar '+seleccionadas.length+' registro(s)</button></div>';
-}
-
-function cancelarImportacionRegularizaciones(){
-  if(importacionRegularizacionesEnProceso)return;
-  filasImportacionRegularizaciones=[];registrosExistentesImportacion=[];nombreArchivoImportacionRegularizaciones="";
-  filtroVistaImportacionRegularizaciones="todos";
-  resumenUltimaImportacionRegularizaciones=null;
-  const input=document.getElementById("archivoImportarRegularizaciones");if(input)input.value="";
-  renderizarPrevisualizacionImportacionRegularizaciones();
-}
-
-async function analizarExcelRegularizaciones(event){
-  const archivo=event&&event.target&&event.target.files?event.target.files[0]:null;
-  if(!archivo) return;
-  if(typeof XLSX==="undefined"){
-    mostrarAlerta("No se pudo cargar el lector de Excel. Verifica tu conexión.","error");
-    return;
-  }
-  try{
-    await cargarServiciosAutoCamiones();
-    if(!Array.isArray(serviciosAutoCamiones)||!serviciosAutoCamiones.length){
-      throw new Error("No se pudo cargar el catálogo de servicios.");
-    }
-
-    nombreArchivoImportacionRegularizaciones=archivo.name;
-    resumenUltimaImportacionRegularizaciones=null;
-    const libro=XLSX.read(await archivo.arrayBuffer(),{type:"array",cellDates:true});
-    const hojaNombre=libro.SheetNames[0];
-    if(!hojaNombre) throw new Error("El archivo no contiene hojas.");
-    const hoja=libro.Sheets[hojaNombre];
-    const matriz=XLSX.utils.sheet_to_json(hoja,{header:1,defval:"",raw:true,blankrows:false});
-    if(!matriz.length||matriz.length<2) throw new Error("La hoja debe contener encabezados y al menos una fila de datos.");
-
-    // Detecta la fila de encabezados entre las primeras 10 filas, para tolerar
-    // un título o información introductoria encima de la tabla.
-    let indiceEncabezados=-1,encabezados=[],hn=[];
-    const limite=Math.min(matriz.length,10);
-    for(let i=0;i<limite;i++){
-      const candidatos=(matriz[i]||[]).map(function(x){return String(x||"").trim();});
-      const normalizados=candidatos.map(normalizarEncabezadoImportacion);
-      const fechaOk=normalizados.some(function(x){
-        return ["fecha","fechalavado","fechadelavado","fechadellavado","fechaingreso","fechadeingresolavado","fechaatencion","date"].includes(x);
-      });
-      const marcaOk=normalizados.some(function(x){return x==="marca"||x==="brand";});
-      const identificadorOk=normalizados.some(function(x){
-        return x.includes("placa")||x==="vin"||x.includes("numerovin")||x.includes("chasis")||x.includes("identificador")||x==="unidad";
-      });
-      const servicioOk=normalizados.some(function(x){
-        return x.includes("servicio")||x.includes("lavado")||x.includes("adicional")||x.includes("trabajo")||Boolean(buscarServicioCatalogoImportacion(candidatos[normalizados.indexOf(x)]));
-      });
-      if(fechaOk&&marcaOk&&identificadorOk&&servicioOk){
-        indiceEncabezados=i;encabezados=candidatos;hn=normalizados;break;
-      }
-    }
-
-    if(indiceEncabezados<0){
-      throw new Error("No se reconocen las columnas necesarias. Incluye Fecha de lavado, Marca, Placa o VIN y Servicio/Lavado (o columnas cuyos nombres sean servicios del catálogo).");
-    }
-
-    filasImportacionRegularizaciones=matriz.slice(indiceEncabezados+1).map(function(cells,idx){
-      const obj={};
-      encabezados.forEach(function(h,i){if(h)obj[h]=cells[i];});
-      return construirFilaImportacionRegularizacion(obj,encabezados,idx+indiceEncabezados+2);
-    }).filter(function(f){
-      return f.fecha||f.marca||f.placa||f.vin||f.serviciosOriginales.length;
-    });
-
-    if(!filasImportacionRegularizaciones.length) throw new Error("No se encontraron filas con datos debajo de los encabezados.");
-    registrosExistentesImportacion=await obtenerTodosLosRegistros();
-    recalcularDuplicadosImportacionRegularizaciones();
-    renderizarPrevisualizacionImportacionRegularizaciones();
-    const preview=document.getElementById("previsualizacionImportacionRegularizaciones");
-    if(preview) preview.scrollIntoView({behavior:"smooth",block:"start"});
-  }catch(error){
-    console.error(error);
-    mostrarAlerta(error.message||"No se pudo analizar el archivo.","error");
-  }finally{
-    if(event&&event.target) event.target.value="";
-  }
-}
-let resolverEjecucionImportacionPendiente=null;
-
-function resolverEjecucionImportacion(confirmar){
-  const modal=document.getElementById("modalConfirmarEjecucionImportacion");
-  if(modal){
-    modal.classList.remove("visible");
-    modal.setAttribute("aria-hidden","true");
-  }
-  if(typeof resolverEjecucionImportacionPendiente==="function"){
-    const resolver=resolverEjecucionImportacionPendiente;
-    resolverEjecucionImportacionPendiente=null;
-    resolver(Boolean(confirmar));
-  }
-}
-
-function confirmarEjecucionImportacion(total,duplicados){
-  return new Promise(function(resolve){
-    const modal=document.getElementById("modalConfirmarEjecucionImportacion");
-    const totalEl=document.getElementById("confirmarEjecucionTotal");
-    const duplicadosEl=document.getElementById("confirmarEjecucionDuplicados");
-    const mensaje=document.getElementById("confirmarEjecucionMensaje");
-    if(!modal){
-      resolve(false);
-      return;
-    }
-    resolverEjecucionImportacionPendiente=resolve;
-    if(totalEl) totalEl.textContent=String(total);
-    if(duplicadosEl) duplicadosEl.textContent=String(duplicados);
-    if(mensaje){
-      mensaje.textContent=duplicados
-        ? "Se guardarán "+total+" registros. La selección incluye "+duplicados+" registros que autorizaste a pesar de las alertas de duplicidad."
-        : "Se guardarán "+total+" registros que pasaron la revisión y no presentan alertas de duplicidad.";
-    }
-    modal.classList.add("visible");
-    modal.setAttribute("aria-hidden","false");
-    const aceptar=document.getElementById("btnConfirmarEjecucionImportacion");
-    if(aceptar) setTimeout(function(){aceptar.focus();},30);
-  });
-}
-
-document.addEventListener("keydown",function(event){
-  const modal=document.getElementById("modalConfirmarEjecucionImportacion");
-  if(event.key==="Escape" && modal && modal.classList.contains("visible")){
-    resolverEjecucionImportacion(false);
-  }
-});
-
-async function confirmarImportacionRegularizaciones(){
-  if(importacionRegularizacionesEnProceso)return;
-  const btn=document.getElementById("btnConfirmarImportacionRegularizaciones");
-  const estado=document.getElementById("estadoImportacionRegularizaciones");
-  try{
-    registrosExistentesImportacion=await obtenerTodosLosRegistros();
-    recalcularDuplicadosImportacionRegularizaciones();
-    renderizarPrevisualizacionImportacionRegularizaciones();
-    const listas=filasImportacionRegularizaciones.filter(function(f){
-      const errores=validarFilaImportacionRegularizacion(f),dup=f.duplicados.length||f.duplicadoInterno;
-      return !f._importado&&f.incluir&&!errores.length&&(!dup||f.permitirDuplicado);
-    });
-    if(!listas.length){mostrarAlerta("No hay filas válidas seleccionadas. Corrige los datos o excluye los duplicados.","error");return;}
-    const cantidadDuplicadosImportados=listas.filter(function(f){return esFilaDuplicadaImportacion(f);}).length;
-    const confirmarImportacion=await confirmarEjecucionImportacion(listas.length,cantidadDuplicadosImportados);
-    if(!confirmarImportacion)return;
-
-    importacionRegularizacionesEnProceso=true;if(btn){btn.disabled=true;btn.textContent="Importando...";}
-    const errores=[],creados=[];let lote=registrosExistentesImportacion.slice();
-    for(let i=0;i<listas.length;i++){
-      const f=listas[i];
-      if(estado)estado.textContent="Importando "+(i+1)+" de "+listas.length+" · fila Excel "+f.numeroFila+"...";
-      try{
-        const marcaFinal=obtenerMarcaCanonicaImportacion(f.marca);
-        if(!marcaFinal)throw new Error("La marca no pertenece al listado oficial. Corrige la marca antes de importar.");
-        f.marca=marcaFinal;
-        ajustarServiciosPorMarcaImportacion(f);
-        const erroresFinales=validarFilaImportacionRegularizacion(f);
-        if(erroresFinales.length)throw new Error(erroresFinales.join(" "));
-        const servicios=f.servicios.map(function(id){return serviciosAutoCamiones.find(function(s){return String(s.id)===String(id);});}).filter(Boolean);
-        if(!servicios.length)throw new Error("No hay servicios válidos seleccionados.");
-        const subtotal=Number(servicios.reduce(function(t,s){return t+Number(s.precio_sin_igv||0);},0).toFixed(2));
-        const igv=Number((subtotal*IGV_AUTOCAMIONES).toFixed(2));
-        const total=Number((subtotal+igv).toFixed(2));
-        const fecha=f.fecha;
-        const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));
-        const body={
-          id:id,tipo:f.tipo,placa:f.tipo==="Taller"?normalizarValorInterno(f.placa):"",vin:f.tipo==="Nuevo"?normalizarValorInterno(f.vin):"",
-          marca:marcaFinal,modelo:"",
-          servicio:servicios.map(function(s){return s.nombre_servicio;}).join(" + "),servicio_id:servicios[0].id,
-          precio_sin_igv:subtotal,igv:igv,precio_con_igv:total,estado:"Finalizado",
-          hora_inicio_lavado:new Date(fecha+"T11:00:00-05:00").toISOString(),
-          hora_salida:new Date(fecha+"T13:00:00-05:00").toISOString(),
-          observaciones:"Registro regularizado",observaciones_finales:"",
-          foto_ingreso:"",foto_final:"",foto_vin:"",facturado:false,fecha_facturacion:null
-        };
-        const dupAhora=analizarDuplicados(lote,body);
-        if(dupAhora.length&&!f.permitirDuplicado)throw new Error("Duplicado detectado antes de guardar; se omitió por seguridad.");
-        const resp=await fetch(SUPABASE_URL+"/rest/v1/vehiculos_autocamiones",{
-          method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-          body:JSON.stringify(body)
-        });
-        if(!resp.ok)throw new Error(await resp.text());
-        creados.push(body);lote.push(body);
-        f._importado=true;f.incluir=false;f._exclusionManual=true;
-      }catch(err){errores.push({fila:f.numeroFila,mensaje:err.message||String(err)});}
-    }
-    errores.forEach(function(e){
-      const fila=filasImportacionRegularizaciones.find(function(f){return Number(f.numeroFila)===Number(e.fila);});
-      if(fila){
-        fila.errorGuardado=e.mensaje;
-        fila.incluir=false;
-        fila._exclusionManual=true;
-      }
-    });
-
-    resumenUltimaImportacionRegularizaciones={
-      creados:creados.length,
-      errores:errores.length,
-      filasError:errores.map(function(e){return e.fila;})
-    };
-
-    importacionRegularizacionesEnProceso=false;
-
-    // Actualizar Seguimiento sin abandonar Regularizar registros.
-    if(creados.length) await cargarDatos();
-
-    // Volver a dibujar el preview con los registros guardados desmarcados y bloqueados.
-    renderizarPrevisualizacionImportacionRegularizaciones();
-
-    const estadoFinal=document.getElementById("estadoImportacionRegularizaciones");
-    if(estadoFinal){
-      estadoFinal.innerHTML=
-        '<div style="padding:9px 10px;border-radius:8px;background:'+(errores.length?'#fff7ed':'#f0fdf4')+';color:'+(errores.length?'#9a3412':'#166534')+';">'+
-        '✓ Guardados: <strong>'+creados.length+'</strong> · Errores/omitidos: <strong>'+errores.length+'</strong>'+
-        (errores.length?'<br>'+errores.map(function(e){return "Fila "+e.fila+": "+esc(e.mensaje);}).join("<br>"):"")+
-        '</div>';
-    }
-
-    if(creados.length){
-      mostrarAlerta("Importación terminada. Se guardaron "+creados.length+" registro(s)."+(errores.length?" "+errores.length+" fila(s) necesitan revisión.":""),"success");
-    }else{
-      mostrarAlerta("No se guardó ningún registro. Revisa las alertas de la previsualización.","error");
-    }
-    const btnFinal=document.getElementById("btnConfirmarImportacionRegularizaciones");
-    if(btnFinal){
-      const quedan=filasImportacionRegularizaciones.some(function(f){
-        return !f._importado&&f.incluir&&!validarFilaImportacionRegularizacion(f).length&&(!esFilaDuplicadaImportacion(f)||f.permitirDuplicado);
-      });
-      btnFinal.disabled=!quedan;
-      btnFinal.textContent=quedan?"✅ Reintentar filas seleccionadas":"✅ Importación procesada";
-    }
-  }catch(error){
-    console.error("Error importando regularizaciones:",error);importacionRegularizacionesEnProceso=false;if(btn)btn.disabled=false;
-    mostrarAlerta(error.message||"No se pudo completar la importación.","error");
-  }
-}
-
-
 /* Estado y paginación de Regularizar registros.
    Estas variables deben declararse antes de renderizar resultados. */
 const REGISTROS_PASADOS_POR_PAGINA = 10;
@@ -8565,78 +7850,6 @@ function actualizarModoEdicionPasado(){
   }
 }
 
-let contadorServicioPasadoAdicional=0;
-
-function agregarServicioPasadoAdicional(nombreServicio, servicioId){
-  const contenedor=document.getElementById("serviciosPasadosAdicionales");
-  if(!contenedor) return null;
-
-  if(!Array.isArray(serviciosAutoCamiones) || serviciosAutoCamiones.length===0){
-    mostrarAlerta("El catálogo de servicios todavía está cargando. Intenta nuevamente.","error");
-    return null;
-  }
-
-  const indice=++contadorServicioPasadoAdicional;
-  const fila=document.createElement("div");
-  fila.className="servicio-pasado-adicional-row";
-  fila.dataset.rowId=String(indice);
-
-  const select=document.createElement("select");
-  select.className="servicio-pasado-adicional-select";
-  select.setAttribute("aria-label","Servicio adicional "+indice);
-
-  const inicial=document.createElement("option");
-  inicial.value="";
-  inicial.textContent="Seleccione el servicio";
-  select.appendChild(inicial);
-
-  const ordenados=serviciosAutoCamiones.slice().sort(function(a,b){
-    return String(a.nombre_servicio||"").localeCompare(
-      String(b.nombre_servicio||""),"es",{sensitivity:"base",numeric:true}
-    );
-  });
-  ordenados.forEach(function(servicio){
-    const opcion=document.createElement("option");
-    opcion.value=String(servicio.id);
-    opcion.textContent=servicio.nombre_servicio;
-    opcion.dataset.precioSinIgv=Number(servicio.precio_sin_igv||0).toFixed(2);
-    select.appendChild(opcion);
-  });
-
-  if(servicioId!==undefined && servicioId!==null && servicioId!==""){
-    select.value=String(servicioId);
-  }
-  if(!select.value && nombreServicio){
-    const objetivo=String(nombreServicio).trim().toLocaleLowerCase("es");
-    const encontrado=serviciosAutoCamiones.find(function(s){
-      return String(s.nombre_servicio||"").trim().toLocaleLowerCase("es")===objetivo;
-    });
-    if(encontrado) select.value=String(encontrado.id);
-  }
-
-  const quitar=document.createElement("button");
-  quitar.type="button";
-  quitar.className="servicio-pasado-adicional-quitar";
-  quitar.title="Quitar este servicio";
-  quitar.setAttribute("aria-label","Quitar servicio adicional "+indice);
-  quitar.textContent="×";
-  quitar.addEventListener("click",function(){fila.remove();});
-
-  fila.appendChild(select);
-  fila.appendChild(quitar);
-  contenedor.appendChild(fila);
-
-  if(!nombreServicio && (servicioId===undefined || servicioId===null || servicioId==="")){
-    select.focus();
-  }
-  return select;
-}
-
-function limpiarServiciosPasadosAdicionales(){
-  const contenedor=document.getElementById("serviciosPasadosAdicionales");
-  if(contenedor) contenedor.innerHTML="";
-}
-
 function seleccionarRegistroPasado(id){
   const registro=(registrosPasadosEncontrados||[]).find(function(r){return String(r.id)===String(id);});
   if(!registro){mostrarAlerta("No se encontró el registro seleccionado.","error");return;}
@@ -8647,20 +7860,7 @@ function seleccionarRegistroPasado(id){
   document.getElementById("pasadoPlaca").value=String(registro.placa||"").toUpperCase();
   document.getElementById("pasadoVIN").value=String(registro.vin||"").toUpperCase();
   document.getElementById("pasadoMarca").value=registro.marca||"";
-  limpiarServiciosPasadosAdicionales();
-  const serviciosPrevios=String(registro.servicio||"Lavado básico")
-    .split(/\s+\+\s+/)
-    .map(function(nombre){return nombre.trim();})
-    .filter(Boolean);
-  const servicioPrincipal=serviciosPrevios[0]||"Lavado básico";
-  seleccionarServicioPorIdONombre(
-    "pasadoServicio",
-    registro.servicio_id,
-    servicioPrincipal
-  );
-  serviciosPrevios.slice(1).forEach(function(nombre){
-    agregarServicioPasadoAdicional(nombre);
-  });
+  seleccionarServicioPorIdONombre("pasadoServicio",registro.servicio_id,registro.servicio||"Lavado básico");
   document.getElementById("pasadoFecha").value=obtenerFechaHistorial(registro.hora_inicio_lavado)||"";
   document.getElementById("pasadoFotoIngreso").value="";
   document.getElementById("pasadoFotoVIN").value="";
@@ -8736,25 +7936,14 @@ async function guardarRegistroPasado(){
     const placa=normalizarValorInterno(document.getElementById("pasadoPlaca").value);
     const vin=normalizarValorInterno(document.getElementById("pasadoVIN").value);
     const marca=document.getElementById("pasadoMarca").value;
-    const selectoresServiciosPasado=[
-      document.getElementById("pasadoServicio"),
-      ...Array.from(document.querySelectorAll("#serviciosPasadosAdicionales .servicio-pasado-adicional-select"))
-    ].filter(Boolean);
-    const serviciosSeleccionadosPasado=selectoresServiciosPasado.map(function(select){
-      const idServicio=String(select.value||"");
-      return serviciosAutoCamiones.find(function(servicio){
-        return String(servicio.id)===idServicio;
-      })||null;
-    });
+    const servicioSeleccionado=obtenerServicioSeleccionado("pasadoServicio");
     const fecha=document.getElementById("pasadoFecha").value;
     const observaciones=document.getElementById("pasadoObservaciones").value.trim();
     const archivoIngreso=document.getElementById("pasadoFotoIngreso").files[0];
     const archivoVIN=document.getElementById("pasadoFotoVIN").files[0];
     if(tipo==="Taller"&&!placa)throw new Error("Debe ingresar la placa.");
     if(tipo==="Nuevo"&&!vin)throw new Error("Debe ingresar el VIN.");
-    if(!marca||!serviciosSeleccionadosPasado.length || serviciosSeleccionadosPasado.some(function(s){return !s;})){
-      throw new Error("Seleccione un servicio válido en cada fila. Si no necesita una fila adicional, elimínela con ×.");
-    }
+    if(!marca||!servicioSeleccionado)throw new Error("Seleccione marca y servicio.");
     if(!fecha)throw new Error("Debe indicar la fecha de ingreso / lavado.");
     boton.disabled=true; loading.style.display="block";
     const id=registroPasadoSeleccionadoId || ((window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36));
@@ -8796,17 +7985,7 @@ async function guardarRegistroPasado(){
       observacionesFinalesRegistro = lineasObservaciones.join("\n");
     }
 
-    const precioTotalSinIgv=Number(serviciosSeleccionadosPasado.reduce(function(total,s){
-      return total+Number(s.precio_sin_igv||0);
-    },0).toFixed(2));
-    const igvTotal=Number((precioTotalSinIgv*IGV_AUTOCAMIONES).toFixed(2));
-    const precioTotalConIgv=Number((precioTotalSinIgv+igvTotal).toFixed(2));
-    const servicioTexto=serviciosSeleccionadosPasado.map(function(s){
-      return String(s.nombre_servicio||"").trim();
-    }).join(" + ");
-    const servicioPrincipal=serviciosSeleccionadosPasado[0];
-
-    const body={tipo,placa:tipo==="Taller"?placa:"",vin:tipo==="Nuevo"?vin:"",marca,modelo:"",servicio:servicioTexto,servicio_id:servicioPrincipal.id,precio_sin_igv:precioTotalSinIgv,igv:igvTotal,precio_con_igv:precioTotalConIgv,estado:actual.estado||"Finalizado",hora_inicio_lavado:horaInicioISO,hora_salida:horaSalidaISO,observaciones:observacionesFinalesRegistro,observaciones_finales:actual.observaciones_finales||"",foto_ingreso:fotos.fotoIngreso,foto_final:actual.foto_final||"",foto_vin:fotos.fotoVIN,facturado:actual.facturado||false,fecha_facturacion:actual.fecha_facturacion||null};
+    const body={tipo,placa:tipo==="Taller"?placa:"",vin:tipo==="Nuevo"?vin:"",marca,modelo:"",servicio:servicioSeleccionado.nombre,servicio_id:servicioSeleccionado.id,precio_sin_igv:servicioSeleccionado.precioSinIgv,igv:servicioSeleccionado.igv,precio_con_igv:servicioSeleccionado.precioConIgv,estado:actual.estado||"Finalizado",hora_inicio_lavado:horaInicioISO,hora_salida:horaSalidaISO,observaciones:observacionesFinalesRegistro,observaciones_finales:actual.observaciones_finales||"",foto_ingreso:fotos.fotoIngreso,foto_final:actual.foto_final||"",foto_vin:fotos.fotoVIN,facturado:actual.facturado||false,fecha_facturacion:actual.fecha_facturacion||null};
     let respuesta;
     if(registroPasadoSeleccionadoId){
       respuesta=await fetch(SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});
@@ -8823,7 +8002,6 @@ async function guardarRegistroPasado(){
 function limpiarCamposFormularioPasadoSinResultados(){
   ["pasadoPlaca","pasadoVIN","pasadoMarca","pasadoFecha","pasadoObservaciones","pasadoFotoIngreso","pasadoFotoVIN"].forEach(function(id){const el=document.getElementById(id);if(!el)return;el.value="";});
   seleccionarServicioPorNombre("pasadoServicio","Lavado básico");
-  limpiarServiciosPasadosAdicionales();
   const opcion=document.querySelector('input[name="tipoPasado"][value="Taller"]');if(opcion)opcion.checked=true;
   cambiarTipoPasado("Taller");
   const fecha=document.getElementById("pasadoFecha");if(fecha)fecha.value=obtenerFechaHistorial(new Date().toISOString());
@@ -8838,7 +8016,6 @@ function limpiarRegistroPasado(){
   if(buscar)buscar.value="";if(resultado)resultado.innerHTML="";
   ["pasadoPlaca","pasadoVIN","pasadoMarca","pasadoFecha","pasadoObservaciones","pasadoFotoIngreso","pasadoFotoVIN"].forEach(function(id){const el=document.getElementById(id);if(el)el.value="";});
   seleccionarServicioPorNombre("pasadoServicio","Lavado básico");
-  limpiarServiciosPasadosAdicionales();
   const radio=document.querySelector('input[name="tipoPasado"][value="Taller"]');if(radio)radio.checked=true;
   cambiarTipoPasado("Taller"); actualizarModoEdicionPasado();
   const hoy=obtenerFechaHistorial(new Date().toISOString());if(document.getElementById("pasadoFecha"))document.getElementById("pasadoFecha").value=hoy;
@@ -10001,9 +9178,8 @@ async function exportarExcel(){
       ? Number(totalGuardado) || 0
       : Number((sinIgv + igv).toFixed(2));
 
-    const facturaRelacionada = facturasRelacionadasPyp[String(r.id)] || null;
-    const numeroFactura = String(facturaRelacionada?.numero_factura || "").trim();
-    const estaFacturado = Boolean(facturaRelacionada) || r.facturado === true;
+    const numeroFactura = String(facturasRelacionadasPyp[String(r.id)] || "").trim();
+    const estaFacturado = Boolean(numeroFactura) || r.facturado === true;
 
     return {
       "N°": indice + 1,
@@ -11105,6 +10281,22 @@ function mostrarSubmoduloFacturacion(modulo){
 
 async function inicializarFacturacion(){
   try{
+    // Reconciliar cotizaciones PYP con facturas anuladas antes de consultar
+    // los vehículos de Facturación, para no arrastrar estado/periodo antiguos.
+    if(typeof cargarCotizacionesPyp==="function"){
+      const filtroPyp=document.getElementById("filtroEstadoCotizacionesPyp");
+      const filtroPypAnterior=filtroPyp ? filtroPyp.value : "";
+      try{
+        // La conciliación debe revisar también cotizaciones que actualmente
+        // estén filtradas como Facturada o Anulada.
+        if(filtroPyp) filtroPyp.value="";
+        await cargarCotizacionesPyp();
+      }catch(errorPyp){
+        console.warn("No se pudo reconciliar PYP antes de cargar Facturación:",errorPyp);
+      }finally{
+        if(filtroPyp) filtroPyp.value=filtroPypAnterior;
+      }
+    }
     registrosFacturacion=await cargarRegistrosFacturacion();
     await cargarFacturasDashboard();
     cargarOpcionesFiltroServicioFacturacion();
@@ -12270,34 +11462,6 @@ function validarPasswordAnularFactura(){
   input.select();
 }
 
-let resolverConfirmacionAnulacionFacturaPendiente=null;
-
-function resolverConfirmacionAnulacionFactura(confirmar){
-  const modal=document.getElementById("modalConfirmarAnulacionFactura");
-  if(modal) modal.classList.remove("active");
-  if(typeof resolverConfirmacionAnulacionFacturaPendiente==="function"){
-    const resolver=resolverConfirmacionAnulacionFacturaPendiente;
-    resolverConfirmacionAnulacionFacturaPendiente=null;
-    resolver(Boolean(confirmar));
-  }
-}
-
-function confirmarAnulacionFacturaPersonalizada(numeroFactura,numeroNC){
-  return new Promise(function(resolve){
-    resolverConfirmacionAnulacionFacturaPendiente=resolve;
-    const factura=document.getElementById("confirmarAnulacionNumeroFactura");
-    const nota=document.getElementById("confirmarAnulacionNumeroNC");
-    const modal=document.getElementById("modalConfirmarAnulacionFactura");
-    if(factura) factura.textContent=numeroFactura||"—";
-    if(nota) nota.textContent=numeroNC||"—";
-    if(modal) modal.classList.add("active");
-    else{
-      resolverConfirmacionAnulacionFacturaPendiente=null;
-      resolve(window.confirm("¿Confirmas la anulación de la factura "+(numeroFactura||"")+"? Nota de Crédito: "+(numeroNC||"")));
-    }
-  });
-}
-
 async function anularFactura(){
   const id=document.getElementById("anularFacturaId").value;
   const factura=facturasEmitidas.find(function(f){return String(f.id)===String(id);});
@@ -12311,8 +11475,7 @@ async function anularFactura(){
   const motivo=document.getElementById("anularFacturaMotivo").value.trim();
   if(!numeroNC){mostrarAlerta("Ingresa el número de Nota de Crédito.","error");return;}
   if(!motivo){mostrarAlerta("Ingresa el motivo de la anulación.","error");return;}
-  const confirmar=await confirmarAnulacionFacturaPersonalizada(factura.numero_factura||"",numeroNC);
-  if(!confirmar) return;
+  if(!confirm("¿Confirmas la anulación de la factura "+(factura.numero_factura||"")+"?\n\nNota de Crédito: "+numeroNC)){return;}
 
   // La contraseña de Administración se solicita nuevamente justo antes de ejecutar la anulación.
   facturaAnulacionPendienteId=String(id);
@@ -12338,7 +11501,51 @@ async function procesarAnulacionFactura(id){
 
   const boton=document.querySelector('#modalAnularFactura button.btn-danger');
   if(boton){boton.disabled=true;boton.textContent="⏳ Anulando...";}
+
   try{
+    const headers={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY};
+    const jsonHeaders={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"};
+
+    // Consultar primero los vehículos de esta factura antes de cambiar su estado.
+    const detalleResp=await fetch(
+      SUPABASE_URL+"/rest/v1/factura_detalle_autocamiones?select=vehiculo_id&factura_id=eq."+encodeURIComponent(id),
+      {method:"GET",headers:headers,cache:"no-store"}
+    );
+    if(!detalleResp.ok) throw new Error("No se pudieron consultar los vehículos asociados: "+await detalleResp.text());
+    const detallesAnulados=await detalleResp.json()||[];
+    const ids=Array.from(new Set(detallesAnulados.map(function(d){return String(d.vehiculo_id||"");}).filter(Boolean)));
+
+    // Si estos vehículos tienen otras facturas, comprobar cuáles siguen vigentes.
+    let idsConOtraFacturaVigente=new Set();
+    if(ids.length){
+      const idsFiltro=ids.map(encodeURIComponent).join(",");
+      const detallesTodosResp=await fetch(
+        SUPABASE_URL+"/rest/v1/factura_detalle_autocamiones?select=factura_id,vehiculo_id&vehiculo_id=in.("+idsFiltro+")",
+        {method:"GET",headers:headers,cache:"no-store"}
+      );
+      if(!detallesTodosResp.ok) throw new Error("No se pudo comprobar si los vehículos tienen otras facturas: "+await detallesTodosResp.text());
+      const detallesTodos=await detallesTodosResp.json()||[];
+      const otrosFacturaIds=Array.from(new Set(detallesTodos
+        .map(function(d){return String(d.factura_id||"");})
+        .filter(function(fid){return fid && fid!==String(id);})));
+      if(otrosFacturaIds.length){
+        const facturasResp=await fetch(
+          SUPABASE_URL+"/rest/v1/facturas_autocamiones?select=id,estado_factura,estado_pago&id=in.("+otrosFacturaIds.map(encodeURIComponent).join(",")+")",
+          {method:"GET",headers:headers,cache:"no-store"}
+        );
+        if(!facturasResp.ok) throw new Error("No se pudo verificar el estado de las otras facturas: "+await facturasResp.text());
+        const otrasFacturas=await facturasResp.json()||[];
+        const idsOtrasVigentes=new Set(otrasFacturas.filter(function(f){
+          return !esFacturaAnuladaAutocamiones(f);
+        }).map(function(f){return String(f.id);}));
+        detallesTodos.forEach(function(d){
+          if(idsOtrasVigentes.has(String(d.factura_id||""))){
+            idsConOtraFacturaVigente.add(String(d.vehiculo_id));
+          }
+        });
+      }
+    }
+
     let archivoNota=null;
     if(archivo){
       const archivoData=await leerArchivoComoDataURL(archivo);
@@ -12356,7 +11563,11 @@ async function procesarAnulacionFactura(id){
       archivoNota=respuestaDrive.archivoFactura;
     }
 
-    const fechaAnulacion=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    const fechaAnulacion=new Intl.DateTimeFormat("en-CA",{
+      timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit"
+    }).format(new Date());
+
+    // La factura anulada y sus detalles se conservan como historial.
     const body={
       estado_factura:"Anulada",
       numero_nota_credito:numeroNC,
@@ -12369,39 +11580,71 @@ async function procesarAnulacionFactura(id){
       fecha_detraccion:null,
       estado_detraccion:factura.aplica_detraccion?"Pendiente":"No aplica"
     };
-
-    const respuesta=await fetch(SUPABASE_URL+"/rest/v1/facturas_autocamiones?id=eq."+encodeURIComponent(id),{
-      method:"PATCH",
-      headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-      body:JSON.stringify(body)
-    });
+    const respuesta=await fetch(
+      SUPABASE_URL+"/rest/v1/facturas_autocamiones?id=eq."+encodeURIComponent(id),
+      {method:"PATCH",headers:jsonHeaders,body:JSON.stringify(body)}
+    );
     if(!respuesta.ok) throw new Error(await respuesta.text());
 
-    // Liberar los vehículos asociados para que puedan volver a facturarse.
-    const detalleResp=await fetch(SUPABASE_URL+"/rest/v1/factura_detalle_autocamiones?select=vehiculo_id&factura_id=eq."+encodeURIComponent(id),{
-      method:"GET",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},cache:"no-store"
+    // Liberar solo los vehículos que no estén asociados a otra factura vigente.
+    const idsLiberar=ids.filter(function(vehiculoId){
+      return !idsConOtraFacturaVigente.has(String(vehiculoId));
     });
-    if(!detalleResp.ok) throw new Error("La factura fue anulada, pero no se pudieron consultar sus vehículos asociados: "+await detalleResp.text());
-    const detallesAnulados=await detalleResp.json();
-    const ids=detallesAnulados.map(function(d){return d.vehiculo_id;}).filter(Boolean);
-    if(ids.length){
-      const idsFiltro=ids.map(String).join(",");
-      const liberar=await fetch(SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?id=in.("+encodeURIComponent(idsFiltro)+")",{
-        method:"PATCH",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-        body:JSON.stringify({facturado:false,fecha_facturacion:null})
-      });
-      if(!liberar.ok) throw new Error("La factura fue anulada, pero no se pudieron liberar los vehículos: "+await liberar.text());
+    if(idsLiberar.length){
+      const liberar=await fetch(
+        SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?id=in.("+idsLiberar.map(encodeURIComponent).join(",")+")",
+        {
+          method:"PATCH",headers:jsonHeaders,
+          body:JSON.stringify({
+            facturado:false,
+            fecha_facturacion:null,
+            estado:"Finalizado"
+          })
+        }
+      );
+      if(!liberar.ok) throw new Error("La factura fue anulada, pero no se pudieron liberar todos los vehículos sin otra factura vigente: "+await liberar.text());
+    }
+
+    // Reactivar cotizaciones PYP relacionadas con los vehículos liberados.
+    // Se conserva facturacion_id para re-facturar o editar el mismo registro.
+    if(idsLiberar.length){
+      const cotizacionesResp=await fetch(
+        SUPABASE_URL+"/rest/v1/cotizaciones_pyp_autocamiones?select=id,facturacion_id,estado&facturacion_id=in.("+idsLiberar.map(encodeURIComponent).join(",")+")",
+        {method:"GET",headers:headers,cache:"no-store"}
+      );
+      if(!cotizacionesResp.ok) throw new Error("La factura fue anulada y los vehículos liberados, pero no se pudieron consultar las cotizaciones PYP relacionadas: "+await cotizacionesResp.text());
+      const cotizacionesRelacionadas=await cotizacionesResp.json()||[];
+      const cotizacionIds=cotizacionesRelacionadas
+        .filter(function(c){return idsLiberar.includes(String(c.facturacion_id));})
+        .map(function(c){return String(c.id);});
+      if(cotizacionIds.length){
+        const reactivar=await fetch(
+          SUPABASE_URL+"/rest/v1/cotizaciones_pyp_autocamiones?id=in.("+cotizacionIds.map(encodeURIComponent).join(",")+")",
+          {
+            method:"PATCH",headers:jsonHeaders,
+            body:JSON.stringify({estado:"Aprobada",fecha_facturacion:null})
+          }
+        );
+        if(!reactivar.ok) throw new Error("La factura se anuló y el vehículo se liberó, pero no se pudo reactivar la cotización PYP: "+await reactivar.text());
+      }
     }
 
     cerrarPasswordAnularFactura();
     cerrarModalAnularFactura();
-    mostrarAlerta("Factura "+factura.numero_factura+" anulada correctamente.","success");
+    mostrarAlerta(
+      "Factura "+factura.numero_factura+" anulada. "+
+      idsLiberar.length+" registro(s) quedaron disponibles para facturar nuevamente. "+
+      (ids.length-idsLiberar.length)+" registro(s) conservaron su bloqueo porque tienen otra factura vigente.",
+      "success"
+    );
+
     await inicializarFacturacion();
     await cargarFacturasEmitidas();
-    if(typeof cargarDashboard === "function") { try{ await cargarDashboard(); }catch(e){} }
+    if(typeof cargarCotizacionesPyp==="function") await cargarCotizacionesPyp();
+    if(typeof cargarDashboard==="function"){try{await cargarDashboard();}catch(e){}}
   }catch(error){
     console.error(error);
-    mostrarAlerta("No se pudo anular la factura: "+error.message,"error");
+    mostrarAlerta("No se pudo completar la anulación o liberación: "+error.message,"error");
   }finally{
     if(boton){boton.disabled=false;boton.textContent="🚫 Anular factura";}
   }
@@ -12525,7 +11768,7 @@ async function generarReporteClienteExcel(){
 
     const detalleUrl =
       SUPABASE_URL +
-      "/rest/v1/factura_detalle_autocamiones?select=*&factura_id=in.(" +
+      "/rest/v1/factura_detalle_autocamiones?select=id,factura_id,vehiculo_id,servicio,precio_sin_igv,precio_con_igv&factura_id=in.(" +
       ids.map(encodeURIComponent).join(",") + ")";
 
     const respDetalle = await fetch(detalleUrl,{
@@ -12556,7 +11799,7 @@ async function generarReporteClienteExcel(){
     if(vehiculoIds.length){
       const respVeh = await fetch(
         SUPABASE_URL +
-        "/rest/v1/vehiculos_autocamiones?select=*&id=in.(" +
+        "/rest/v1/vehiculos_autocamiones?select=id,hora_inicio_lavado,created_at,tipo,placa,vin,marca&id=in.(" +
         vehiculoIds.map(encodeURIComponent).join(",") + ")",
         {
           method:"GET",
@@ -12577,38 +11820,29 @@ async function generarReporteClienteExcel(){
       facturasEmitidas.map(function(f){ return [String(f.id),f]; })
     );
 
-    // Construir cada fila por nombre de columna para impedir desplazamientos.
-    // La marca se toma primero del vehículo; se contemplan campos alternativos
-    // si una fuente relacionada también conserva la marca.
+    // La fecha corresponde a la fecha de lavado del registro.
+    // No se incluye Área.
     const datos = detalles.map(function(d){
       const v = vehiculoMap.get(String(d.vehiculo_id)) || {};
       const f = facturaMap.get(String(d.factura_id)) || {};
       const fecha = v.hora_inicio_lavado || v.created_at || "";
 
-      const marcaValor =
-        v.marca ||
-        v.marca_vehiculo ||
-        v.brand ||
-        d.marca ||
-        d.marca_vehiculo ||
-        "";
-
-      return {
-        fecha:fecha ? new Date(fecha) : null,
-        tipo:v.tipo || d.tipo || "",
-        marca:String(marcaValor || "").trim() || "No registrada",
-        vin:v.vin || d.vin || "",
-        placa:v.placa || d.placa || "",
-        servicio:d.servicio || v.servicio || "",
-        factura:f.numero_factura || "",
-        sinIgv:Number(Number(d.precio_sin_igv || 0).toFixed(2)),
-        conIgv:Number(Number(d.precio_con_igv || 0).toFixed(2))
-      };
+      return [
+        fecha ? new Date(fecha) : null,
+        v.tipo || "",
+        v.marca || "",
+        v.vin || "",
+        v.placa || "",
+        d.servicio || v.servicio || "",
+        f.numero_factura || "",
+        Number(Number(d.precio_sin_igv || 0).toFixed(2)),
+        Number(Number(d.precio_con_igv || 0).toFixed(2))
+      ];
     });
 
     datos.sort(function(a,b){
-      const fa = a.fecha instanceof Date ? a.fecha.getTime() : 0;
-      const fb = b.fecha instanceof Date ? b.fecha.getTime() : 0;
+      const fa = a[0] instanceof Date ? a[0].getTime() : 0;
+      const fb = b[0] instanceof Date ? b[0].getTime() : 0;
       return fa - fb;
     });
 
@@ -12634,15 +11868,15 @@ async function generarReporteClienteExcel(){
 
     datos.forEach(function(fila){
       worksheet.addRow({
-        fecha:fila.fecha,
-        tipo:fila.tipo,
-        marca:fila.marca,
-        vin:fila.vin,
-        placa:fila.placa,
-        servicio:fila.servicio,
-        factura:fila.factura,
-        sinIgv:fila.sinIgv,
-        conIgv:fila.conIgv
+        fecha:fila[0],
+        tipo:fila[1],
+        marca:fila[3],
+        vin:fila[4],
+        placa:fila[5],
+        servicio:fila[6],
+        factura:fila[7],
+        sinIgv:fila[8],
+        conIgv:fila[9]
       });
     });
 
@@ -12691,15 +11925,14 @@ async function generarReporteClienteExcel(){
       });
 
       row.getCell(1).numFmt = "dd/mm/yyyy";
-      // Las columnas monetarias son H (8) e I (9).
-      row.getCell(8).numFmt = '"S/"#,##0.00';
       row.getCell(9).numFmt = '"S/"#,##0.00';
+      row.getCell(10).numFmt = '"S/"#,##0.00';
 
-      row.getCell(8).alignment = {
+      row.getCell(9).alignment = {
         horizontal:"right",
         vertical:"middle"
       };
-      row.getCell(9).alignment = {
+      row.getCell(10).alignment = {
         horizontal:"right",
         vertical:"middle"
       };
@@ -12983,8 +12216,8 @@ let detallesFacturasDashboard = [];
 
 async function cargarFacturasDashboard(){
   const headers={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY};
-  const selectConMes="id,numero_factura,fecha_emision,created_at,periodo_facturacion,total_con_igv,estado_pago,estado_factura,fecha_pago,aplica_detraccion,monto_detraccion,monto_pago_directo,fecha_pago_directo,fecha_detraccion,estado_detraccion";
-  const selectSinMes="id,numero_factura,fecha_emision,created_at,total_con_igv,estado_pago,estado_factura,fecha_pago,aplica_detraccion,monto_detraccion,monto_pago_directo,fecha_pago_directo,fecha_detraccion,estado_detraccion";
+  const selectConMes="id,numero_factura,fecha_emision,periodo_facturacion,total_con_igv,estado_pago,estado_factura,fecha_pago,aplica_detraccion,monto_detraccion,monto_pago_directo,fecha_pago_directo,fecha_detraccion,estado_detraccion";
+  const selectSinMes="id,numero_factura,fecha_emision,total_con_igv,estado_pago,estado_factura,fecha_pago,aplica_detraccion,monto_detraccion,monto_pago_directo,fecha_pago_directo,fecha_detraccion,estado_detraccion";
   let respuesta=await fetch(SUPABASE_URL+"/rest/v1/facturas_autocamiones?select="+encodeURIComponent(selectConMes)+"&order=fecha_emision.asc,created_at.asc",{
     method:"GET",headers:headers,cache:"no-store"
   });
@@ -13009,47 +12242,23 @@ async function cargarFacturasDashboard(){
   detallesFacturasDashboard = await respuestaDetalle.json();
 }
 
-function compararFacturasPorRecencia(a,b){
-  const fechaA=new Date(a.created_at || a.fecha_emision || 0).getTime() || 0;
-  const fechaB=new Date(b.created_at || b.fecha_emision || 0).getTime() || 0;
-  if(fechaA!==fechaB) return fechaB-fechaA;
-
-  // Si ambas facturas se emitieron/crearon en el mismo instante,
-  // usar el correlativo numérico como desempate.
-  const numeroA=String(a.numero_factura||"").match(/(\d+)\s*$/);
-  const numeroB=String(b.numero_factura||"").match(/(\d+)\s*$/);
-  const correlativoA=numeroA ? Number(numeroA[1]) : 0;
-  const correlativoB=numeroB ? Number(numeroB[1]) : 0;
-  return correlativoB-correlativoA;
-}
-
-function facturaEstaAnuladaAutocamiones(f){
-  if(!f) return false;
-  if(typeof obtenerEstadoPagoFactura==="function"){
-    return obtenerEstadoPagoFactura(f)==="Anulada";
-  }
-  return String(f.estado_factura||"").trim().toLowerCase()==="anulada" ||
-         String(f.estado_pago||"").trim().toLowerCase()==="anulada";
-}
-
 function obtenerFacturaDashboardPorVehiculo(vehiculoId){
-  const idsFacturas=new Set(
-    (detallesFacturasDashboard||[])
-      .filter(function(d){return String(d.vehiculo_id)===String(vehiculoId);})
-      .map(function(d){return String(d.factura_id);})
-  );
-  if(!idsFacturas.size) return null;
-
-  const relacionadas=(facturasDashboard||[]).filter(function(f){
-    return idsFacturas.has(String(f.id));
+  const detalles=(detallesFacturasDashboard||[]).filter(function(d){
+    return String(d.vehiculo_id)===String(vehiculoId);
   });
-  if(!relacionadas.length) return null;
+  if(!detalles.length) return null;
 
-  // Si el vehículo se refacturó después de una anulación,
-  // mostrar la factura vigente más reciente, nunca la anulada anterior.
-  const vigentes=relacionadas.filter(function(f){return !facturaEstaAnuladaAutocamiones(f);});
-  const candidatas=vigentes.length ? vigentes : relacionadas;
-  candidatas.sort(compararFacturasPorRecencia);
+  const ids=new Set(detalles.map(function(d){return String(d.factura_id||"");}));
+  const candidatas=(facturasDashboard||[]).filter(function(f){
+    return ids.has(String(f.id)) && !esFacturaAnuladaAutocamiones(f);
+  });
+  if(!candidatas.length) return null;
+
+  candidatas.sort(function(a,b){
+    return String(b.fecha_emision||b.created_at||"").localeCompare(
+      String(a.fecha_emision||a.created_at||"")
+    );
+  });
   return candidatas[0] || null;
 }
 
@@ -13071,6 +12280,7 @@ function obtenerPeriodoFacturacionDashboard(f){
 
 function filtrarFacturasDashboard(desde,hasta){
   return (facturasDashboard||[]).filter(function(f){
+    if(esFacturaAnuladaAutocamiones(f)) return false;
     const periodo=obtenerPeriodoFacturacionDashboard(f);
     return (!desde || periodo >= String(desde).slice(0,7)) && (!hasta || periodo <= String(hasta).slice(0,7));
   });
@@ -13119,9 +12329,7 @@ function calcularDineroPorCobrarDashboard(lista){
       return;
     }
 
-    const detalle=(detallesFacturasDashboard||[]).find(function(d){return String(d.vehiculo_id)===String(r.id);});
-    if(!detalle) return;
-    const factura=(facturasDashboard||[]).find(function(f){return String(f.id)===String(detalle.factura_id);});
+    const factura=obtenerFacturaDashboardPorVehiculo(r.id);
     if(!factura || facturasContadas.has(String(factura.id))) return;
     if(String(factura.estado_factura||"Vigente").toLowerCase()==='anulada') return;
 
@@ -14344,129 +13552,123 @@ programarCierreAutomatico1930();
 #registrar .servicio-lavado-adicional-quitar:hover{background:#ffe4e6;}
 </style>
 
-<!-- Confirmación personalizada para anular factura -->
-<div id="modalConfirmarAnulacionFactura" class="modal modal-confirmar-anulacion">
-  <div class="modal-content confirmar-anulacion-card" role="dialog" aria-modal="true" aria-labelledby="confirmarAnulacionTitulo">
-    <div class="confirmar-anulacion-cabecera">
-      <div class="confirmar-anulacion-icono">!</div>
-      <h2 id="confirmarAnulacionTitulo">¿Confirmas la anulación?</h2>
-      <p>Revisa los datos antes de continuar.</p>
-    </div>
-    <div class="confirmar-anulacion-detalle">
-      <div class="confirmar-anulacion-dato">
-        <span>Factura</span>
-        <strong id="confirmarAnulacionNumeroFactura">—</strong>
+<!-- =====================================================
+     EDICIÓN PROTEGIDA DE COTIZACIONES PYP
+===================================================== -->
+<div id="modalPasswordEditarCotizacionPyp" class="modal modal-editar-cot-pyp">
+  <div class="modal-content modal-editar-cot-pyp-password">
+    <div class="modal-editar-cot-pyp-head">
+      <div class="modal-editar-cot-pyp-icono">🔐</div>
+      <div>
+        <h3>Autorizar edición</h3>
+        <p>Ingrese la contraseña de Administración para editar esta cotización.</p>
       </div>
-      <div class="confirmar-anulacion-dato">
-        <span>Nota de Crédito</span>
-        <strong id="confirmarAnulacionNumeroNC">—</strong>
-      </div>
-      <p>La factura quedará registrada como anulada. Los servicios asociados volverán a estar disponibles para una nueva facturación.</p>
+      <button type="button" class="modal-editar-cot-pyp-cerrar" onclick="cerrarPasswordEditarCotizacionPyp()">×</button>
     </div>
-    <div class="confirmar-anulacion-acciones">
-      <button type="button" class="btn btn-secondary" onclick="resolverConfirmacionAnulacionFactura(false)">Cancelar</button>
-      <button type="button" class="btn btn-danger" onclick="resolverConfirmacionAnulacionFactura(true)">🚫 Sí, anular factura</button>
+    <div class="form-group">
+      <label for="passwordEditarCotizacionPyp">Contraseña de Administración</label>
+      <input id="passwordEditarCotizacionPyp" type="password" autocomplete="off"
+             placeholder="Ingrese la contraseña"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();validarPasswordEditarCotizacionPyp();}">
+    </div>
+    <div id="errorPasswordEditarCotizacionPyp" class="modal-editar-cot-pyp-error" style="display:none"></div>
+    <div class="modal-editar-cot-pyp-actions">
+      <button type="button" class="btn btn-secondary" onclick="cerrarPasswordEditarCotizacionPyp()">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="validarPasswordEditarCotizacionPyp()">🔓 Verificar y continuar</button>
     </div>
   </div>
 </div>
 
-
-<!-- Modal personalizado: confirmar selección masiva con duplicados -->
-<div id="modalConfirmacionSeleccionDuplicadosImportacion"
-     class="modal-confirmacion-importacion"
-     aria-hidden="true"
-     onclick="if(event.target===this)resolverConfirmacionSeleccionImportacion(false)">
-  <div class="modal-confirmacion-importacion-card" role="dialog" aria-modal="true"
-       aria-labelledby="tituloConfirmacionSeleccionImportacion"
-       aria-describedby="textoConfirmacionSeleccionImportacion">
-    <div class="modal-confirmacion-importacion-cabecera">
-      <div class="modal-confirmacion-importacion-icono">!</div>
+<div id="modalEditorCotizacionPyp" class="modal modal-editar-cot-pyp">
+  <div class="modal-content modal-editor-cot-pyp-card">
+    <div class="modal-editor-cot-pyp-header">
       <div>
-        <h2 id="tituloConfirmacionSeleccionImportacion">¿Seleccionar también los duplicados?</h2>
-        <p>Revisa el resumen antes de continuar.</p>
+        <h2>✏️ Editar cotización <span id="editorCotPypCorrelativo">—</span></h2>
+        <p>Corrija los datos del vehículo y los servicios. Al guardar, la cotización volverá a Pendiente para una nueva aprobación.</p>
       </div>
-      <button type="button" class="modal-confirmacion-importacion-cerrar"
-              aria-label="Cerrar" onclick="resolverConfirmacionSeleccionImportacion(false)">×</button>
+      <button type="button" class="modal-editar-cot-pyp-cerrar" onclick="cerrarEditorCotizacionPyp()">×</button>
     </div>
 
-    <p id="textoConfirmacionSeleccionImportacion" class="modal-confirmacion-importacion-texto">
-      Esta acción incluirá registros con coincidencias de placa o VIN.
-    </p>
+    <div id="editorCotPypAviso" class="editor-cot-pyp-aviso" style="display:none"></div>
 
-    <div class="modal-confirmacion-importacion-resumen">
-      <div class="modal-confirmacion-importacion-stat">
-        <span>Registros válidos</span>
-        <strong id="confirmacionSeleccionTotalImportacion">0</strong>
-      </div>
-      <div class="modal-confirmacion-importacion-stat modal-confirmacion-importacion-stat-alerta">
-        <span>Con duplicidad</span>
-        <strong id="confirmacionSeleccionDuplicadosImportacion">0</strong>
-      </div>
-    </div>
-
-    <div class="modal-confirmacion-importacion-advertencia">
-      <strong>Atención:</strong> se autorizará la importación de los duplicados seleccionados.
-      Esto puede crear registros repetidos si corresponden al mismo lavado. Los registros con errores
-      de información seguirán excluidos.
-    </div>
-
-    <div class="modal-confirmacion-importacion-acciones">
-      <button type="button" class="btn btn-secondary"
-              onclick="resolverConfirmacionSeleccionImportacion(false)">Volver a revisar</button>
-      <button type="button" class="btn btn-warning"
-              id="btnAceptarSeleccionDuplicadosImportacion"
-              onclick="resolverConfirmacionSeleccionImportacion(true)">Sí, seleccionar todos</button>
-    </div>
-  </div>
-</div>
-
-
-<!-- Confirmación final antes de guardar importaciones -->
-<div id="modalConfirmarEjecucionImportacion"
-     class="modal-confirmacion-importacion"
-     aria-hidden="true"
-     onclick="if(event.target===this)resolverEjecucionImportacion(false)">
-  <div class="modal-confirmacion-importacion-card" role="dialog" aria-modal="true"
-       aria-labelledby="tituloConfirmarEjecucionImportacion"
-       aria-describedby="confirmarEjecucionMensaje">
-    <div class="modal-confirmacion-importacion-cabecera">
-      <div class="modal-confirmacion-importacion-icono modal-confirmacion-importacion-icono-guardar">
-        <span>✓</span>
-      </div>
-      <div>
-        <h2 id="tituloConfirmarEjecucionImportacion">¿Confirmar importación?</h2>
-        <p>Última revisión antes de guardar en AUTOCAMIONES.</p>
-      </div>
-      <button type="button" class="modal-confirmacion-importacion-cerrar"
-              aria-label="Cerrar" onclick="resolverEjecucionImportacion(false)">×</button>
-    </div>
-
-    <p id="confirmarEjecucionMensaje" class="modal-confirmacion-importacion-texto">
-      Se guardarán los registros seleccionados.
-    </p>
-
-    <div class="modal-confirmacion-importacion-resumen">
-      <div class="modal-confirmacion-importacion-stat">
-        <span>Registros por importar</span>
-        <strong id="confirmarEjecucionTotal">0</strong>
-      </div>
-      <div class="modal-confirmacion-importacion-stat modal-confirmacion-importacion-stat-alerta">
-        <span>Incluyen duplicidad autorizada</span>
-        <strong id="confirmarEjecucionDuplicados">0</strong>
+    <div class="editor-cot-pyp-seccion">
+      <h3>Datos de la cotización</h3>
+      <div class="editor-cot-pyp-grid">
+        <div class="form-group">
+          <label for="editorCotPypTipo">Tipo de atención</label>
+          <select id="editorCotPypTipo" onchange="actualizarCamposIdentificadorEditorCotPyp()">
+            <option value="Taller">Taller</option>
+            <option value="Nuevo">Nuevo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editorCotPypMarca">Marca *</label>
+          <select id="editorCotPypMarca">
+            <option value="">Seleccione la marca</option>
+            <option value="Camc">Camc</option>
+            <option value="Dongfeng">Dongfeng</option>
+            <option value="Faw">Faw</option>
+            <option value="Jetour">Jetour</option>
+            <option value="Kaiyi">Kaiyi</option>
+            <option value="Karry">Karry</option>
+            <option value="KYC">KYC</option>
+            <option value="Nissan">Nissan</option>
+            <option value="Soueast">Soueast</option>
+            <option value="UD Trucks">UD Trucks</option>
+          </select>
+        </div>
+        <div class="form-group" id="editorCotPypGrupoPlaca">
+          <label for="editorCotPypPlaca">Placa</label>
+          <input id="editorCotPypPlaca" type="text" placeholder="Ingrese Nro. de Placa" oninput="this.value=this.value.toUpperCase()">
+        </div>
+        <div class="form-group" id="editorCotPypGrupoVin" style="display:none">
+          <label for="editorCotPypVin">VIN</label>
+          <input id="editorCotPypVin" type="text" placeholder="Ingrese Nro. de VIN" oninput="this.value=this.value.toUpperCase()">
+        </div>
+        <div class="form-group">
+          <label for="editorCotPypCliente">Cliente</label>
+          <input id="editorCotPypCliente" type="text" placeholder="Nombre del cliente">
+        </div>
+        <div class="form-group">
+          <label for="editorCotPypTelefono">Teléfono</label>
+          <input id="editorCotPypTelefono" type="text" placeholder="Teléfono">
+        </div>
+        <div class="form-group">
+          <label for="editorCotPypEmail">Correo electrónico</label>
+          <input id="editorCotPypEmail" type="email" placeholder="Correo electrónico">
+        </div>
+        <div class="form-group editor-cot-pyp-observaciones">
+          <label for="editorCotPypObservaciones">Observaciones</label>
+          <textarea id="editorCotPypObservaciones" rows="2" placeholder="Observaciones de la cotización"></textarea>
+        </div>
       </div>
     </div>
 
-    <div class="modal-confirmacion-importacion-advertencia modal-confirmacion-importacion-advertencia-final">
-      Al confirmar, los registros se guardarán en la base de datos. Se aplicarán las fechas, marcas,
-      servicios, precios y observaciones que aparecen en la previsualización.
+    <div class="editor-cot-pyp-seccion">
+      <div class="editor-cot-pyp-servicios-head">
+        <div>
+          <h3>Servicios y partidas</h3>
+          <p>Puede agregar, quitar o corregir servicios, piezas, cantidades, precios y descuentos.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="agregarItemEditorCotizacionPyp()">＋ Agregar servicio</button>
+      </div>
+      <div class="editor-cot-pyp-items-wrap">
+        <table class="editor-cot-pyp-items">
+          <thead>
+            <tr>
+              <th>Servicio</th><th>Pieza / paño</th><th>Cantidad</th><th>Precio unitario</th><th>Descuento (S/)</th><th>Subtotal</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="editorCotPypItemsBody"></tbody>
+        </table>
+      </div>
+      <div class="editor-cot-pyp-totales" id="editorCotPypTotales"></div>
     </div>
 
-    <div class="modal-confirmacion-importacion-acciones">
-      <button type="button" class="btn btn-secondary"
-              onclick="resolverEjecucionImportacion(false)">Cancelar</button>
-      <button type="button" class="btn btn-success"
-              id="btnConfirmarEjecucionImportacion"
-              onclick="resolverEjecucionImportacion(true)">✓ Sí, importar registros</button>
+    <div id="errorGuardarEditorCotPyp" class="modal-editar-cot-pyp-error" style="display:none"></div>
+    <div class="modal-editor-cot-pyp-actions">
+      <button type="button" class="btn btn-secondary" onclick="cerrarEditorCotizacionPyp()">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="btnGuardarEditorCotPyp" onclick="guardarEdicionCotizacionPyp()">💾 Guardar cambios</button>
     </div>
   </div>
 </div>
