@@ -3736,7 +3736,7 @@ onclick="limpiarFormulario()">
       <div class="form-group"><label>Observaciones</label><input id="nuevaFacturaObservaciones" type="text" placeholder="Opcional"></div>
     </div>
     <div class="facturacion-resumen" style="margin-top:15px;">
-      <div class="facturacion-card">Servicios<strong id="nuevaFacturaCantidad">0</strong></div>
+      <div class="facturacion-card">Ítems de servicio<strong id="nuevaFacturaCantidad">0</strong></div>
       <div class="facturacion-card">Sin IGV<strong id="nuevaFacturaSinIgv">S/ 0.00</strong></div>
       <div class="facturacion-card">IGV<strong id="nuevaFacturaIgv">S/ 0.00</strong></div>
       <div class="facturacion-card">Total<strong id="nuevaFacturaTotal">S/ 0.00</strong></div>
@@ -3744,7 +3744,7 @@ onclick="limpiarFormulario()">
     <section class="factura-items-sunat" aria-label="Resumen de ítems para SUNAT">
       <div class="factura-items-sunat-heading">
         <strong>🧾 Resumen de servicios para SUNAT</strong>
-        <p>Los ítems conservan sus descripciones, cantidades y precios. Si el detalle no coincide con el importe aprobado de la cotización, el ajuste se distribuye proporcionalmente y se muestra en su propia columna para que la suma coincida con el total autorizado.</p>
+        <p>Cada servicio registrado para un mismo vehículo se separa en una línea independiente. Se usa el precio del catálogo y, si difiere del importe guardado originalmente, el ajuste se muestra en su propia columna para conservar el total aprobado.</p>
       </div>
       <div class="factura-items-sunat-scroll">
         <table>
@@ -11331,7 +11331,12 @@ function filtrarFacturacion(){
     const coincideFecha=(!desde || fecha>=desde)&&(!hasta || fecha<=hasta);
     const coincideTipo=!tipo || normalizarTipoAtencion(r.tipo||"")===normalizarTipoAtencion(tipo);
     const coincideMarca=!marcaFiltro.length || marcaFiltro.includes(String(r.marca||"").trim());
-    const coincideServicio=!servicioFiltro.length || servicioFiltro.includes(etiquetaServicioFiltroFacturacion(r));
+    const serviciosDelRegistro=obtenerNombresServiciosIndividualesFacturacion(r);
+    const coincideServicio=!servicioFiltro.length || serviciosDelRegistro.some(function(nombre){
+      return servicioFiltro.some(function(seleccionado){
+        return normalizarTexto(seleccionado)===normalizarTexto(nombre);
+      });
+    });
     const facturado=estaFacturadoFacturacion(r);
     const coincideEstado=estado==="todos" ? true : (estado==="facturado" ? facturado : !facturado);
     const texto=[r.placa,r.vin,r.marca,r.modelo].join(" ").toLowerCase();
@@ -11460,18 +11465,54 @@ function esRegistroPypFacturacion(r){
   return /(pintado|planchado|reparar|reparaci[oó]n de aros|pulir faro|moldura|parachoque|escarp[ií]n|fender|chasis|retrovisor|neblinero|m[aá]scara|vaso de rueda)/i.test(texto);
 }
 
+function obtenerNombresServiciosIndividualesFacturacion(registro){
+  if(!registro)return [];
+  if(esRegistroPypFacturacion(registro))return ["PYP"];
+
+  const texto=String(registro.servicio||"").trim();
+  if(!texto)return [];
+
+  // Regularizar registros puede guardar varios servicios en una sola fila,
+  // unidos por "+". El filtro debe ofrecer cada servicio por separado.
+  const partes=texto.split(/\\s*\\+\\s*/).map(function(nombre){
+    return String(nombre||"").trim();
+  }).filter(Boolean);
+
+  const unicos=[];
+  partes.forEach(function(nombre){
+    // Usar el nombre canónico del catálogo para que el filtro no duplique
+    // opciones por mayúsculas, tildes o pequeñas diferencias de escritura.
+    const canonico=serviciosAutoCamiones.find(function(s){
+      return normalizarTexto(s.nombre_servicio)===normalizarTexto(nombre);
+    });
+    const finalNombre=canonico ? String(canonico.nombre_servicio) : nombre;
+    if(!unicos.some(function(x){return normalizarTexto(x)===normalizarTexto(finalNombre);})){
+      unicos.push(finalNombre);
+    }
+  });
+  return unicos;
+}
+
 function etiquetaServicioFiltroFacturacion(r){
-  return esRegistroPypFacturacion(r) ? "PYP" : String(r && r.servicio || "").trim();
+  // Mantiene compatibilidad con los lugares que necesitan mostrar el texto
+  // completo de la fila; el filtro propiamente dicho usa la lista individual.
+  return esRegistroPypFacturacion(r)
+    ? "PYP"
+    : obtenerNombresServiciosIndividualesFacturacion(r).join(" + ");
 }
 
 function obtenerServiciosDisponiblesSegunFacturas(){
   const base=obtenerRegistrosFacturacionParaFaceta("servicio");
-  const nombres=new Set();
+  const nombres=new Map();
   base.forEach(function(r){
-    const nombre=etiquetaServicioFiltroFacturacion(r);
-    if(nombre) nombres.add(nombre);
+    obtenerNombresServiciosIndividualesFacturacion(r).forEach(function(nombre){
+      const clave=normalizarTexto(nombre);
+      if(clave && !nombres.has(clave))nombres.set(clave,nombre);
+    });
   });
-  return Array.from(nombres).sort(function(a,b){return a.localeCompare(b,"es",{sensitivity:"base"});});
+  return Array.from(nombres.values()).sort(function(a,b){
+    return a.localeCompare(b,"es",{sensitivity:"base"});
+  });
 }
 
 
@@ -11841,6 +11882,65 @@ async function obtenerDetallesPypPorRegistroFacturacion(seleccionados){
   }
   return resultado;
 }
+function obtenerLineasServiciosRegistroFacturacion(registro){
+  const texto=String(registro && registro.servicio || "").trim();
+  const nombres=texto.split(/\s*\+\s*/).map(function(x){return x.trim();}).filter(Boolean);
+  if(!nombres.length && registro && registro.servicio_id!=null){
+    const porId=serviciosAutoCamiones.find(function(s){return String(s.id)===String(registro.servicio_id);});
+    if(porId)nombres.push(String(porId.nombre_servicio||"").trim());
+  }
+  if(!nombres.length) throw new Error("El registro "+(registro.placa||registro.vin||registro.id)+" no tiene servicios identificables.");
+
+  const lineas=[];
+  for(let i=0;i<nombres.length;i++){
+    let nombreExcel=nombres[i];
+    let cantidad=1;
+    const cantidadMatch=nombreExcel.match(/^(.*?)\s+x\s*(\d+(?:[.,]\d+)?)\s*$/i);
+    if(cantidadMatch){
+      nombreExcel=cantidadMatch[1].trim();
+      cantidad=Number(String(cantidadMatch[2]).replace(",","."));
+    }
+    if(!Number.isFinite(cantidad)||cantidad<=0) cantidad=1;
+
+    const normalizado=normalizarTexto(nombreExcel);
+    let servicio=serviciosAutoCamiones.find(function(s){
+      return normalizarTexto(s.nombre_servicio)===normalizado;
+    });
+
+    // Compatibility for older single-service rows whose catalogue entry was
+    // renamed or deactivated after the original registration.
+    if(!servicio && nombres.length===1 && i===0 && registro.servicio_id!=null){
+      servicio=serviciosAutoCamiones.find(function(s){return String(s.id)===String(registro.servicio_id);});
+    }
+
+    if(!servicio){
+      if(nombres.length===1){
+        const importe=Number(registro.precio_sin_igv||0);
+        lineas.push({
+          nombre:nombreExcel,
+          cantidad:cantidad,
+          precio:importe/cantidad,
+          base:importe
+        });
+        continue;
+      }
+      throw new Error(
+        'No se encontró "'+nombreExcel+'" en el catálogo de servicios activos del vehículo '+
+        (registro.placa||registro.vin||registro.id)+
+        '. Activa o corrige ese servicio antes de emitir la factura.'
+      );
+    }
+
+    lineas.push({
+      nombre:String(servicio.nombre_servicio||nombreExcel),
+      cantidad:cantidad,
+      precio:Number(servicio.precio_sin_igv||0),
+      base:Number((Number(servicio.precio_sin_igv||0)*cantidad).toFixed(2))
+    });
+  }
+  return lineas;
+}
+
 async function renderizarResumenServiciosParaSunat(seleccionados){
   const cuerpo=document.getElementById("nuevaFacturaResumenServiciosBody");
   const totalElemento=document.getElementById("nuevaFacturaResumenServiciosTotal");
@@ -11850,6 +11950,7 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
   const detallesPyp=await obtenerDetallesPypPorRegistroFacturacion(seleccionados);
   const grupos=new Map();
   const totalesPorRegistro={};
+  let cantidadItemsFactura=0;
 
   function agregarItem(registro,descripcion,cantidad,precioUnitario,importeBase,importeNeto,igvAsignado,esPyp){
     const nombre=String(descripcion||"Servicio sin descripción").trim()||"Servicio sin descripción";
@@ -11963,6 +12064,7 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
           registro,linea.descripcion,linea.cantidad,linea.precio,
           linea.base,neto,igvLinea,true
         );
+        cantidadItemsFactura+=Number(linea.cantidad||1);
         netoRestante-=neto;
       });
 
@@ -11972,12 +12074,58 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
         throw new Error("No se pudo distribuir exactamente el importe aprobado de la cotización "+(relacion.correlativo||"PYP")+".");
       }
     }else{
-      const nombre=typeof servicioMostrarFacturacion==="function"
-        ? servicioMostrarFacturacion(registro)
-        : (registro.servicio||"Servicio sin nombre");
-      const importe=Number(registro.precio_sin_igv||0);
-      const igv=Number(registro.igv!=null?registro.igv:Number((importe*IGV_AUTOCAMIONES).toFixed(2)));
-      agregarItem(registro,nombre,1,importe,importe,importe,igv,false);
+      // Un vehículo puede tener varios servicios unidos en el campo `servicio`.
+      // Para SUNAT cada uno se convierte en una línea independiente.
+      const lineasRegistro=obtenerLineasServiciosRegistroFacturacion(registro);
+      const subtotalCatalogo=Number(lineasRegistro.reduce(function(total,linea){
+        return total+Number(linea.base||0);
+      },0).toFixed(2));
+      const importeAprobado=Number(registro.precio_sin_igv||0);
+      if(!(importeAprobado>=0)) throw new Error("El registro "+(registro.placa||registro.vin||registro.id)+" no tiene un importe válido.");
+
+      // Si el precio del catálogo cambió después del registro, distribuir el
+      // diferencial proporcionalmente, manteniendo el total ya guardado.
+      let netosAsignados=[];
+      if(subtotalCatalogo>0){
+        let netoAcumulado=0;
+        lineasRegistro.forEach(function(linea,i){
+          let neto;
+          if(i===lineasRegistro.length-1){
+            neto=Number((importeAprobado-netoAcumulado).toFixed(2));
+          }else{
+            neto=Number((linea.base*importeAprobado/subtotalCatalogo).toFixed(2));
+            netoAcumulado+=neto;
+          }
+          netosAsignados.push(Math.max(0,neto));
+        });
+      }else if(lineasRegistro.length===1){
+        netosAsignados=[importeAprobado];
+      }else{
+        throw new Error("Los servicios del vehículo "+(registro.placa||registro.vin||registro.id)+" no tienen precios válidos en el catálogo.");
+      }
+
+      const igvAprobado=Number(registro.igv!=null?registro.igv:Number((importeAprobado*IGV_AUTOCAMIONES).toFixed(2)));
+      let igvRestante=igvAprobado;
+      lineasRegistro.forEach(function(linea,i){
+        const neto=netosAsignados[i];
+        let igvLinea;
+        if(i===lineasRegistro.length-1){
+          igvLinea=Number(igvRestante.toFixed(2));
+        }else{
+          igvLinea=Number((importeAprobado>0?igvAprobado*neto/importeAprobado:0).toFixed(2));
+          igvRestante-=igvLinea;
+        }
+        agregarItem(
+          registro,linea.nombre,linea.cantidad,linea.precio,
+          linea.base,neto,igvLinea,false
+        );
+        cantidadItemsFactura+=Number(linea.cantidad||1);
+      });
+
+      const totalAsignado=Number(netosAsignados.reduce(function(t,n){return t+n;},0).toFixed(2));
+      if(Math.abs(totalAsignado-importeAprobado)>0.01){
+        throw new Error("No se pudo distribuir correctamente el importe aprobado del vehículo "+(registro.placa||registro.vin||registro.id)+".");
+      }
     }
   }
 
@@ -12029,7 +12177,7 @@ async function renderizarResumenServiciosParaSunat(seleccionados){
   totalElemento.textContent="S/ "+subtotalSinIgv.toFixed(2);
   totalConIgvElemento.textContent="S/ "+subtotalConIgv.toFixed(2);
 
-  return {sinIgv:subtotalSinIgv,igv:igvTotal,total:subtotalConIgv,porRegistro:totalesPorRegistro};
+  return {sinIgv:subtotalSinIgv,igv:igvTotal,total:subtotalConIgv,porRegistro:totalesPorRegistro,cantidadItems:cantidadItemsFactura};
 }
 
 async function abrirModalNuevaFactura(){
@@ -12061,6 +12209,7 @@ async function abrirModalNuevaFactura(){
     mostrarAlerta("No se pudo preparar el detalle para facturación: "+(error.message||"Error desconocido")+". No se generó la factura.","error");
     return;
   }
+  document.getElementById("nuevaFacturaCantidad").textContent=String(resumen.cantidadItems||seleccionados.length);
   const detraccion=calcularDetraccionFactura(resumen.total);
   document.getElementById("nuevaFacturaSinIgv").textContent="S/ "+resumen.sinIgv.toFixed(2);
   document.getElementById("nuevaFacturaIgv").textContent="S/ "+resumen.igv.toFixed(2);
