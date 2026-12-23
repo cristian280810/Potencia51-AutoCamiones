@@ -2724,6 +2724,71 @@ html, body {
 .importacion-excel-tabla tr.importacion-fila-importada td{background:#f0fdf4 !important;}
 .importacion-excel-tabla tr.importacion-fila-guardado-error td{background:#fff7ed !important;}
 </style>
+
+<style id="estilos-multiples-servicios-regularizar-pasado">
+.pasado-servicios-editor{grid-column:1/-1;min-width:0;}
+.pasado-servicios-agregar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:9px;
+  align-items:stretch;
+}
+.pasado-servicios-agregar select{min-width:0;width:100%;}
+.pasado-servicios-agregar .btn{white-space:nowrap;min-height:40px;}
+.pasado-servicios-seleccionados{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+  margin-top:9px;
+  padding:8px 10px;
+  border:1px solid #dbe3ee;
+  border-radius:9px;
+  background:#f8fafc;
+}
+.pasado-servicio-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:7px 9px;
+  border:1px solid #bfdbfe;
+  border-radius:8px;
+  background:#eff6ff;
+  color:#1e3a8a;
+  font-size:12px;
+}
+.pasado-servicio-chip-text{min-width:0;overflow-wrap:anywhere;}
+.pasado-servicio-chip-price{font-weight:700;white-space:nowrap;}
+.pasado-servicio-chip-remove{
+  flex:0 0 auto;
+  width:22px;height:22px;
+  border:0;border-radius:50%;
+  background:#fee2e2;color:#b91c1c;
+  font-size:17px;line-height:1;
+  cursor:pointer;
+}
+.pasado-servicios-vacio{color:#64748b;font-size:12px;}
+.pasado-servicios-total{
+  margin-top:9px;
+  padding:10px 12px;
+  border:1px solid #dbe3ee;
+  border-radius:8px;
+  background:#f8fafc;
+  color:#1e293b;
+  font-size:13px;
+  font-weight:700;
+  text-align:right;
+}
+.pasado-servicios-ayuda{display:block;margin-top:6px;color:#64748b;font-size:11px;line-height:1.45;}
+@media(max-width:600px){
+  .pasado-servicios-agregar{grid-template-columns:1fr;}
+  .pasado-servicios-agregar .btn{width:100%;}
+  .pasado-servicios-total{text-align:left;}
+}
+</style>
+
 </head>
 
 <body>
@@ -4017,7 +4082,7 @@ onclick="buscarRegistroPasado()">
 
 <div class="form-group">
 <label>Marca *</label>
-<select id="pasadoMarca">
+<select id="pasadoMarca" onchange="ajustarServiciosPasadoPorMarca()">
 <option value="">Seleccione la marca</option>
 <option value="Camc">Camc</option>
 <option value="Dongfeng">Dongfeng</option>
@@ -4033,11 +4098,19 @@ onclick="buscarRegistroPasado()">
 </select>
 </div>
 
-<div class="form-group">
-<label>Servicio *</label>
-<select id="pasadoServicio">
-  <option value="">⏳ Cargando servicios...</option>
-</select>
+<div class="form-group full pasado-servicios-editor">
+  <label for="pasadoServicio">Servicios realizados *</label>
+  <div class="pasado-servicios-agregar">
+    <select id="pasadoServicio" aria-label="Seleccionar servicio para agregar">
+      <option value="">⏳ Cargando servicios...</option>
+    </select>
+    <button type="button" class="btn btn-primary" id="btnAgregarServicioPasado" onclick="agregarServicioPasado()">＋ Agregar servicio</button>
+  </div>
+  <div id="pasadoServiciosSeleccionados" class="pasado-servicios-seleccionados">
+    <span class="pasado-servicios-vacio">Seleccione un servicio y pulse «Agregar servicio».</span>
+  </div>
+  <div id="pasadoServiciosTotal" class="pasado-servicios-total">Total servicios (sin IGV): S/ 0.00</div>
+  <small class="pasado-servicios-ayuda">Puede agregar más de un servicio al mismo vehículo. Los servicios se guardarán juntos en el registro.</small>
 </div>
 
 <div class="form-group">
@@ -4832,7 +4905,7 @@ async function cargarServiciosAutoCamiones(){
 
     // Selección inicial según la marca: camiones UD Trucks/Dongfeng usan S/ 45.00.
     actualizarServicioPredeterminadoPorMarca(false);
-    seleccionarServicioPorNombre("pasadoServicio", "Lavado básico");
+    const pasadoSelect=document.getElementById("pasadoServicio"); if(pasadoSelect) pasadoSelect.value="";
     if(categoriaRegistroActual === "lavado") renderizarServiciosSeleccionadosRegistro();
     else if(categoriaRegistroActual === "pintura") renderizarDropdownServiciosPintura();
 
@@ -8260,6 +8333,158 @@ function actualizarModoEdicionPasado(){
   }
 }
 
+/* =====================================================
+   MULTIPLES SERVICIOS EN REGULARIZAR REGISTROS
+===================================================== */
+let serviciosSeleccionadosPasado=[];
+
+function esMarcaCamionPasado(marca){
+  const m=String(marca||"").trim().toLowerCase();
+  return m==="ud trucks" || m==="dongfeng";
+}
+
+function resolverServicioCatalogoPasado(servicio,marca){
+  if(!servicio)return null;
+  const nombre=String(servicio.nombre_servicio||servicio.nombre||"").trim().toLowerCase();
+  const camion=esMarcaCamionPasado(marca);
+  let nombreObjetivo=nombre;
+  if(camion && nombre==="lavado básico") nombreObjetivo="lavado básico camiones";
+  if(!camion && nombre==="lavado básico camiones") nombreObjetivo="lavado básico";
+
+  const resuelto=serviciosAutoCamiones.find(function(s){
+    return String(s.nombre_servicio||"").trim().toLowerCase()===nombreObjetivo;
+  }) || (nombreObjetivo===nombre?servicio:null);
+
+  if(!resuelto)return null;
+  return Object.assign({},resuelto,{
+    id:resuelto.id,
+    nombre_servicio:resuelto.nombre_servicio,
+    precio_sin_igv:Number(resuelto.precio_sin_igv||0)
+  });
+}
+
+function buscarServicioCatalogoPasado(id,nombre,marca){
+  let servicio=null;
+  if(id!==null && id!==undefined && id!==""){
+    servicio=serviciosAutoCamiones.find(function(s){return String(s.id)===String(id);})||null;
+  }
+  if(!servicio && nombre){
+    const buscado=String(nombre).trim().toLowerCase();
+    servicio=serviciosAutoCamiones.find(function(s){
+      return String(s.nombre_servicio||"").trim().toLowerCase()===buscado;
+    })||null;
+    if(!servicio){
+      // Permite restaurar servicios combinados que se guardaron con una cantidad
+      // al final del nombre, por ejemplo "Lavado básico x 1".
+      const nombreLimpio=buscado.replace(/\s+x\s+\d+(?:[.,]\d+)?$/i,"").trim();
+      servicio=serviciosAutoCamiones.find(function(s){
+        return String(s.nombre_servicio||"").trim().toLowerCase()===nombreLimpio;
+      })||null;
+    }
+  }
+  return resolverServicioCatalogoPasado(servicio,marca);
+}
+
+function renderizarServiciosSeleccionadosPasado(){
+  const cont=document.getElementById("pasadoServiciosSeleccionados");
+  const totalEl=document.getElementById("pasadoServiciosTotal");
+  if(!cont || !totalEl)return;
+
+  if(!serviciosSeleccionadosPasado.length){
+    cont.innerHTML='<span class="pasado-servicios-vacio">No hay servicios agregados. Seleccione uno y pulse «Agregar servicio».</span>';
+    totalEl.textContent="Total servicios (sin IGV): S/ 0.00";
+    return;
+  }
+
+  cont.innerHTML=serviciosSeleccionadosPasado.map(function(s,i){
+    return '<span class="pasado-servicio-chip">'+
+      '<span class="pasado-servicio-chip-text">'+esc(s.nombre_servicio)+'</span>'+
+      '<span class="pasado-servicio-chip-price">S/ '+Number(s.precio_sin_igv||0).toFixed(2)+'</span>'+
+      '<button type="button" class="pasado-servicio-chip-remove" title="Quitar servicio" aria-label="Quitar '+esc(s.nombre_servicio)+'" onclick="quitarServicioPasado('+i+')">×</button>'+
+      '</span>';
+  }).join("");
+
+  const total=serviciosSeleccionadosPasado.reduce(function(suma,s){
+    return suma+Number(s.precio_sin_igv||0);
+  },0);
+  totalEl.textContent="Total servicios (sin IGV): S/ "+total.toFixed(2);
+}
+
+function agregarServicioPasado(){
+  const select=document.getElementById("pasadoServicio");
+  const marca=document.getElementById("pasadoMarca")?.value||"";
+  if(!select || !select.value){
+    mostrarAlerta("Seleccione el servicio que desea agregar.","error");
+    return;
+  }
+  const servicioBase=serviciosAutoCamiones.find(function(s){return String(s.id)===String(select.value);});
+  const servicio=resolverServicioCatalogoPasado(servicioBase,marca);
+  if(!servicio){
+    mostrarAlerta("No se pudo identificar el servicio en el catálogo.","error");
+    return;
+  }
+  if(serviciosSeleccionadosPasado.some(function(s){return String(s.id)===String(servicio.id);})){
+    mostrarAlerta("Ese servicio ya está agregado. Puede agregar otro servicio diferente.","warning");
+    select.value="";
+    return;
+  }
+  serviciosSeleccionadosPasado.push(servicio);
+  select.value="";
+  renderizarServiciosSeleccionadosPasado();
+}
+
+function quitarServicioPasado(indice){
+  serviciosSeleccionadosPasado.splice(indice,1);
+  renderizarServiciosSeleccionadosPasado();
+}
+
+function ajustarServiciosPasadoPorMarca(){
+  const marca=document.getElementById("pasadoMarca")?.value||"";
+  serviciosSeleccionadosPasado=serviciosSeleccionadosPasado.map(function(s){
+    return resolverServicioCatalogoPasado(s,marca)||s;
+  });
+  const unicos=new Map();
+  serviciosSeleccionadosPasado.forEach(function(s){unicos.set(String(s.id),s);});
+  serviciosSeleccionadosPasado=Array.from(unicos.values());
+  renderizarServiciosSeleccionadosPasado();
+}
+
+function cargarServiciosSeleccionadosPasado(registro){
+  serviciosSeleccionadosPasado=[];
+  const marca=registro?.marca||"";
+  const partes=String(registro?.servicio||"")
+    .split(/\s*\+\s*/)
+    .map(function(x){return x.trim();})
+    .filter(Boolean);
+
+  // El servicio_id identifica de forma exacta la primera partida de registros
+  // históricos; los nombres permiten recuperar las partidas agregadas después.
+  if(registro && registro.servicio_id!==null && registro.servicio_id!==undefined){
+    const primero=buscarServicioCatalogoPasado(registro.servicio_id,partes[0]||registro.servicio,marca);
+    if(primero)serviciosSeleccionadosPasado.push(primero);
+  }
+
+  partes.forEach(function(nombre){
+    const encontrado=buscarServicioCatalogoPasado(null,nombre,marca);
+    if(encontrado && !serviciosSeleccionadosPasado.some(function(s){return String(s.id)===String(encontrado.id);})){
+      serviciosSeleccionadosPasado.push(encontrado);
+    }
+  });
+
+  // Si el servicio histórico no existe ya en el catálogo, mantener visible una
+  // alerta y no reemplazarlo silenciosamente por Lavado básico.
+  renderizarServiciosSeleccionadosPasado();
+  const select=document.getElementById("pasadoServicio");
+  if(select)select.value="";
+}
+
+function limpiarServiciosSeleccionadosPasado(){
+  serviciosSeleccionadosPasado=[];
+  renderizarServiciosSeleccionadosPasado();
+  const select=document.getElementById("pasadoServicio");
+  if(select)select.value="";
+}
+
 function seleccionarRegistroPasado(id){
   const registro=(registrosPasadosEncontrados||[]).find(function(r){return String(r.id)===String(id);});
   if(!registro){mostrarAlerta("No se encontró el registro seleccionado.","error");return;}
@@ -8270,7 +8495,7 @@ function seleccionarRegistroPasado(id){
   document.getElementById("pasadoPlaca").value=String(registro.placa||"").toUpperCase();
   document.getElementById("pasadoVIN").value=String(registro.vin||"").toUpperCase();
   document.getElementById("pasadoMarca").value=registro.marca||"";
-  seleccionarServicioPorIdONombre("pasadoServicio",registro.servicio_id,registro.servicio||"Lavado básico");
+  cargarServiciosSeleccionadosPasado(registro);
   document.getElementById("pasadoFecha").value=obtenerFechaHistorial(registro.hora_inicio_lavado)||"";
   document.getElementById("pasadoFotoIngreso").value="";
   document.getElementById("pasadoFotoVIN").value="";
@@ -8346,14 +8571,14 @@ async function guardarRegistroPasado(){
     const placa=normalizarValorInterno(document.getElementById("pasadoPlaca").value);
     const vin=normalizarValorInterno(document.getElementById("pasadoVIN").value);
     const marca=document.getElementById("pasadoMarca").value;
-    const servicioSeleccionado=obtenerServicioSeleccionado("pasadoServicio");
+    const serviciosSeleccionados=serviciosSeleccionadosPasado.slice();
     const fecha=document.getElementById("pasadoFecha").value;
     const observaciones=document.getElementById("pasadoObservaciones").value.trim();
     const archivoIngreso=document.getElementById("pasadoFotoIngreso").files[0];
     const archivoVIN=document.getElementById("pasadoFotoVIN").files[0];
     if(tipo==="Taller"&&!placa)throw new Error("Debe ingresar la placa.");
     if(tipo==="Nuevo"&&!vin)throw new Error("Debe ingresar el VIN.");
-    if(!marca||!servicioSeleccionado)throw new Error("Seleccione marca y servicio.");
+    if(!marca||!serviciosSeleccionados.length)throw new Error("Agregue al menos un servicio antes de guardar.");
     if(!fecha)throw new Error("Debe indicar la fecha de ingreso / lavado.");
     boton.disabled=true; loading.style.display="block";
     const id=registroPasadoSeleccionadoId || ((window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36));
@@ -8395,7 +8620,13 @@ async function guardarRegistroPasado(){
       observacionesFinalesRegistro = lineasObservaciones.join("\n");
     }
 
-    const body={tipo,placa:tipo==="Taller"?placa:"",vin:tipo==="Nuevo"?vin:"",marca,modelo:"",servicio:servicioSeleccionado.nombre,servicio_id:servicioSeleccionado.id,precio_sin_igv:servicioSeleccionado.precioSinIgv,igv:servicioSeleccionado.igv,precio_con_igv:servicioSeleccionado.precioConIgv,estado:actual.estado||"Finalizado",hora_inicio_lavado:horaInicioISO,hora_salida:horaSalidaISO,observaciones:observacionesFinalesRegistro,observaciones_finales:actual.observaciones_finales||"",foto_ingreso:fotos.fotoIngreso,foto_final:actual.foto_final||"",foto_vin:fotos.fotoVIN,facturado:actual.facturado||false,fecha_facturacion:actual.fecha_facturacion||null};
+    const servicioTexto=serviciosSeleccionados.map(function(s){return s.nombre_servicio;}).join(" + ");
+    const precioTotalSinIgv=Number(serviciosSeleccionados.reduce(function(total,s){
+      return total+Number(s.precio_sin_igv||0);
+    },0).toFixed(2));
+    const igvTotal=Number((precioTotalSinIgv*IGV_AUTOCAMIONES).toFixed(2));
+    const precioTotalConIgv=Number((precioTotalSinIgv+igvTotal).toFixed(2));
+    const body={tipo,placa:tipo==="Taller"?placa:"",vin:tipo==="Nuevo"?vin:"",marca,modelo:"",servicio:servicioTexto,servicio_id:serviciosSeleccionados[0].id,precio_sin_igv:precioTotalSinIgv,igv:igvTotal,precio_con_igv:precioTotalConIgv,estado:actual.estado||"Finalizado",hora_inicio_lavado:horaInicioISO,hora_salida:horaSalidaISO,observaciones:observacionesFinalesRegistro,observaciones_finales:actual.observaciones_finales||"",foto_ingreso:fotos.fotoIngreso,foto_final:actual.foto_final||"",foto_vin:fotos.fotoVIN,facturado:actual.facturado||false,fecha_facturacion:actual.fecha_facturacion||null};
     let respuesta;
     if(registroPasadoSeleccionadoId){
       respuesta=await fetch(SUPABASE_URL+"/rest/v1/vehiculos_autocamiones?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});
@@ -8411,7 +8642,7 @@ async function guardarRegistroPasado(){
 
 function limpiarCamposFormularioPasadoSinResultados(){
   ["pasadoPlaca","pasadoVIN","pasadoMarca","pasadoFecha","pasadoObservaciones","pasadoFotoIngreso","pasadoFotoVIN"].forEach(function(id){const el=document.getElementById(id);if(!el)return;el.value="";});
-  seleccionarServicioPorNombre("pasadoServicio","Lavado básico");
+  limpiarServiciosSeleccionadosPasado();
   const opcion=document.querySelector('input[name="tipoPasado"][value="Taller"]');if(opcion)opcion.checked=true;
   cambiarTipoPasado("Taller");
   const fecha=document.getElementById("pasadoFecha");if(fecha)fecha.value=obtenerFechaHistorial(new Date().toISOString());
@@ -8425,7 +8656,7 @@ function limpiarRegistroPasado(){
   const buscar=document.getElementById("buscarPasado"),resultado=document.getElementById("resultadoBusquedaPasado");
   if(buscar)buscar.value="";if(resultado)resultado.innerHTML="";
   ["pasadoPlaca","pasadoVIN","pasadoMarca","pasadoFecha","pasadoObservaciones","pasadoFotoIngreso","pasadoFotoVIN"].forEach(function(id){const el=document.getElementById(id);if(el)el.value="";});
-  seleccionarServicioPorNombre("pasadoServicio","Lavado básico");
+  limpiarServiciosSeleccionadosPasado();
   const radio=document.querySelector('input[name="tipoPasado"][value="Taller"]');if(radio)radio.checked=true;
   cambiarTipoPasado("Taller"); actualizarModoEdicionPasado();
   const hoy=obtenerFechaHistorial(new Date().toISOString());if(document.getElementById("pasadoFecha"))document.getElementById("pasadoFecha").value=hoy;
