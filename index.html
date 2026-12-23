@@ -2334,6 +2334,396 @@ html, body {
 }
 </style>
 
+<style id="estilos-importar-regularizaciones-excel">
+.regularizacion-importar-box{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:14px 15px;border:1px dashed #93c5fd;border-radius:10px;background:#eff6ff;flex-wrap:wrap;}
+.regularizacion-importar-info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px;}
+.regularizacion-importar-info strong{color:#1e3a8a;font-size:14px;}
+.regularizacion-importar-info span{color:#475569;font-size:12px;line-height:1.45;}
+.previsualizacion-importacion-regularizaciones{margin:14px 0 18px;padding:14px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;}
+.importacion-excel-cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.importacion-excel-cabecera h3{margin:0;color:#172033;font-size:17px;}
+.importacion-excel-resumen{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 13px;}
+.importacion-excel-stat{padding:7px 10px;border:1px solid #dbe3ee;border-radius:8px;background:#f8fafc;font-size:12px;color:#334155;}
+.importacion-excel-stat strong{display:block;font-size:16px;color:#111827;margin-top:2px;}
+.importacion-excel-nota{margin:8px 0 12px;padding:10px 12px;border-radius:8px;background:#fffbeb;color:#92400e;font-size:12px;line-height:1.5;}
+.importacion-excel-scroll{overflow:auto;max-height:560px;border:1px solid #dbe3ee;border-radius:8px;-webkit-overflow-scrolling:touch;}
+.importacion-excel-tabla{border-collapse:separate;border-spacing:0;width:100%;min-width:1190px;font-size:12px;}
+.importacion-excel-tabla th{position:sticky;top:0;z-index:2;background:#203a59;color:#fff;text-align:left;padding:9px 8px;white-space:nowrap;}
+.importacion-excel-tabla td{padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;background:#fff;}
+.importacion-excel-tabla tr.importacion-fila-error td{background:#fff7ed;}
+.importacion-excel-tabla tr.importacion-fila-duplicada td{background:#fff1f2;}
+.importacion-excel-tabla input[type="text"],.importacion-excel-tabla input[type="date"],.importacion-excel-tabla select:not([multiple]){width:100%;min-width:95px;box-sizing:border-box;padding:7px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;}
+.importacion-excel-tabla select[multiple]{width:220px;min-width:220px;max-width:260px;min-height:105px;padding:5px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;}
+.importacion-alerta-duplicado{color:#991b1b;font-size:11px;line-height:1.4;min-width:190px;}
+.importacion-alerta-error{color:#b45309;font-size:11px;line-height:1.4;min-width:160px;}
+.importacion-permitir-duplicado{display:block;margin-top:6px;color:#7f1d1d;font-size:11px;}
+.importacion-fila-check{display:block;text-align:center;}
+.importacion-excel-acciones{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:13px;}
+.importacion-excel-progreso{margin-top:10px;font-size:12px;color:#334155;}
+.importacion-match-hint{margin-top:4px;color:#64748b;font-size:10px;max-width:240px;}
+@media(max-width:700px){.regularizacion-importar-box{align-items:stretch;}.regularizacion-importar-box .btn{width:100%;}.previsualizacion-importacion-regularizaciones{padding:10px;}.importacion-excel-tabla{min-width:1150px;}}
+</style>
+<style id="selector-servicios-importacion-checkboxes">
+.importacion-servicios-picker{position:relative;min-width:255px;}
+.importacion-servicios-picker summary{
+  cursor:pointer;padding:8px 9px;border:1px solid #cbd5e1;border-radius:7px;
+  background:#f8fafc;color:#1e293b;font-size:12px;list-style:none;
+}
+.importacion-servicios-picker summary::-webkit-details-marker{display:none;}
+.importacion-servicios-picker summary:after{content:"▾";float:right;color:#64748b;}
+.importacion-servicios-opciones{
+  margin-top:5px;padding:7px;border:1px solid #cbd5e1;border-radius:7px;
+  background:#fff;max-height:210px;overflow:auto;min-width:255px;
+  box-shadow:0 6px 16px rgba(15,23,42,.10);
+}
+.importacion-servicios-opciones label{
+  display:flex;align-items:flex-start;gap:6px;padding:5px 3px;border-bottom:1px solid #f1f5f9;
+  color:#334155;font-size:11px;line-height:1.35;
+}
+.importacion-servicios-opciones label:last-child{border-bottom:0;}
+.importacion-servicios-opciones input{margin-top:1px;flex:0 0 auto;}
+</style>
+<style id="correccion-layout-preview-importacion-excel">
+/* La tabla conserva el ancho real de sus columnas y se desplaza horizontalmente
+   dentro del contenedor cuando la pantalla es más estrecha. */
+#previsualizacionImportacionRegularizaciones .importacion-excel-scroll{
+  width:100%;
+  max-width:100%;
+  overflow:auto;
+  position:relative;
+  isolation:isolate;
+}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla{
+  width:1540px !important;
+  min-width:1540px !important;
+  table-layout:fixed !important;
+  border-collapse:separate;
+  border-spacing:0;
+}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th,
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td{
+  box-sizing:border-box;
+  overflow:visible;
+}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(1),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(1){width:90px;min-width:90px;}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(2),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(2){width:135px;min-width:135px;}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(3),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(3){width:105px;min-width:105px;}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(4),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(4){width:135px;min-width:135px;}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(5),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(5){width:135px;min-width:135px;}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(6),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(6){width:210px;min-width:210px;}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(7),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(7){width:370px;min-width:370px;}
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla th:nth-child(8),
+#previsualizacionImportacionRegularizaciones .importacion-excel-tabla td:nth-child(8){width:360px;min-width:360px;}
+
+#previsualizacionImportacionRegularizaciones .importacion-servicios-picker{
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+#previsualizacionImportacionRegularizaciones .importacion-servicios-picker summary{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  line-height:1.35 !important;
+  padding-right:25px !important;
+}
+#previsualizacionImportacionRegularizaciones .importacion-servicios-picker summary:after{
+  position:absolute;
+  right:9px;
+  top:10px;
+}
+#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones{
+  width:350px !important;
+  min-width:0 !important;
+  max-width:min(350px,78vw) !important;
+  max-height:250px !important;
+  box-sizing:border-box !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  position:absolute !important;
+  top:calc(100% + 4px);
+  left:0;
+  z-index:30 !important;
+  margin:0 !important;
+  background:#fff !important;
+}
+#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones label{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:flex-start !important;
+  justify-content:flex-start !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  gap:9px !important;
+  padding:8px 7px !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  line-height:1.4 !important;
+}
+#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones label span{
+  display:block !important;
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  word-break:normal !important;
+  text-align:left !important;
+}
+#previsualizacionImportacionRegularizaciones .importacion-servicios-opciones input[type="checkbox"]{
+  display:inline-block !important;
+  flex:0 0 15px !important;
+  width:15px !important;
+  min-width:15px !important;
+  max-width:15px !important;
+  height:15px !important;
+  margin:2px 0 0 !important;
+}
+#previsualizacionImportacionRegularizaciones .importacion-match-hint{
+  max-width:100% !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+#previsualizacionImportacionRegularizaciones .importacion-alerta-error,
+#previsualizacionImportacionRegularizaciones .importacion-alerta-duplicado{
+  min-width:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+@media(max-width:700px){
+  #previsualizacionImportacionRegularizaciones .importacion-excel-tabla{
+    width:1540px !important;
+    min-width:1540px !important;
+  }
+  #previsualizacionImportacionRegularizaciones .importacion-servicios-opciones{
+    width:320px !important;
+    max-width:78vw !important;
+  }
+}
+</style>
+<style id="controles-seleccion-duplicados-importacion">
+.importacion-excel-controles{
+  display:flex;flex-direction:column;gap:9px;margin:12px 0;
+  padding:10px 11px;border:1px solid #dbe3ee;border-radius:9px;background:#f8fafc;
+}
+.importacion-excel-acciones-grupo{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+.importacion-excel-controles .btn{
+  padding:7px 10px;font-size:11px;line-height:1.3;
+}
+.importacion-excel-controles .btn.vista-activa{
+  outline:2px solid #93c5fd;
+  outline-offset:1px;
+}
+.importacion-excel-controles .importacion-control-titulo{
+  color:#475569;font-size:11px;font-weight:700;margin-right:3px;
+}
+.importacion-excel-controles .importacion-control-ayuda{
+  color:#64748b;font-size:11px;line-height:1.4;
+}
+.importacion-sin-filas{
+  padding:18px;text-align:center;color:#64748b;font-size:12px;background:#f8fafc;
+}
+</style>
+<style id="estilos-modal-confirmacion-seleccion-importacion">
+.modal-confirmacion-importacion{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20000;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(15,23,42,.62);
+  backdrop-filter:blur(3px);
+}
+.modal-confirmacion-importacion.visible{display:flex;}
+.modal-confirmacion-importacion-card{
+  position:relative;
+  width:100%;
+  max-width:510px;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 24px 70px rgba(15,23,42,.32);
+  animation:entradaModalSeleccionImportacion .18s ease-out;
+}
+.modal-confirmacion-importacion-cabecera{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:23px 24px 17px;
+  background:linear-gradient(180deg,#f8fafc 0%,#fff 100%);
+}
+.modal-confirmacion-importacion-icono{
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#fff7ed;
+  color:#c2410c;
+  box-shadow:inset 0 0 0 1px #fed7aa;
+  font-size:25px;
+  font-weight:800;
+}
+.modal-confirmacion-importacion-cabecera h2{
+  margin:0;
+  color:#172033;
+  font-size:19px;
+  line-height:1.3;
+}
+.modal-confirmacion-importacion-cabecera p{
+  margin:5px 0 0;
+  color:#64748b;
+  font-size:12px;
+}
+.modal-confirmacion-importacion-cerrar{
+  position:absolute;
+  top:12px;
+  right:14px;
+  border:0;
+  background:transparent;
+  color:#64748b;
+  font-size:25px;
+  cursor:pointer;
+  line-height:1;
+}
+.modal-confirmacion-importacion-texto{
+  margin:0;
+  padding:0 24px 15px;
+  color:#334155;
+  font-size:14px;
+  line-height:1.55;
+}
+.modal-confirmacion-importacion-resumen{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:0 24px 15px;
+}
+.modal-confirmacion-importacion-stat{
+  padding:13px 14px;
+  border:1px solid #dbeafe;
+  border-radius:11px;
+  background:#eff6ff;
+}
+.modal-confirmacion-importacion-stat span{
+  display:block;
+  color:#475569;
+  font-size:12px;
+}
+.modal-confirmacion-importacion-stat strong{
+  display:block;
+  margin-top:4px;
+  color:#1e3a8a;
+  font-size:25px;
+  line-height:1.1;
+}
+.modal-confirmacion-importacion-stat-alerta{
+  border-color:#fed7aa;
+  background:#fff7ed;
+}
+.modal-confirmacion-importacion-stat-alerta strong{color:#c2410c;}
+.modal-confirmacion-importacion-advertencia{
+  margin:0 24px;
+  padding:12px 13px;
+  border:1px solid #fed7aa;
+  border-radius:10px;
+  background:#fffbeb;
+  color:#92400e;
+  font-size:12px;
+  line-height:1.55;
+}
+.modal-confirmacion-importacion-acciones{
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  flex-wrap:wrap;
+  padding:20px 24px 23px;
+}
+.modal-confirmacion-importacion-acciones .btn{
+  min-height:40px;
+  padding:9px 14px;
+  border-radius:9px;
+}
+@keyframes entradaModalSeleccionImportacion{
+  from{opacity:0;transform:translateY(8px) scale(.98);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+@media(max-width:540px){
+  .modal-confirmacion-importacion{padding:12px;}
+  .modal-confirmacion-importacion-card{max-width:100%;border-radius:15px;}
+  .modal-confirmacion-importacion-cabecera{padding:20px 18px 15px;gap:11px;}
+  .modal-confirmacion-importacion-cabecera h2{font-size:17px;padding-right:17px;}
+  .modal-confirmacion-importacion-texto{padding:0 18px 14px;}
+  .modal-confirmacion-importacion-resumen{margin:0 18px 13px;}
+  .modal-confirmacion-importacion-advertencia{margin:0 18px;}
+  .modal-confirmacion-importacion-acciones{flex-direction:column-reverse;padding:17px 18px 19px;}
+  .modal-confirmacion-importacion-acciones .btn{width:100%;}
+}
+</style>
+<style id="estilos-confirmacion-final-importacion">
+.modal-confirmacion-importacion-icono-guardar{
+  background:#dcfce7;
+  color:#15803d;
+  box-shadow:inset 0 0 0 1px #bbf7d0;
+}
+.modal-confirmacion-importacion-icono-guardar span{
+  font-size:25px;
+  line-height:1;
+}
+.modal-confirmacion-importacion-advertencia-final{
+  border-color:#bfdbfe;
+  background:#eff6ff;
+  color:#1e40af;
+}
+#btnConfirmarEjecucionImportacion{
+  background:#16a34a;
+  border-color:#16a34a;
+}
+#btnConfirmarEjecucionImportacion:hover{
+  background:#15803d;
+}
+</style>
+<style id="estilos-resultado-importacion-final">
+.importacion-resultado-final{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:10px 0 12px;
+  padding:12px 14px;
+  border:1px solid #86efac;
+  border-radius:9px;
+  background:#f0fdf4;
+  color:#166534;
+}
+.importacion-resultado-final strong{font-size:14px;}
+.importacion-resultado-final span{font-size:13px;font-weight:700;}
+.importacion-resultado-final small{font-size:11px;line-height:1.45;color:#166534;}
+.importacion-excel-tabla tr.importacion-fila-importada td{background:#f0fdf4 !important;}
+.importacion-excel-tabla tr.importacion-fila-guardado-error td{background:#fff7ed !important;}
+</style>
 </head>
 
 <body>
@@ -3483,6 +3873,19 @@ onclick="buscarRegistroPasado()">
 </button>
 
 </div>
+
+<div class="regularizacion-importar-box">
+  <div class="regularizacion-importar-info">
+    <strong>📥 Importar regularizaciones desde Excel</strong>
+    <span>Sube un Excel con fecha de lavado, tipo, marca, placa o VIN y los servicios realizados. Podrás revisar y corregir todo antes de guardar.</span>
+  </div>
+  <input id="archivoImportarRegularizaciones" type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="analizarExcelRegularizaciones(event)">
+  <button type="button" class="btn btn-success" onclick="document.getElementById('archivoImportarRegularizaciones').click()">
+    📥 Importar Excel
+  </button>
+</div>
+
+<div id="previsualizacionImportacionRegularizaciones" class="previsualizacion-importacion-regularizaciones" style="display:none"></div>
 
 <div class="filtros-pasados-toggle">
   <button
@@ -8184,6 +8587,678 @@ async function finalizarLavadosDelDiaAnterior(registrosActuales){
 
   return actualizados;
 }
+
+/* ============================================================
+   IMPORTAR REGULARIZACIONES DESDE EXCEL
+============================================================ */
+let filasImportacionRegularizaciones=[];
+let registrosExistentesImportacion=[];
+let nombreArchivoImportacionRegularizaciones="";
+let importacionRegularizacionesEnProceso=false;
+let filtroVistaImportacionRegularizaciones="todos";
+let resumenUltimaImportacionRegularizaciones=null;
+
+const MARCAS_IMPORTACION_AUTOCAMIONES=["Camc","Dongfeng","Faw","Jetour","Kaiyi","Karry","KYC","Nissan","Soueast","Ssangyong","UD Trucks"];
+
+function obtenerMarcaCanonicaImportacion(valor){
+  const texto=String(valor||"").trim();
+  if(!texto) return "";
+  return MARCAS_IMPORTACION_AUTOCAMIONES.find(function(marca){
+    return normalizarTexto(marca)===normalizarTexto(texto);
+  }) || "";
+}
+
+function normalizarEncabezadoImportacion(valor){
+  return String(valor||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+
+function obtenerFechaExcelRegularizacion(valor){
+  if(valor instanceof Date && !isNaN(valor.getTime())){
+    return valor.getFullYear()+"-"+String(valor.getMonth()+1).padStart(2,"0")+"-"+String(valor.getDate()).padStart(2,"0");
+  }
+  if(typeof valor==="number" && window.XLSX && XLSX.SSF){
+    const p=XLSX.SSF.parse_date_code(valor);
+    if(p&&p.y&&p.m&&p.d) return p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0");
+  }
+  const t=String(valor||"").trim();
+  if(!t) return "";
+  let m=t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if(m) return m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0");
+  m=t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+  if(m) return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
+  return "";
+}
+
+function buscarServicioCatalogoImportacion(texto){
+  const q=normalizarTexto(texto);
+  if(!q) return null;
+  const catalogo=Array.isArray(serviciosAutoCamiones)?serviciosAutoCamiones:[];
+  const exacto=catalogo.find(function(s){return normalizarTexto(s.nombre_servicio)===q;});
+  if(exacto) return exacto;
+
+  const contenidos=catalogo.filter(function(s){
+    const n=normalizarTexto(s.nombre_servicio);
+    return n && (n.includes(q)||q.includes(n));
+  }).sort(function(a,b){
+    return Math.abs(normalizarTexto(a.nombre_servicio).length-q.length)-Math.abs(normalizarTexto(b.nombre_servicio).length-q.length);
+  });
+  if(contenidos.length) return contenidos[0];
+
+  let mejor=null, puntajeMejor=0;
+  catalogo.forEach(function(s){
+    const n=normalizarTexto(s.nombre_servicio);
+    const tq=q.match(/[A-Z0-9]+/g)||[];
+    const tn=n.match(/[A-Z0-9]+/g)||[];
+    const compartidos=tq.filter(function(t){return tn.includes(t);});
+    const score=Math.max(tq.length?compartidos.length/tq.length:0,tn.length?compartidos.length/tn.length:0);
+    if(score>puntajeMejor){mejor=s;puntajeMejor=score;}
+  });
+  return puntajeMejor>=0.66?mejor:null;
+}
+
+function resolverServicioCamionImportacion(marca,servicio){
+  if(!servicio) return null;
+  const marcaCanonica=obtenerMarcaCanonicaImportacion(marca);
+  const camion=marcaCanonica==="UD Trucks" || marcaCanonica==="Dongfeng";
+  if(camion && normalizarTexto(servicio.nombre_servicio)==="LAVADOBASICO"){
+    // Igual que el formulario normal: un camión no debe usar el precio del lavado común.
+    return serviciosAutoCamiones.find(function(s){
+      return normalizarTexto(s.nombre_servicio)==="LAVADOBASICOCAMIONES";
+    }) || null;
+  }
+  return servicio;
+}
+
+function extraerServiciosDeFilaImportacion(objeto,encabezados){
+  const valores=[];
+  encabezados.forEach(function(header){
+    const h=normalizarEncabezadoImportacion(header);
+    const esFecha=h==="date"||h.includes("fecha");
+    const esServicio=!esFecha&&(h==="servicio"||h==="servicios"||h==="lavado"||h==="lavados"||h==="adicional"||h==="adicionales"||h==="trabajo"||h==="trabajos"||h.includes("servicio")||h.includes("lavado")||h.includes("adicional")||h.includes("trabajo")||Boolean(buscarServicioCatalogoImportacion(header)));
+    if(!esServicio) return;
+    const contenido=String(objeto[header]??"").trim();
+    if(contenido){
+      const marcador=/^(1|x|si|sí|yes|true|ok|✓|✔)$/i.test(contenido);
+      const servicioPorEncabezado=buscarServicioCatalogoImportacion(header);
+      if(marcador && servicioPorEncabezado) valores.push(servicioPorEncabezado.nombre_servicio);
+      else contenido.split(/\s*(?:\+|;|,|\||\n)\s*/).forEach(function(x){if(x.trim())valores.push(x.trim());});
+    }
+  });
+  return Array.from(new Set(valores));
+}
+
+function construirFilaImportacionRegularizacion(objeto,encabezados,numeroFila){
+  const mapa={};
+  encabezados.forEach(function(h){mapa[normalizarEncabezadoImportacion(h)]=objeto[h];});
+  function leer(nombres){
+    for(const n of nombres){const k=normalizarEncabezadoImportacion(n);if(mapa[k]!==undefined&&String(mapa[k]??"").trim()!=="")return mapa[k];}
+    return "";
+  }
+  const fecha=obtenerFechaExcelRegularizacion(leer(["Fecha","Fecha lavado","Fecha de lavado","Fecha del lavado","Fecha ingreso","Fecha de ingreso / lavado","Fecha de atención","Date"]));
+  let placa=String(leer(["Placa","Nro de placa","Numero de placa","N° Placa","N Placa","Patente"])||"").trim().toUpperCase();
+  let vin=String(leer(["VIN","Nro VIN","Nro de VIN","Numero VIN","N° VIN","N VIN","Chasis","Numero de chasis"])||"").trim().toUpperCase();
+  const combinado=String(leer(["Placa o VIN","Placa/VIN","VIN/Placa","Identificador","Nro de placa o VIN","Unidad"])||"").trim().toUpperCase();
+  const marcaOriginalExcel=String(leer(["Marca","Brand"])||"").trim();
+  const marca=obtenerMarcaCanonicaImportacion(marcaOriginalExcel);
+  const t=String(leer(["Tipo","Tipo de registro","Tipo de atención","Atencion"])||"").trim().toLowerCase();
+  let tipo=/nuevo|new|0 ?km/.test(t)?"Nuevo":/taller|usado|placa/.test(t)?"Taller":(placa?"Taller":(vin?"Nuevo":(combinado.length>=17?"Nuevo":"Taller")));
+  if(combinado && !placa && !vin){
+    if(tipo==="Nuevo") vin=combinado;
+    else placa=combinado;
+  }
+  const originales=extraerServiciosDeFilaImportacion(objeto,encabezados);
+  const encontrados=[],noEncontrados=[];
+  originales.forEach(function(nombre){
+    const s=resolverServicioCamionImportacion(marca,buscarServicioCatalogoImportacion(nombre));
+    if(s){if(!encontrados.some(function(x){return String(x.id)===String(s.id);}))encontrados.push(s);}
+    else noEncontrados.push(nombre);
+  });
+  return {
+    numeroFila:numeroFila,fecha:fecha,tipo:tipo,
+    marca:marca,marcaOriginalExcel:marcaOriginalExcel,marcaNoReconocida:!marca,
+    placa:placa,vin:vin,
+    servicios:encontrados.map(function(s){return String(s.id);}),
+    serviciosOriginales:originales,serviciosNoEncontrados:noEncontrados,
+    incluir:true,permitirDuplicado:false,duplicados:[],duplicadoInterno:"",_exclusionManual:false
+  };
+}
+
+function validarFilaImportacionRegularizacion(f){
+  const e=[];
+  if(!f.fecha)e.push("Falta o no se reconoce la fecha de lavado.");
+  if(!f.marca)e.push(f.marcaOriginalExcel ? "La marca «"+f.marcaOriginalExcel+"» no coincide con el listado oficial. Selecciona la marca correcta." : "Falta la marca.");
+  else if(!obtenerMarcaCanonicaImportacion(f.marca))e.push("Selecciona una marca del listado oficial.");
+  if(f.tipo==="Taller"&&!normalizarValorInterno(f.placa))e.push("Falta la placa para tipo Taller.");
+  if(f.tipo==="Nuevo"&&!normalizarValorInterno(f.vin))e.push("Falta el VIN para tipo Nuevo.");
+  if(!f.servicios.length)e.push("Selecciona al menos un servicio del catálogo.");
+  if(f.serviciosNoEncontrados.length)e.push("No se encontró coincidencia para: "+f.serviciosNoEncontrados.join(", ")+".");
+  const marcaCanonica=obtenerMarcaCanonicaImportacion(f.marca);
+  const esCamion=marcaCanonica==="UD Trucks"||marcaCanonica==="Dongfeng";
+  if(esCamion){
+    const existeLavadoCamiones=serviciosAutoCamiones.some(function(s){return normalizarTexto(s.nombre_servicio)==="LAVADOBASICOCAMIONES";});
+    const tieneLavadoBasicoComun=f.servicios.some(function(id){
+      const s=serviciosAutoCamiones.find(function(x){return String(x.id)===String(id);});
+      return s&&normalizarTexto(s.nombre_servicio)==="LAVADOBASICO";
+    });
+    if(tieneLavadoBasicoComun)e.push('Para '+marcaCanonica+' debes usar "Lavado básico Camiones".');
+    if(f.serviciosOriginales.some(function(n){return normalizarTexto(n)==="LAVADOBASICO";})&&!existeLavadoCamiones)e.push('No existe "Lavado básico Camiones" activo en el catálogo. Verifica Supabase antes de importar.');
+  }
+  return e;
+}
+
+function recalcularDuplicadosImportacionRegularizaciones(){
+  const vistos=new Map();
+  filasImportacionRegularizaciones.forEach(function(f,i){
+    f.duplicados=analizarDuplicados(registrosExistentesImportacion,{tipo:f.tipo,placa:f.placa,vin:f.vin});
+    f.duplicadoInterno="";
+    const ident=f.tipo==="Nuevo"?normalizarTexto(f.vin):normalizarTexto(f.placa);
+    if(ident){
+      const clave=f.tipo+"|"+ident;
+      if(vistos.has(clave)) f.duplicadoInterno="También aparece en la fila Excel "+filasImportacionRegularizaciones[vistos.get(clave)].numeroFila+".";
+      else vistos.set(clave,i);
+    }
+    const errores=validarFilaImportacionRegularizacion(f);
+    if((f.duplicados.length||f.duplicadoInterno)&&!f.permitirDuplicado) f.incluir=false;
+    else if(!errores.length&&!f._exclusionManual) f.incluir=true;
+  });
+}
+
+function ajustarServiciosPorMarcaImportacion(f){
+  const marcaCanonica=obtenerMarcaCanonicaImportacion(f.marca);
+  const esCamion=marcaCanonica==="UD Trucks"||marcaCanonica==="Dongfeng";
+  const basico=serviciosAutoCamiones.find(function(s){return normalizarTexto(s.nombre_servicio)==="LAVADOBASICO";});
+  const basicoCamion=serviciosAutoCamiones.find(function(s){return normalizarTexto(s.nombre_servicio)==="LAVADOBASICOCAMIONES";});
+  f.servicios=(f.servicios||[]).map(function(id){
+    const s=serviciosAutoCamiones.find(function(x){return String(x.id)===String(id);});
+    if(!s)return String(id);
+    const nombre=normalizarTexto(s.nombre_servicio);
+    if(esCamion&&nombre==="LAVADOBASICO"&&basicoCamion)return String(basicoCamion.id);
+    if(!esCamion&&nombre==="LAVADOBASICOCAMIONES"&&basico)return String(basico.id);
+    return String(id);
+  });
+  f.servicios=Array.from(new Set(f.servicios));
+}
+
+function actualizarFilaImportacionRegularizacion(i,campo,valor){
+  const f=filasImportacionRegularizaciones[i];if(!f)return;
+  if(campo==="servicios"){
+    f.servicios=Array.from(valor||[]).map(String);
+    f.serviciosNoEncontrados=[];
+    f.serviciosOriginales=[];
+  }else if(campo==="marca"){
+    f.marcaOriginalExcel=String(valor||"");
+    f.marca=obtenerMarcaCanonicaImportacion(valor);
+    f.marcaNoReconocida=!f.marca;
+    ajustarServiciosPorMarcaImportacion(f);
+  }else{
+    f[campo]=valor;
+    if(campo==="placa"||campo==="vin")f[campo]=String(valor||"").toUpperCase().trim();
+  }
+  f._exclusionManual=false;
+  recalcularDuplicadosImportacionRegularizaciones();
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function cambiarServicioImportacionFila(i,id,marcado){
+  const f=filasImportacionRegularizaciones[i];if(!f)return;
+  const actual=new Set((f.servicios||[]).map(String));
+  if(marcado)actual.add(String(id));else actual.delete(String(id));
+  f.servicios=Array.from(actual);
+  f.serviciosNoEncontrados=[];
+  f.serviciosOriginales=[];
+  ajustarServiciosPorMarcaImportacion(f);
+  f._exclusionManual=false;
+  recalcularDuplicadosImportacionRegularizaciones();
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function cambiarInclusionFilaImportacion(i,checked){
+  const f=filasImportacionRegularizaciones[i];if(!f)return;
+  f.incluir=Boolean(checked);f._exclusionManual=!checked;
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function permitirDuplicadoFilaImportacion(i,checked){
+  const f=filasImportacionRegularizaciones[i];if(!f)return;
+  f.permitirDuplicado=Boolean(checked);
+  if(checked&&!validarFilaImportacionRegularizacion(f).length){f.incluir=true;f._exclusionManual=false;}
+  if(!checked&&(f.duplicados.length||f.duplicadoInterno))f.incluir=false;
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function esFilaDuplicadaImportacion(f){
+  return Boolean(f && ((f.duplicados&&f.duplicados.length) || f.duplicadoInterno));
+}
+
+function cambiarVistaImportacionRegularizaciones(vista){
+  filtroVistaImportacionRegularizaciones=vista||"todos";
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function seleccionarSoloNoDuplicadosImportacion(){
+  filasImportacionRegularizaciones.forEach(function(f){
+    const errores=validarFilaImportacionRegularizacion(f);
+    const duplicada=esFilaDuplicadaImportacion(f);
+    f.permitirDuplicado=false;
+    f.incluir=!f._importado && !errores.length && !duplicada;
+    f._exclusionManual=!f.incluir;
+  });
+  filtroVistaImportacionRegularizaciones="sin-duplicados";
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function limpiarSeleccionImportacionRegularizaciones(){
+  filasImportacionRegularizaciones.forEach(function(f){
+    f.incluir=false;
+    f._exclusionManual=true;
+  });
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+let resolverSeleccionMasivaImportacionPendiente=null;
+
+function resolverConfirmacionSeleccionImportacion(confirmar){
+  const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
+  if(modal){
+    modal.classList.remove("visible");
+    modal.setAttribute("aria-hidden","true");
+  }
+  if(typeof resolverSeleccionMasivaImportacionPendiente==="function"){
+    const resolver=resolverSeleccionMasivaImportacionPendiente;
+    resolverSeleccionMasivaImportacionPendiente=null;
+    resolver(Boolean(confirmar));
+  }
+}
+
+function confirmarSeleccionMasivaImportacion(totalValidos,totalDuplicados){
+  return new Promise(function(resolve){
+    const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
+    const total=document.getElementById("confirmacionSeleccionTotalImportacion");
+    const duplicados=document.getElementById("confirmacionSeleccionDuplicadosImportacion");
+    const texto=document.getElementById("textoConfirmacionSeleccionImportacion");
+    if(!modal){
+      resolve(false);
+      return;
+    }
+    resolverSeleccionMasivaImportacionPendiente=resolve;
+    if(total) total.textContent=String(totalValidos);
+    if(duplicados) duplicados.textContent=String(totalDuplicados);
+    if(texto){
+      texto.textContent="Vas a seleccionar "+totalValidos+" registro(s), incluidos "+totalDuplicados+
+        " con alerta de duplicidad por placa o VIN.";
+    }
+    modal.classList.add("visible");
+    modal.setAttribute("aria-hidden","false");
+    const aceptar=document.getElementById("btnAceptarSeleccionDuplicadosImportacion");
+    if(aceptar) setTimeout(function(){aceptar.focus();},30);
+  });
+}
+
+document.addEventListener("keydown",function(event){
+  const modal=document.getElementById("modalConfirmacionSeleccionDuplicadosImportacion");
+  if(event.key==="Escape" && modal && modal.classList.contains("visible")){
+    resolverConfirmacionSeleccionImportacion(false);
+  }
+});
+
+async function seleccionarTodosValidosIncluyendoDuplicadosImportacion(){
+  const duplicadosValidos=filasImportacionRegularizaciones.filter(function(f){
+    return !f._importado && esFilaDuplicadaImportacion(f) && !validarFilaImportacionRegularizacion(f).length;
+  });
+  const totalValidos=filasImportacionRegularizaciones.filter(function(f){
+    return !f._importado && !validarFilaImportacionRegularizacion(f).length;
+  }).length;
+
+  if(!totalValidos){
+    mostrarAlerta("No hay filas válidas para seleccionar. Corrige primero los errores de la previsualización.","error");
+    return;
+  }
+
+  if(duplicadosValidos.length){
+    const continuar=await confirmarSeleccionMasivaImportacion(totalValidos,duplicadosValidos.length);
+    if(!continuar) return;
+  }
+
+  filasImportacionRegularizaciones.forEach(function(f){
+    const errores=validarFilaImportacionRegularizacion(f);
+    if(f._importado || errores.length){
+      f.incluir=false;
+      return;
+    }
+    if(esFilaDuplicadaImportacion(f)) f.permitirDuplicado=true;
+    f.incluir=true;
+    f._exclusionManual=false;
+  });
+
+  filtroVistaImportacionRegularizaciones="todos";
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+function renderizarPrevisualizacionImportacionRegularizaciones(){
+  const cont=document.getElementById("previsualizacionImportacionRegularizaciones");if(!cont)return;
+  if(!filasImportacionRegularizaciones.length){cont.style.display="none";cont.innerHTML="";return;}
+  cont.style.display="block";
+  const importadas=filasImportacionRegularizaciones.filter(function(f){return f._importado;});
+  const validas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&!validarFilaImportacionRegularizacion(f).length;});
+  const duplicadas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&(f.duplicados.length||f.duplicadoInterno);});
+  const sinDuplicadosValidas=filasImportacionRegularizaciones.filter(function(f){
+    return !f._importado&&!esFilaDuplicadaImportacion(f)&&!validarFilaImportacionRegularizacion(f).length;
+  });
+  const conErrores=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&validarFilaImportacionRegularizacion(f).length>0;});
+  const seleccionadas=filasImportacionRegularizaciones.filter(function(f){return !f._importado&&f.incluir&&!validarFilaImportacionRegularizacion(f).length&&(!(f.duplicados.length||f.duplicadoInterno)||f.permitirDuplicado);});
+  const indicesVisibles=filasImportacionRegularizaciones.map(function(f,i){return i;}).filter(function(i){
+    const f=filasImportacionRegularizaciones[i];
+    const dup=esFilaDuplicadaImportacion(f);
+    const errores=validarFilaImportacionRegularizacion(f).length>0;
+    if(filtroVistaImportacionRegularizaciones==="sin-duplicados") return !dup&&!errores;
+    if(filtroVistaImportacionRegularizaciones==="duplicados") return dup;
+    if(filtroVistaImportacionRegularizaciones==="errores") return errores;
+    return true;
+  });
+  const filas=indicesVisibles.map(function(i){
+    const f=filasImportacionRegularizaciones[i];
+    const errores=validarFilaImportacionRegularizacion(f),dup=Boolean(f.duplicados.length||f.duplicadoInterno);
+    const opciones=serviciosAutoCamiones.map(function(s){
+      const id=String(s.id);
+      return '<label><input type="checkbox" value="'+esc(id)+'" '+(f.servicios.includes(id)?"checked":"")+' onchange="cambiarServicioImportacionFila('+i+',\''+esc(id)+'\',this.checked)"> <span>'+esc(s.nombre_servicio)+' — S/ '+Number(s.precio_sin_igv||0).toFixed(2)+'</span></label>';
+    }).join("");
+    const resumenServicios=f.servicios.map(function(id){
+      const s=serviciosAutoCamiones.find(function(x){return String(x.id)===String(id);});
+      return s?s.nombre_servicio:"";
+    }).filter(Boolean);
+    const placa=f.tipo==="Taller"?'<input type="text" value="'+esc(f.placa)+'" placeholder="Placa" oninput="actualizarFilaImportacionRegularizacion('+i+',\'placa\',this.value)">':'<span style="color:#94a3b8">No aplica</span>';
+    const vin=f.tipo==="Nuevo"?'<input type="text" value="'+esc(f.vin)+'" placeholder="VIN" oninput="actualizarFilaImportacionRegularizacion('+i+',\'vin\',this.value)">':'<span style="color:#94a3b8">No aplica</span>';
+    let alerta="";
+    if(errores.length)alerta+='<div class="importacion-alerta-error">⚠️ '+esc(errores.join(" "))+'</div>';
+    if(f.duplicados.length)alerta+='<div class="importacion-alerta-duplicado">⛔ Duplicado existente: '+f.duplicados.slice(0,3).map(function(d){return esc((d.registro.placa||d.registro.vin||"—")+" · "+formatearFechaHoraRegularizacion(d.registro.hora_inicio_lavado));}).join("<br>")+'</div>';
+    if(f.duplicadoInterno)alerta+='<div class="importacion-alerta-duplicado">⛔ '+esc(f.duplicadoInterno)+'</div>';
+    if(f.errorGuardado)alerta+='<div class="importacion-alerta-error">⚠️ No se pudo guardar: '+esc(f.errorGuardado)+'</div>';
+    if(f._importado)alerta+='<div style="color:#15803d;font-weight:700;font-size:11px;">✓ Registro guardado correctamente</div>';
+    if(dup&&!f._importado)alerta+='<label class="importacion-permitir-duplicado"><input type="checkbox" '+(f.permitirDuplicado?"checked":"")+' onchange="permitirDuplicadoFilaImportacion('+i+',this.checked)"> Importar de todas formas</label>';
+    const claseFila=f._importado?"importacion-fila-importada":(errores.length?"importacion-fila-error":(f.errorGuardado?"importacion-fila-guardado-error":(dup?"importacion-fila-duplicada":"")));
+    return '<tr class="'+claseFila+'">'+
+      '<td><label class="importacion-fila-check"><input type="checkbox" '+(f.incluir?"checked":"")+' '+(f._importado||errores.length||(dup&&!f.permitirDuplicado)?"disabled":"")+' onchange="cambiarInclusionFilaImportacion('+i+',this.checked)"><span>'+(f._importado?"Importado":f.numeroFila)+'</span></label></td>'+
+      '<td><input type="date" value="'+esc(f.fecha)+'" onchange="actualizarFilaImportacionRegularizacion('+i+',\'fecha\',this.value)"></td>'+
+      '<td><select onchange="actualizarFilaImportacionRegularizacion('+i+',\'tipo\',this.value)"><option value="Taller" '+(f.tipo==="Taller"?"selected":"")+'>Taller</option><option value="Nuevo" '+(f.tipo==="Nuevo"?"selected":"")+'>Nuevo</option></select></td>'+
+      '<td><select aria-label="Marca oficial" onchange="actualizarFilaImportacionRegularizacion('+i+',\'marca\',this.value)"><option value="">Seleccione marca</option>'+
+        MARCAS_IMPORTACION_AUTOCAMIONES.map(function(m){
+          return '<option value="'+esc(m)+'" '+(f.marca===m?"selected":"")+'>'+esc(m)+'</option>';
+        }).join("")+
+      '</select>'+(f.marcaNoReconocida?'<div class="importacion-alerta-error">Excel: '+esc(f.marcaOriginalExcel)+' · Corrige la marca</div>':'')+'</td>'+
+      '<td>'+placa+'</td><td>'+vin+'</td>'+
+      '<td><details class="importacion-servicios-picker"><summary>'+(resumenServicios.length?esc(resumenServicios.length+" servicio(s): "+resumenServicios.join(", ")):"Seleccionar servicios del catálogo")+'</summary><div class="importacion-servicios-opciones">'+opciones+'</div></details>'+
+      (f.serviciosOriginales.length?'<div class="importacion-match-hint">Excel: '+esc(f.serviciosOriginales.join(" + "))+'</div>':'')+'</td>'+
+      '<td>'+alerta+'</td></tr>';
+  }).join("");
+  const resultadoImportacionHtml=resumenUltimaImportacionRegularizaciones
+    ? '<div class="importacion-resultado-final">'+
+        '<strong>✓ Importación procesada</strong>'+
+        '<span>Guardados: '+resumenUltimaImportacionRegularizaciones.creados+' · Errores: '+resumenUltimaImportacionRegularizaciones.errores+'</span>'+
+        (resumenUltimaImportacionRegularizaciones.errores
+          ? '<small>Las filas con error siguen disponibles para corregirlas y reintentar. Los registros guardados ya están bloqueados para evitar duplicarlos.</small>'
+          : '<small>Todos los registros seleccionados se guardaron. La previsualización permanece abierta como comprobante y los registros guardados no se volverán a seleccionar.</small>')+
+      '</div>'
+    : '';
+  cont.innerHTML=
+    '<div class="importacion-excel-cabecera"><div><h3>Previsualización de importación</h3><div style="font-size:12px;color:#64748b;margin-top:4px;">Archivo: '+esc(nombreArchivoImportacionRegularizaciones)+'</div></div><button type="button" class="btn btn-secondary" onclick="cancelarImportacionRegularizaciones()">✕ Cerrar</button></div>'+
+    resultadoImportacionHtml+
+    '<div class="importacion-excel-resumen"><div class="importacion-excel-stat">Filas leídas<strong>'+filasImportacionRegularizaciones.length+'</strong></div><div class="importacion-excel-stat">Pendientes válidas<strong>'+validas.length+'</strong></div><div class="importacion-excel-stat">Duplicadas pendientes<strong>'+duplicadas.length+'</strong></div><div class="importacion-excel-stat">Importados<strong>'+importadas.length+'</strong></div><div class="importacion-excel-stat">Listas para importar<strong>'+seleccionadas.length+'</strong></div></div>'+
+    '<div class="importacion-excel-nota">Revisa y corrige los datos antes de guardar. Los duplicados se excluyen por defecto; puedes autorizarlos individualmente marcando «Importar de todas formas». Cada fila generará un registro de lavado independiente.</div>'+
+    '<div class="importacion-excel-controles">'+
+      '<div class="importacion-excel-acciones-grupo"><span class="importacion-control-titulo">Selección:</span>'+
+        '<button type="button" class="btn btn-success" onclick="seleccionarSoloNoDuplicadosImportacion()">☑ Seleccionar solo no duplicados</button>'+
+        '<button type="button" class="btn btn-warning" onclick="seleccionarTodosValidosIncluyendoDuplicadosImportacion()">⚠ Seleccionar todos (incluye duplicados)</button>'+
+        '<button type="button" class="btn btn-secondary" onclick="limpiarSeleccionImportacionRegularizaciones()">Limpiar selección</button>'+
+      '</div>'+
+      '<div class="importacion-excel-acciones-grupo"><span class="importacion-control-titulo">Revisar filas:</span>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="todos"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'todos\')">Todos ('+filasImportacionRegularizaciones.length+')</button>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="sin-duplicados"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'sin-duplicados\')">Sin duplicados ('+sinDuplicadosValidas.length+')</button>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="duplicados"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'duplicados\')">Ver duplicados ('+duplicadas.length+')</button>'+
+        '<button type="button" class="btn '+(filtroVistaImportacionRegularizaciones==="errores"?"vista-activa":"btn-secondary")+'" onclick="cambiarVistaImportacionRegularizaciones(\'errores\')">Con errores ('+conErrores.length+')</button>'+
+      '</div>'+
+      '<div class="importacion-control-ayuda">«Seleccionar solo no duplicados» marca únicamente filas válidas sin coincidencias. «Seleccionar todos» solicita una confirmación y autoriza en bloque las filas con alerta de duplicidad. También puedes revisarlas por separado en «Ver duplicados».</div>'+
+    '</div>'+
+
+    (indicesVisibles.length
+      ? '<div class="importacion-excel-scroll"><table class="importacion-excel-tabla"><thead><tr><th>Importar / fila</th><th>Fecha lavado</th><th>Tipo</th><th>Marca</th><th>Placa</th><th>VIN</th><th>Servicios coincidentes (selección múltiple)</th><th>Alertas / correcciones</th></tr></thead><tbody>'+filas+'</tbody></table></div>'
+      : '<div class="importacion-sin-filas">No hay filas en este grupo.</div>')+
+    '<div class="importacion-excel-progreso" id="estadoImportacionRegularizaciones"></div>'+
+    '<div class="importacion-excel-acciones"><button type="button" class="btn btn-secondary" onclick="cancelarImportacionRegularizaciones()">Cancelar</button><button type="button" class="btn btn-success" id="btnConfirmarImportacionRegularizaciones" onclick="confirmarImportacionRegularizaciones()" '+(!seleccionadas.length?"disabled":"")+'>✅ Importar '+seleccionadas.length+' registro(s)</button></div>';
+}
+
+function cancelarImportacionRegularizaciones(){
+  if(importacionRegularizacionesEnProceso)return;
+  filasImportacionRegularizaciones=[];registrosExistentesImportacion=[];nombreArchivoImportacionRegularizaciones="";
+  filtroVistaImportacionRegularizaciones="todos";
+  resumenUltimaImportacionRegularizaciones=null;
+  const input=document.getElementById("archivoImportarRegularizaciones");if(input)input.value="";
+  renderizarPrevisualizacionImportacionRegularizaciones();
+}
+
+async function analizarExcelRegularizaciones(event){
+  const archivo=event&&event.target&&event.target.files?event.target.files[0]:null;
+  if(!archivo) return;
+  if(typeof XLSX==="undefined"){
+    mostrarAlerta("No se pudo cargar el lector de Excel. Verifica tu conexión.","error");
+    return;
+  }
+  try{
+    await cargarServiciosAutoCamiones();
+    if(!Array.isArray(serviciosAutoCamiones)||!serviciosAutoCamiones.length){
+      throw new Error("No se pudo cargar el catálogo de servicios.");
+    }
+
+    nombreArchivoImportacionRegularizaciones=archivo.name;
+    resumenUltimaImportacionRegularizaciones=null;
+    const libro=XLSX.read(await archivo.arrayBuffer(),{type:"array",cellDates:true});
+    const hojaNombre=libro.SheetNames[0];
+    if(!hojaNombre) throw new Error("El archivo no contiene hojas.");
+    const hoja=libro.Sheets[hojaNombre];
+    const matriz=XLSX.utils.sheet_to_json(hoja,{header:1,defval:"",raw:true,blankrows:false});
+    if(!matriz.length||matriz.length<2) throw new Error("La hoja debe contener encabezados y al menos una fila de datos.");
+
+    // Detecta la fila de encabezados entre las primeras 10 filas, para tolerar
+    // un título o información introductoria encima de la tabla.
+    let indiceEncabezados=-1,encabezados=[],hn=[];
+    const limite=Math.min(matriz.length,10);
+    for(let i=0;i<limite;i++){
+      const candidatos=(matriz[i]||[]).map(function(x){return String(x||"").trim();});
+      const normalizados=candidatos.map(normalizarEncabezadoImportacion);
+      const fechaOk=normalizados.some(function(x){
+        return ["fecha","fechalavado","fechadelavado","fechadellavado","fechaingreso","fechadeingresolavado","fechaatencion","date"].includes(x);
+      });
+      const marcaOk=normalizados.some(function(x){return x==="marca"||x==="brand";});
+      const identificadorOk=normalizados.some(function(x){
+        return x.includes("placa")||x==="vin"||x.includes("numerovin")||x.includes("chasis")||x.includes("identificador")||x==="unidad";
+      });
+      const servicioOk=normalizados.some(function(x){
+        return x.includes("servicio")||x.includes("lavado")||x.includes("adicional")||x.includes("trabajo")||Boolean(buscarServicioCatalogoImportacion(candidatos[normalizados.indexOf(x)]));
+      });
+      if(fechaOk&&marcaOk&&identificadorOk&&servicioOk){
+        indiceEncabezados=i;encabezados=candidatos;hn=normalizados;break;
+      }
+    }
+
+    if(indiceEncabezados<0){
+      throw new Error("No se reconocen las columnas necesarias. Incluye Fecha de lavado, Marca, Placa o VIN y Servicio/Lavado (o columnas cuyos nombres sean servicios del catálogo).");
+    }
+
+    filasImportacionRegularizaciones=matriz.slice(indiceEncabezados+1).map(function(cells,idx){
+      const obj={};
+      encabezados.forEach(function(h,i){if(h)obj[h]=cells[i];});
+      return construirFilaImportacionRegularizacion(obj,encabezados,idx+indiceEncabezados+2);
+    }).filter(function(f){
+      return f.fecha||f.marca||f.placa||f.vin||f.serviciosOriginales.length;
+    });
+
+    if(!filasImportacionRegularizaciones.length) throw new Error("No se encontraron filas con datos debajo de los encabezados.");
+    registrosExistentesImportacion=await obtenerTodosLosRegistros();
+    recalcularDuplicadosImportacionRegularizaciones();
+    renderizarPrevisualizacionImportacionRegularizaciones();
+    const preview=document.getElementById("previsualizacionImportacionRegularizaciones");
+    if(preview) preview.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+    console.error(error);
+    mostrarAlerta(error.message||"No se pudo analizar el archivo.","error");
+  }finally{
+    if(event&&event.target) event.target.value="";
+  }
+}
+let resolverEjecucionImportacionPendiente=null;
+
+function resolverEjecucionImportacion(confirmar){
+  const modal=document.getElementById("modalConfirmarEjecucionImportacion");
+  if(modal){
+    modal.classList.remove("visible");
+    modal.setAttribute("aria-hidden","true");
+  }
+  if(typeof resolverEjecucionImportacionPendiente==="function"){
+    const resolver=resolverEjecucionImportacionPendiente;
+    resolverEjecucionImportacionPendiente=null;
+    resolver(Boolean(confirmar));
+  }
+}
+
+function confirmarEjecucionImportacion(total,duplicados){
+  return new Promise(function(resolve){
+    const modal=document.getElementById("modalConfirmarEjecucionImportacion");
+    const totalEl=document.getElementById("confirmarEjecucionTotal");
+    const duplicadosEl=document.getElementById("confirmarEjecucionDuplicados");
+    const mensaje=document.getElementById("confirmarEjecucionMensaje");
+    if(!modal){
+      resolve(false);
+      return;
+    }
+    resolverEjecucionImportacionPendiente=resolve;
+    if(totalEl) totalEl.textContent=String(total);
+    if(duplicadosEl) duplicadosEl.textContent=String(duplicados);
+    if(mensaje){
+      mensaje.textContent=duplicados
+        ? "Se guardarán "+total+" registros. La selección incluye "+duplicados+" registros que autorizaste a pesar de las alertas de duplicidad."
+        : "Se guardarán "+total+" registros que pasaron la revisión y no presentan alertas de duplicidad.";
+    }
+    modal.classList.add("visible");
+    modal.setAttribute("aria-hidden","false");
+    const aceptar=document.getElementById("btnConfirmarEjecucionImportacion");
+    if(aceptar) setTimeout(function(){aceptar.focus();},30);
+  });
+}
+
+document.addEventListener("keydown",function(event){
+  const modal=document.getElementById("modalConfirmarEjecucionImportacion");
+  if(event.key==="Escape" && modal && modal.classList.contains("visible")){
+    resolverEjecucionImportacion(false);
+  }
+});
+
+async function confirmarImportacionRegularizaciones(){
+  if(importacionRegularizacionesEnProceso)return;
+  const btn=document.getElementById("btnConfirmarImportacionRegularizaciones");
+  const estado=document.getElementById("estadoImportacionRegularizaciones");
+  try{
+    registrosExistentesImportacion=await obtenerTodosLosRegistros();
+    recalcularDuplicadosImportacionRegularizaciones();
+    renderizarPrevisualizacionImportacionRegularizaciones();
+    const listas=filasImportacionRegularizaciones.filter(function(f){
+      const errores=validarFilaImportacionRegularizacion(f),dup=f.duplicados.length||f.duplicadoInterno;
+      return !f._importado&&f.incluir&&!errores.length&&(!dup||f.permitirDuplicado);
+    });
+    if(!listas.length){mostrarAlerta("No hay filas válidas seleccionadas. Corrige los datos o excluye los duplicados.","error");return;}
+    const cantidadDuplicadosImportados=listas.filter(function(f){return esFilaDuplicadaImportacion(f);}).length;
+    const confirmarImportacion=await confirmarEjecucionImportacion(listas.length,cantidadDuplicadosImportados);
+    if(!confirmarImportacion)return;
+
+    importacionRegularizacionesEnProceso=true;if(btn){btn.disabled=true;btn.textContent="Importando...";}
+    const errores=[],creados=[];let lote=registrosExistentesImportacion.slice();
+    for(let i=0;i<listas.length;i++){
+      const f=listas[i];
+      if(estado)estado.textContent="Importando "+(i+1)+" de "+listas.length+" · fila Excel "+f.numeroFila+"...";
+      try{
+        const marcaFinal=obtenerMarcaCanonicaImportacion(f.marca);
+        if(!marcaFinal)throw new Error("La marca no pertenece al listado oficial. Corrige la marca antes de importar.");
+        f.marca=marcaFinal;
+        ajustarServiciosPorMarcaImportacion(f);
+        const erroresFinales=validarFilaImportacionRegularizacion(f);
+        if(erroresFinales.length)throw new Error(erroresFinales.join(" "));
+        const servicios=f.servicios.map(function(id){return serviciosAutoCamiones.find(function(s){return String(s.id)===String(id);});}).filter(Boolean);
+        if(!servicios.length)throw new Error("No hay servicios válidos seleccionados.");
+        const subtotal=Number(servicios.reduce(function(t,s){return t+Number(s.precio_sin_igv||0);},0).toFixed(2));
+        const igv=Number((subtotal*IGV_AUTOCAMIONES).toFixed(2));
+        const total=Number((subtotal+igv).toFixed(2));
+        const fecha=f.fecha;
+        const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));
+        const body={
+          id:id,tipo:f.tipo,placa:f.tipo==="Taller"?normalizarValorInterno(f.placa):"",vin:f.tipo==="Nuevo"?normalizarValorInterno(f.vin):"",
+          marca:marcaFinal,modelo:"",
+          servicio:servicios.map(function(s){return s.nombre_servicio;}).join(" + "),servicio_id:servicios[0].id,
+          precio_sin_igv:subtotal,igv:igv,precio_con_igv:total,estado:"Finalizado",
+          hora_inicio_lavado:new Date(fecha+"T11:00:00-05:00").toISOString(),
+          hora_salida:new Date(fecha+"T13:00:00-05:00").toISOString(),
+          observaciones:"Registro regularizado",observaciones_finales:"",
+          foto_ingreso:"",foto_final:"",foto_vin:"",facturado:false,fecha_facturacion:null
+        };
+        const dupAhora=analizarDuplicados(lote,body);
+        if(dupAhora.length&&!f.permitirDuplicado)throw new Error("Duplicado detectado antes de guardar; se omitió por seguridad.");
+        const resp=await fetch(SUPABASE_URL+"/rest/v1/vehiculos_autocamiones",{
+          method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+          body:JSON.stringify(body)
+        });
+        if(!resp.ok)throw new Error(await resp.text());
+        creados.push(body);lote.push(body);
+        f._importado=true;f.incluir=false;f._exclusionManual=true;
+      }catch(err){errores.push({fila:f.numeroFila,mensaje:err.message||String(err)});}
+    }
+    errores.forEach(function(e){
+      const fila=filasImportacionRegularizaciones.find(function(f){return Number(f.numeroFila)===Number(e.fila);});
+      if(fila){
+        fila.errorGuardado=e.mensaje;
+        fila.incluir=false;
+        fila._exclusionManual=true;
+      }
+    });
+
+    resumenUltimaImportacionRegularizaciones={
+      creados:creados.length,
+      errores:errores.length,
+      filasError:errores.map(function(e){return e.fila;})
+    };
+
+    importacionRegularizacionesEnProceso=false;
+
+    // Actualizar Seguimiento sin abandonar Regularizar registros.
+    if(creados.length) await cargarDatos();
+
+    // Volver a dibujar el preview con los registros guardados desmarcados y bloqueados.
+    renderizarPrevisualizacionImportacionRegularizaciones();
+
+    const estadoFinal=document.getElementById("estadoImportacionRegularizaciones");
+    if(estadoFinal){
+      estadoFinal.innerHTML=
+        '<div style="padding:9px 10px;border-radius:8px;background:'+(errores.length?'#fff7ed':'#f0fdf4')+';color:'+(errores.length?'#9a3412':'#166534')+';">'+
+        '✓ Guardados: <strong>'+creados.length+'</strong> · Errores/omitidos: <strong>'+errores.length+'</strong>'+
+        (errores.length?'<br>'+errores.map(function(e){return "Fila "+e.fila+": "+esc(e.mensaje);}).join("<br>"):"")+
+        '</div>';
+    }
+
+    if(creados.length){
+      mostrarAlerta("Importación terminada. Se guardaron "+creados.length+" registro(s)."+(errores.length?" "+errores.length+" fila(s) necesitan revisión.":""),"success");
+    }else{
+      mostrarAlerta("No se guardó ningún registro. Revisa las alertas de la previsualización.","error");
+    }
+    const btnFinal=document.getElementById("btnConfirmarImportacionRegularizaciones");
+    if(btnFinal){
+      const quedan=filasImportacionRegularizaciones.some(function(f){
+        return !f._importado&&f.incluir&&!validarFilaImportacionRegularizacion(f).length&&(!esFilaDuplicadaImportacion(f)||f.permitirDuplicado);
+      });
+      btnFinal.disabled=!quedan;
+      btnFinal.textContent=quedan?"✅ Reintentar filas seleccionadas":"✅ Importación procesada";
+    }
+  }catch(error){
+    console.error("Error importando regularizaciones:",error);importacionRegularizacionesEnProceso=false;if(btn)btn.disabled=false;
+    mostrarAlerta(error.message||"No se pudo completar la importación.","error");
+  }
+}
+
 
 async function cargarDatos(){
 
@@ -13896,6 +14971,106 @@ programarCierreAutomatico1930();
     <div class="modal-editor-cot-pyp-actions">
       <button type="button" class="btn btn-secondary" onclick="cerrarEditorCotizacionPyp()">Cancelar</button>
       <button type="button" class="btn btn-primary" id="btnGuardarEditorCotPyp" onclick="guardarEdicionCotizacionPyp()">💾 Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal personalizado: confirmar selección masiva con duplicados -->
+<div id="modalConfirmacionSeleccionDuplicadosImportacion"
+     class="modal-confirmacion-importacion"
+     aria-hidden="true"
+     onclick="if(event.target===this)resolverConfirmacionSeleccionImportacion(false)">
+  <div class="modal-confirmacion-importacion-card" role="dialog" aria-modal="true"
+       aria-labelledby="tituloConfirmacionSeleccionImportacion"
+       aria-describedby="textoConfirmacionSeleccionImportacion">
+    <div class="modal-confirmacion-importacion-cabecera">
+      <div class="modal-confirmacion-importacion-icono">!</div>
+      <div>
+        <h2 id="tituloConfirmacionSeleccionImportacion">¿Seleccionar también los duplicados?</h2>
+        <p>Revisa el resumen antes de continuar.</p>
+      </div>
+      <button type="button" class="modal-confirmacion-importacion-cerrar"
+              aria-label="Cerrar" onclick="resolverConfirmacionSeleccionImportacion(false)">×</button>
+    </div>
+
+    <p id="textoConfirmacionSeleccionImportacion" class="modal-confirmacion-importacion-texto">
+      Esta acción incluirá registros con coincidencias de placa o VIN.
+    </p>
+
+    <div class="modal-confirmacion-importacion-resumen">
+      <div class="modal-confirmacion-importacion-stat">
+        <span>Registros válidos</span>
+        <strong id="confirmacionSeleccionTotalImportacion">0</strong>
+      </div>
+      <div class="modal-confirmacion-importacion-stat modal-confirmacion-importacion-stat-alerta">
+        <span>Con duplicidad</span>
+        <strong id="confirmacionSeleccionDuplicadosImportacion">0</strong>
+      </div>
+    </div>
+
+    <div class="modal-confirmacion-importacion-advertencia">
+      <strong>Atención:</strong> se autorizará la importación de los duplicados seleccionados.
+      Esto puede crear registros repetidos si corresponden al mismo lavado. Los registros con errores
+      de información seguirán excluidos.
+    </div>
+
+    <div class="modal-confirmacion-importacion-acciones">
+      <button type="button" class="btn btn-secondary"
+              onclick="resolverConfirmacionSeleccionImportacion(false)">Volver a revisar</button>
+      <button type="button" class="btn btn-warning"
+              id="btnAceptarSeleccionDuplicadosImportacion"
+              onclick="resolverConfirmacionSeleccionImportacion(true)">Sí, seleccionar todos</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Confirmación final antes de guardar importaciones -->
+<div id="modalConfirmarEjecucionImportacion"
+     class="modal-confirmacion-importacion"
+     aria-hidden="true"
+     onclick="if(event.target===this)resolverEjecucionImportacion(false)">
+  <div class="modal-confirmacion-importacion-card" role="dialog" aria-modal="true"
+       aria-labelledby="tituloConfirmarEjecucionImportacion"
+       aria-describedby="confirmarEjecucionMensaje">
+    <div class="modal-confirmacion-importacion-cabecera">
+      <div class="modal-confirmacion-importacion-icono modal-confirmacion-importacion-icono-guardar">
+        <span>✓</span>
+      </div>
+      <div>
+        <h2 id="tituloConfirmarEjecucionImportacion">¿Confirmar importación?</h2>
+        <p>Última revisión antes de guardar en AUTOCAMIONES.</p>
+      </div>
+      <button type="button" class="modal-confirmacion-importacion-cerrar"
+              aria-label="Cerrar" onclick="resolverEjecucionImportacion(false)">×</button>
+    </div>
+
+    <p id="confirmarEjecucionMensaje" class="modal-confirmacion-importacion-texto">
+      Se guardarán los registros seleccionados.
+    </p>
+
+    <div class="modal-confirmacion-importacion-resumen">
+      <div class="modal-confirmacion-importacion-stat">
+        <span>Registros por importar</span>
+        <strong id="confirmarEjecucionTotal">0</strong>
+      </div>
+      <div class="modal-confirmacion-importacion-stat modal-confirmacion-importacion-stat-alerta">
+        <span>Incluyen duplicidad autorizada</span>
+        <strong id="confirmarEjecucionDuplicados">0</strong>
+      </div>
+    </div>
+
+    <div class="modal-confirmacion-importacion-advertencia modal-confirmacion-importacion-advertencia-final">
+      Al confirmar, los registros se guardarán en la base de datos. Se aplicarán las fechas, marcas,
+      servicios, precios y observaciones que aparecen en la previsualización.
+    </div>
+
+    <div class="modal-confirmacion-importacion-acciones">
+      <button type="button" class="btn btn-secondary"
+              onclick="resolverEjecucionImportacion(false)">Cancelar</button>
+      <button type="button" class="btn btn-success"
+              id="btnConfirmarEjecucionImportacion"
+              onclick="resolverEjecucionImportacion(true)">✓ Sí, importar registros</button>
     </div>
   </div>
 </div>
