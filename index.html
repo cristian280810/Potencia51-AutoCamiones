@@ -11474,7 +11474,7 @@ function obtenerNombresServiciosIndividualesFacturacion(registro){
 
   // Regularizar registros puede guardar varios servicios en una sola fila,
   // unidos por "+". El filtro debe ofrecer cada servicio por separado.
-  const partes=texto.split(/\\s*\\+\\s*/).map(function(nombre){
+  const partes=texto.split(/\s*\+\s*/).map(function(nombre){
     return String(nombre||"").trim();
   }).filter(Boolean);
 
