@@ -13502,28 +13502,37 @@ async function generarReporteClienteExcel(){
     );
 
     // La fecha corresponde a la fecha de lavado del registro.
-    // No se incluye Área.
+    // Mantener los campos en el mismo orden que worksheet.columns.
+    // Se usan objetos con claves explícitas para evitar corrimientos de columnas.
     const datos = detalles.map(function(d){
       const v = vehiculoMap.get(String(d.vehiculo_id)) || {};
       const f = facturaMap.get(String(d.factura_id)) || {};
       const fecha = v.hora_inicio_lavado || v.created_at || "";
+      const sinIgv = Number(Number(d.precio_sin_igv || 0).toFixed(2));
+      const conIgv = Number(
+        Number(
+          d.precio_con_igv !== null && d.precio_con_igv !== undefined
+            ? d.precio_con_igv
+            : sinIgv + Number((sinIgv * IGV_AUTOCAMIONES).toFixed(2))
+        ).toFixed(2)
+      );
 
-      return [
-        fecha ? new Date(fecha) : null,
-        v.tipo || "",
-        v.marca || "",
-        v.vin || "",
-        v.placa || "",
-        d.servicio || v.servicio || "",
-        f.numero_factura || "",
-        Number(Number(d.precio_sin_igv || 0).toFixed(2)),
-        Number(Number(d.precio_con_igv || 0).toFixed(2))
-      ];
+      return {
+        fecha: fecha ? new Date(fecha) : null,
+        tipo: v.tipo || "",
+        marca: v.marca || "",
+        vin: v.vin || "",
+        placa: v.placa || "",
+        servicio: d.servicio || v.servicio || "",
+        factura: f.numero_factura || "",
+        sinIgv: sinIgv,
+        conIgv: conIgv
+      };
     });
 
     datos.sort(function(a,b){
-      const fa = a[0] instanceof Date ? a[0].getTime() : 0;
-      const fb = b[0] instanceof Date ? b[0].getTime() : 0;
+      const fa = a.fecha instanceof Date ? a.fecha.getTime() : 0;
+      const fb = b.fecha instanceof Date ? b.fecha.getTime() : 0;
       return fa - fb;
     });
 
@@ -13538,27 +13547,17 @@ async function generarReporteClienteExcel(){
     worksheet.columns = [
       {header:"Fecha", key:"fecha", width:14},
       {header:"Tipo", key:"tipo", width:12},
-      {header:"Marca", key:"marca", width:16},
-      {header:"VIN", key:"vin", width:21},
-      {header:"Placa", key:"placa", width:13},
-      {header:"Servicio", key:"servicio", width:22},
-      {header:"N° Factura", key:"factura", width:16},
+      {header:"Marca", key:"marca", width:18},
+      {header:"VIN", key:"vin", width:22},
+      {header:"Placa", key:"placa", width:14},
+      {header:"Servicio", key:"servicio", width:36},
+      {header:"N° Factura", key:"factura", width:18},
       {header:"Precio Sin IGV", key:"sinIgv", width:18},
       {header:"Precio Con IGV", key:"conIgv", width:18}
     ];
 
     datos.forEach(function(fila){
-      worksheet.addRow({
-        fecha:fila[0],
-        tipo:fila[1],
-        marca:fila[3],
-        vin:fila[4],
-        placa:fila[5],
-        servicio:fila[6],
-        factura:fila[7],
-        sinIgv:fila[8],
-        conIgv:fila[9]
-      });
+      worksheet.addRow(fila);
     });
 
     // Diseño del reporte: encabezado celeste, bordes, filtros y encabezado congelado.
@@ -13606,14 +13605,14 @@ async function generarReporteClienteExcel(){
       });
 
       row.getCell(1).numFmt = "dd/mm/yyyy";
+      row.getCell(8).numFmt = '"S/"#,##0.00';
       row.getCell(9).numFmt = '"S/"#,##0.00';
-      row.getCell(10).numFmt = '"S/"#,##0.00';
 
-      row.getCell(9).alignment = {
+      row.getCell(8).alignment = {
         horizontal:"right",
         vertical:"middle"
       };
-      row.getCell(10).alignment = {
+      row.getCell(9).alignment = {
         horizontal:"right",
         vertical:"middle"
       };
